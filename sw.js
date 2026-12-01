@@ -38,9 +38,7 @@ self.addEventListener("fetch", (event) => {
 
   const url = new URL(request.url);
 
-  if (url.origin !== self.location.origin) {
-    return;
-  }
+  if (url.origin !== self.location.origin) return;
 
   event.respondWith(
     fetch(request)
@@ -52,9 +50,9 @@ self.addEventListener("fetch", (event) => {
         return response;
       })
       .catch(() =>
-        caches.match(request).then((cached) => {
-          return cached || caches.match("./index.html");
-        })
+        caches.match(request).then((cached) =>
+          cached || caches.match("./index.html")
+        )
       )
   );
 });
