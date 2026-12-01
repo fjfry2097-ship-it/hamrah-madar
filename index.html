@@ -5,7 +5,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#557b68">
+  <meta name="description" content="همراهی آرام در دوران بارداری؛ قرآن، دعاها و زیارت‌ها">
   <title>همراه مادر</title>
+
   <link rel="manifest" href="manifest.json">
   <link rel="stylesheet" href="style.css">
 </head>
@@ -17,8 +19,7 @@
   <h1>همراه مادر</h1>
   <p>همراهی آرام در دوران بارداری</p>
   <p>به نام خداوند مهربان</p>
-  <p>لحظه‌ای آرام برای دلِ مادر</p>
-  <p>دعاها، سوره‌ها و چله‌های دوران بارداری</p>
+  <p>لحظه‌ای آرام برای دل مادر</p>
 </header>
 
 <nav class="main-nav">
@@ -30,92 +31,97 @@
 
 <main>
 
-<section id="quran" class="section">
-  <h2>۞ قرآن و سوره‌ها</h2>
-  <p>متن قرآن همراه با قرائت قاریان</p>
+  <!-- بخش قرآن -->
+  <section id="quran" class="section">
+    <h2>۞ قرآن و سوره‌ها</h2>
 
-  <label for="surahSelect">انتخاب سوره</label>
+    <label for="surahSelect">انتخاب سوره</label>
 
-  <select id="surahSelect">
-    <option value="1">سوره حمد</option>
-    <option value="2">سوره بقره</option>
-    <option value="3">سوره آل‌عمران</option>
-    <option value="12">سوره یوسف</option>
-    <option value="19" selected>سوره مریم</option>
-    <option value="21">سوره انبیاء</option>
-    <option value="31">سوره لقمان</option>
-    <option value="36">سوره یس</option>
-    <option value="48">سوره فتح</option>
-    <option value="49">سوره حجرات</option>
-    <option value="55">سوره الرحمن</option>
-    <option value="56">سوره واقعه</option>
-    <option value="62">سوره جمعه</option>
-    <option value="67">سوره ملک</option>
-    <option value="76">سوره انسان</option>
-    <option value="94">سوره انشراح</option>
-    <option value="95">سوره تین</option>
-    <option value="97">سوره قدر</option>
-    <option value="110">سوره نصر</option>
-    <option value="112">سوره توحید</option>
-  </select>
+    <select id="surahSelect">
+      <option value="1">سوره حمد</option>
+      <option value="2">سوره بقره</option>
+      <option value="3">سوره آل‌عمران</option>
+      <option value="12">سوره یوسف</option>
+      <option value="19" selected>سوره مریم</option>
+      <option value="21">سوره انبیاء</option>
+      <option value="31">سوره لقمان</option>
+      <option value="36">سوره یس</option>
+      <option value="48">سوره فتح</option>
+      <option value="49">سوره حجرات</option>
+      <option value="55">سوره الرحمن</option>
+      <option value="56">سوره واقعه</option>
+      <option value="62">سوره جمعه</option>
+      <option value="67">سوره ملک</option>
+      <option value="76">سوره انسان</option>
+      <option value="94">سوره انشراح</option>
+      <option value="95">سوره تین</option>
+      <option value="97">سوره قدر</option>
+      <option value="110">سوره نصر</option>
+      <option value="112">سوره توحید</option>
+    </select>
 
-  <label for="reciterSelect">انتخاب قاری</label>
+    <label for="reciterSelect">انتخاب قاری</label>
 
-  <select id="reciterSelect">
-    <option value="ar.alafasy">مشاری بن راشد العفاسی</option>
-    <option value="ar.sudais">عبدالرحمن السدیس</option>
-    <option value="ar.husary">محمود خلیل الحصری</option>
-    <option value="ar.minshawi">محمد صدیق المنشاوی</option>
-  </select>
+    <select id="reciterSelect">
+      <option value="ar.alafasy">مشاری بن راشد العفاسی</option>
+      <option value="ar.sudais">عبدالرحمن السدیس</option>
+      <option value="ar.husary">محمود خلیل الحصری</option>
+      <option value="ar.minshawi">محمد صدیق المنشاوی</option>
+    </select>
 
-  <div class="player-controls">
-    <button id="previousAyah">آیه قبل</button>
-    <button id="playQuran">پخش / توقف</button>
-    <button id="nextAyah">آیه بعد</button>
-  </div>
-
-  <audio id="quranAudio" controls preload="none"></audio>
-
-  <p id="quranStatus">در حال آماده‌سازی قرآن...</p>
-
-  <div id="surahText" class="quran-verses"></div>
-</section>
-
-<section id="duas" class="section">
-  <h2>❀ دعاها و زیارت‌ها</h2>
-  <p>متن و قرائت صوتی دعاها و زیارت‌ها</p>
-</section>
-
-<section id="cheleh" class="section">
-  <h2>چله و اعمال عبادی</h2>
-  <p>ثبت روزهای انجام چله</p>
-
-  <div class="counter">
-    <p>تعداد روزهای انجام‌شده</p>
-    <strong id="count">۰</strong>
-    <div class="progress">
-      <div id="progressBar"></div>
+    <div class="player-controls">
+      <button id="previousAyah">آیه قبل</button>
+      <button id="playQuran">پخش / توقف</button>
+      <button id="nextAyah">آیه بعد</button>
     </div>
-    <button id="markDay">ثبت یک روز</button>
-    <button id="resetDays">شروع دوباره</button>
-  </div>
-</section>
 
-<section id="months" class="section">
-  <h2>ماه‌های بارداری</h2>
+    <audio id="quranAudio" controls preload="none"></audio>
 
-  <div class="month-list">
-    <div>ماه اول</div>
-    <div>ماه دوم</div>
-    <div>ماه سوم</div>
-    <div>ماه چهارم</div>
-    <div>ماه پنجم</div>
-    <div>ماه ششم</div>
-    <div>ماه هفتم</div>
-    <div>ماه هشتم</div>
-    <div>ماه نهم</div>
-  </div>
-</section>
+    <p id="quranStatus">در حال آماده‌سازی قرآن...</p>
+
+    <div id="surahText" class="quran-verses"></div>
+  </section>
+
+  <!-- بخش دعاها و زیارت‌ها -->
+  <section id="duas" class="section">
+    <h2>❀ دعاها و زیارت‌ها</h2>
+    <p>متن و قرائت صوتی دعاها و زیارت‌ها</p>
+  </section>
+
+  <!-- بخش چله -->
+  <section id="cheleh" class="section">
+    <h2>چله و اعمال عبادی</h2>
+    <p>ثبت روزهای انجام چله</p>
+
+    <div class="counter">
+      <p>تعداد روزهای انجام‌شده</p>
+      <strong id="count">۰</strong>
+
+      <div class="progress">
+        <div id="progressBar"></div>
+      </div>
+
+      <button id="markDay">ثبت یک روز</button>
+      <button id="resetDays">شروع دوباره</button>
+    </div>
+  </section>
+
+  <!-- ماه‌های بارداری -->
+  <section id="months" class="section">
+    <h2>ماه‌های بارداری</h2>
+
+    <div class="month-list">
+      <div>ماه اول</div>
+      <div>ماه دوم</div>
+      <div>ماه سوم</div>
+      <div>ماه چهارم</div>
+      <div>ماه پنجم</div>
+      <div>ماه ششم</div>
+      <div>ماه هفتم</div>
+      <div>ماه هشتم</div>
+      <div>ماه نهم</div>
+    </div>
+  </section>
 
 </main>
 
@@ -123,8 +129,10 @@
   <p>همراه مادر؛ همراهی آرام در مسیر مادر شدن ♡</p>
 </footer>
 
+<!-- ترتیب بارگذاری فایل‌ها مهم است -->
 <script src="app.js"></script>
 <script src="dua.js"></script>
+<script src="library.js"></script>
 
 </body>
 </html>
