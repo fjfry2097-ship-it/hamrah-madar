@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#557b68">
+  <meta name="description" content="همراه مادر؛ مجموعه دعاها، سوره‌ها و چله‌های دوران بارداری">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+  <title>همراه مادر | دعاها و چله‌های دوران بارداری</title>
+</head>
+<body>
+  <header class="top">
+    <div class="brand-mark">♡</div>
+    <div><h1>همراه مادر</h1><p>همراهی آرام در دوران بارداری</p></div>
+  </header>
+
+  <main>
+    <section class="welcome">
+      <span class="eyebrow">به نام خداوند مهربان</span>
+      <h2>لحظه‌ای آرام برای دلِ مادر</h2>
+      <p>دعاها، سوره‌ها و چله‌های دوران بارداری؛ با متن خوانا و قرائت صوتی.</p>
+    </section>
+
+    <section class="quick-grid" aria-label="بخش‌های سایت">
+      <button class="tile" data-target="quran"><span>۞</span><b>قرآن و سوره‌ها</b><small>متن و قرائت قاریان</small></button>
+      <button class="tile" data-target="duas"><span>❀</span><b>دعاها و زیارت‌ها</b><small>متن عربی و ترجمه</small></button>
+      <button class="tile" data-target="cheleh"><span>۴۰</span><b>چله‌های بارداری</b><small>پیگیری روزهای انجام</small></button>
+      <button class="tile" data-target="months"><span>۹</span><b>برنامه ۹ماهه</b><small>دسته‌بندی ماهانه</small></button>
+    </section>
+
+    <section class="panel" id="reader">
+      <div class="section-head"><div><span class="eyebrow">نمونه صفحه قرائت</span><h2>دعای فرزند صالح</h2></div><span class="tag">آل‌عمران، آیه ۳۸</span></div>
+      <div class="arabic" id="arabicText">رَبِّ هَبْ لِي مِن لَّدُنكَ ذُرِّيَّةً طَيِّبَةً ۖ إِنَّكَ سَمِيعُ الدُّعَاءِ</div>
+      <p class="translation">پروردگارا، از جانب خود فرزندی پاکیزه به من عطا کن؛ همانا تو شنونده دعایی.</p>
+      <div class="audio-note">قرائت صوتی پس از انتخاب و بررسی فایل معتبر اضافه می‌شود.</div>
+      <div class="reader-controls">
+        <button class="control" disabled aria-label="عقب">⏮</button>
+        <button class="play" disabled aria-label="پخش">▶</button>
+        <button class="control" disabled aria-label="جلو">⏭</button>
+      </div>
+      <small class="muted">در نسخه بعد، متن هم‌زمان با قرائت حرکت می‌کند.</small>
+    </section>
+
+    <section class="panel" id="cheleh">
+      <div class="section-head"><div><span class="eyebrow">پیگیری روزانه</span><h2>چله‌های دوران بارداری</h2></div></div>
+      <p>چله مورد نظر را انتخاب کن و روزهای انجام‌شده را علامت بزن.</p>
+      <label for="practice">عنوان چله</label>
+      <select id="practice"><option>سوره مریم</option><option>سوره یاسین</option><option>دعای عهد</option><option>صلوات</option></select>
+      <div class="counter"><strong id="count">۰</strong><span>روز از ۴۰ روز</span></div>
+      <div class="progress"><div id="progressBar"></div></div>
+      <button class="primary" id="markDay">ثبت انجام امروز</button>
+      <button class="text-button" id="resetDays">شروع دوباره شمارش</button>
+      <small class="muted">شمارنده فقط برای پیگیری شخصی است؛ تعداد و مدت هر عمل باید مطابق منبع معتبر همان عمل نمایش داده شود.</small>
+    </section>
+
+    <section class="panel" id="quran">
+      <h2>قرآن و سوره‌ها</h2>
+      <p>فهرست سوره‌های منتخب در نسخه اولیه آماده شده و متن کامل و فایل‌های صوتی پس از تطبیق با منابع معتبر افزوده می‌شوند.</p>
+      <div class="chips"><span>مریم</span><span>یس</span><span>الرحمن</span><span>توحید</span><span>قدر</span><span>ملک</span></div>
+    </section>
+
+    <section class="panel" id="duas">
+      <h2>دعاها و زیارت‌ها</h2>
+      <ul class="simple-list"><li>دعای عهد</li><li>دعای توسل</li><li>زیارت عاشورا</li><li>دعای فرزند صالح</li><li>دعای قرةالعین</li></ul>
+    </section>
+
+    <section class="panel" id="months">
+      <h2>برنامه ۹ماهه</h2>
+      <p>مطالب بر اساس ماه بارداری دسته‌بندی می‌شوند تا دسترسی به دعاها و قرائت‌ها آسان باشد.</p>
+      <div class="month-grid">
+        <span>ماه اول</span><span>ماه دوم</span><span>ماه سوم</span><span>ماه چهارم</span><span>ماه پنجم</span><span>ماه ششم</span><span>ماه هفتم</span><span>ماه هشتم</span><span>ماه نهم</span>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav"><a href="#reader">قرائت</a><a href="#cheleh">چله‌ها</a><a href="#quran">قرآن</a><a href="#duas">دعاها</a></nav>
+  <footer>همراه مادر · نسخه آغازین</footer>
+  <script src="app.js"></script>
+</body>
+</html>
