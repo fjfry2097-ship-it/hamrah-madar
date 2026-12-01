@@ -61,6 +61,15 @@ let ayahs = [];
 let currentIndex = 0;
 let loading = false;
 
+// نام فارسی قاریان
+const reciterNames = {
+  "ar.alafasy": "مشاری بن راشد العفاسی",
+  "ar.abdurrahmaansudais": "عبدالرحمن السدیس",
+  "ar.husary": "محمود خلیل الحصری",
+  "ar.minshawi": "محمد صدیق المنشاوی",
+  "ar.mahermuaiqly": "ماهر المعیقلی"
+};
+
 function showStatus(message) {
   if (status) status.textContent = message;
 }
@@ -69,11 +78,13 @@ function highlightAyah() {
   if (!surahText) return;
 
   const verses = surahText.querySelectorAll(".ayah");
+
   verses.forEach((verse, index) => {
     verse.classList.toggle("active", index === currentIndex);
   });
 
   const active = verses[currentIndex];
+
   if (active) {
     active.scrollIntoView({
       behavior: "smooth",
@@ -98,7 +109,8 @@ function showVerses() {
 
     const number = document.createElement("small");
     number.className = "ayah-number";
-    number.textContent = " ﴿" +
+    number.textContent =
+      " ﴿" +
       new Intl.NumberFormat("fa-IR").format(ayah.numberInSurah) +
       "﴾ ";
 
@@ -116,13 +128,17 @@ async function loadSurah() {
   if (!surahNumber) return;
 
   loading = true;
-  audio.pause();
-  audio.removeAttribute("src");
-  audio.load();
+
+  if (audio) {
+    audio.pause();
+    audio.removeAttribute("src");
+    audio.load();
+  }
 
   ayahs = [];
   currentIndex = 0;
   surahText.replaceChildren();
+
   showStatus("در حال دریافت آیات سوره...");
 
   try {
@@ -133,6 +149,7 @@ async function loadSurah() {
     if (!response.ok) throw new Error("خطا در دریافت متن");
 
     const result = await response.json();
+
     if (result.code !== 200 || !result.data?.ayahs) {
       throw new Error("متن سوره دریافت نشد");
     }
@@ -144,7 +161,9 @@ async function loadSurah() {
       "متن سوره آماده است. برای شروع قرائت، دکمه پخش را بزنید."
     );
   } catch (error) {
-    showStatus("دریافت متن قرآن ناموفق بود. اتصال اینترنت را بررسی کنید.");
+    showStatus(
+      "دریافت متن قرآن ناموفق بود. اتصال اینترنت را بررسی کنید."
+    );
   } finally {
     loading = false;
   }
@@ -182,15 +201,23 @@ async function loadReciters() {
     reciters.sort((a, b) => {
       const ai = preferred.indexOf(a.identifier);
       const bi = preferred.indexOf(b.identifier);
-      return (ai === -1 ? 999 : ai) - (bi === -1 ? 999 : bi);
+
+      return (ai === -1 ? 999 : ai) -
+             (bi === -1 ? 999 : bi);
     });
 
     reciterSelect.replaceChildren();
 
     reciters.forEach((reciter) => {
       const option = document.createElement("option");
+
       option.value = reciter.identifier;
-      option.textContent = reciter.englishName || reciter.name;
+
+      option.textContent =
+        reciterNames[reciter.identifier] ||
+        reciter.name ||
+        "قاری قرآن";
+
       reciterSelect.appendChild(option);
     });
 
@@ -203,20 +230,24 @@ async function loadReciters() {
     }
 
     showStatus("قاری را انتخاب کنید و سپس دکمه پخش را بزنید.");
+
   } catch (error) {
     reciterSelect.replaceChildren();
 
     const option = document.createElement("option");
     option.value = "ar.alafasy";
-    option.textContent = "مشاری العفاسی";
+    option.textContent = "مشاری بن راشد العفاسی";
+
     reciterSelect.appendChild(option);
 
-    showStatus("فهرست قاریان بارگذاری نشد؛ قاری پیش‌فرض انتخاب شده است.");
+    showStatus(
+      "فهرست قاریان بارگذاری نشد؛ قاری پیش‌فرض انتخاب شده است."
+    );
   }
 }
 
 function playCurrentAyah() {
-  if (!ayahs.length || !reciterSelect) return;
+  if (!ayahs.length || !reciterSelect || !audio) return;
 
   const ayah = ayahs[currentIndex];
   const reciter = reciterSelect.value || "ar.alafasy";
