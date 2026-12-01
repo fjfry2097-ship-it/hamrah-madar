@@ -1,16 +1,19 @@
 
 (() => {
+  "use strict";
+
   const main = document.querySelector("main");
   const quran = document.getElementById("quran");
   const duas = document.getElementById("duas");
   const cheleh = document.getElementById("cheleh");
   const months = document.getElementById("months");
 
-  if (!main || !quran || !duas) return;
-
   const surahSelect = document.getElementById("surahSelect");
   const duaSelect = document.getElementById("duaSelect");
 
+  if (!main || !quran || !duas) return;
+
+  // فهرست سوره‌ها
   const surahs = [
     ["1", "سوره حمد"],
     ["2", "سوره بقره"],
@@ -34,163 +37,211 @@
     ["112", "سوره توحید"]
   ];
 
+  // دسته‌بندی دعاها و زیارت‌ها
+  const duaCategories = {
+    duas: [
+      "kumayl",
+      "tawassul",
+      "nudba"
+    ],
+    ziyarat: [
+      "waritha"
+    ],
+    audio: [
+      "kumayl",
+      "tawassul",
+      "nudba",
+      "waritha"
+    ]
+  };
+
+  const categoryTitles = {
+    quran: "فهرست سوره‌ها",
+    duas: "دعاهای کاربردی",
+    ziyarat: "فهرست زیارت‌ها",
+    audio: "دعاها و زیارت‌های صوتی"
+  };
+
+  // ظاهر برنامه
   const style = document.createElement("style");
 
   style.textContent = `
-    .main-nav { display:none !important; }
+    body {
+      padding-bottom: 75px;
+    }
+
+    .main-nav {
+      display: none !important;
+    }
+
+    .library-hidden {
+      display: none !important;
+    }
 
     .library-screen {
-      background:#fbfaf6;
-      min-height:65vh;
-      padding:15px 0;
+      background: #fbfaf6;
+      min-height: 65vh;
+      padding: 15px 0;
     }
 
     .library-heading {
-      text-align:center;
-      color:#315342;
-      margin:10px 0 20px;
+      text-align: center;
+      color: #315342;
+      margin: 12px 0 22px;
     }
 
     .library-heading h2 {
-      font-size:20px;
-      margin:5px;
+      font-size: 20px;
+      margin: 6px;
+    }
+
+    .library-heading p {
+      color: #758078;
+      font-size: 13px;
     }
 
     .library-grid {
-      display:grid;
-      grid-template-columns:repeat(2,minmax(0,1fr));
-      gap:12px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
     }
 
     .library-card {
-      background:white;
-      border:1px solid #e4e9e4;
-      border-radius:17px;
-      min-height:125px;
-      padding:17px 10px;
-      color:#315342;
-      font-family:inherit;
-      cursor:pointer;
-      text-align:center;
-      box-shadow:0 2px 6px #00000009;
+      background: white;
+      border: 1px solid #e4e9e4;
+      border-radius: 17px;
+      min-height: 125px;
+      padding: 17px 10px;
+      color: #315342;
+      font-family: inherit;
+      cursor: pointer;
+      text-align: center;
+      box-shadow: 0 2px 6px #00000009;
     }
 
     .library-card .symbol {
-      display:block;
-      font-size:30px;
-      margin-bottom:8px;
-      color:#557b68;
+      display: block;
+      font-size: 30px;
+      margin-bottom: 8px;
+      color: #557b68;
     }
 
     .library-card strong {
-      display:block;
-      font-size:14px;
+      display: block;
+      font-size: 14px;
     }
 
     .library-card small {
-      color:#758078;
-      font-size:11px;
+      display: block;
+      color: #758078;
+      font-size: 11px;
+      margin-top: 7px;
     }
 
     .library-list {
-      display:grid;
-      gap:9px;
+      display: grid;
+      gap: 9px;
     }
 
     .library-item {
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      gap:10px;
-      background:white;
-      border:1px solid #e4e9e4;
-      border-radius:13px;
-      padding:13px;
-      color:#29352f;
-      font-family:inherit;
-      text-align:right;
-      cursor:pointer;
-      width:100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: white;
+      border: 1px solid #e4e9e4;
+      border-radius: 13px;
+      padding: 14px;
+      color: #29352f;
+      font-family: inherit;
+      text-align: right;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .library-number {
+      color: #557b68;
+      font-size: 12px;
+      min-width: 25px;
+    }
+
+    .library-arrow {
+      color: #557b68;
+      font-size: 20px;
+    }
+
+    .library-back {
+      border: 0;
+      background: #edf4ef;
+      color: #315342;
+      border-radius: 20px;
+      padding: 9px 16px;
+      font-family: inherit;
+      margin-bottom: 15px;
+      cursor: pointer;
+    }
+
+    .library-search {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #e4e9e4;
+      border-radius: 12px;
+      font-family: inherit;
+      margin-bottom: 13px;
+      background: white;
+      box-sizing: border-box;
+    }
+
+    .library-bottom {
+      position: fixed;
+      bottom: 0;
+      right: 0;
+      left: 0;
+      z-index: 100;
+      background: white;
+      border-top: 1px solid #e4e9e4;
+      display: flex;
+      justify-content: space-around;
+      padding: 10px 5px;
+      padding-bottom: calc(10px + env(safe-area-inset-bottom));
+    }
+
+    .library-bottom button {
+      border: 0;
+      background: #edf4ef;
+      color: #315342;
+      border-radius: 22px;
+      padding: 9px 13px;
+      font-family: inherit;
+      font-size: 12px;
+      cursor: pointer;
     }
 
     .library-item:active,
     .library-card:active {
-      background:#edf4ef;
+      background: #edf4ef;
     }
 
-    .library-number {
-      color:#557b68;
-      font-size:12px;
-      min-width:25px;
-    }
-
-    .library-arrow {
-      color:#557b68;
-      font-size:18px;
-    }
-
-    .library-back {
-      border:0;
-      background:#edf4ef;
-      color:#315342;
-      border-radius:20px;
-      padding:9px 16px;
-      font-family:inherit;
-      margin-bottom:15px;
-      cursor:pointer;
-    }
-
-    .library-search {
-      width:100%;
-      padding:12px;
-      border:1px solid #e4e9e4;
-      border-radius:12px;
-      font-family:inherit;
-      margin-bottom:13px;
-      background:white;
-    }
-
-    .library-bottom {
-      position:fixed;
-      bottom:0;
-      right:0;
-      left:0;
-      z-index:20;
-      background:white;
-      border-top:1px solid #e4e9e4;
-      display:flex;
-      justify-content:space-around;
-      padding:10px 5px calc(10px + env(safe-area-inset-bottom));
-    }
-
-    .library-bottom button {
-      border:0;
-      background:#edf4ef;
-      color:#315342;
-      border-radius:22px;
-      padding:8px 13px;
-      font-family:inherit;
-      font-size:12px;
-    }
-
-    .library-hidden {
-      display:none !important;
+    #libraryItems {
+      margin-bottom: 20px;
     }
   `;
 
   document.head.appendChild(style);
 
+  // ساخت صفحه‌ها
   const home = document.createElement("section");
-  home.className = "library-screen section";
   home.id = "libraryHome";
+  home.className = "library-screen section";
 
   const list = document.createElement("section");
-  list.className = "library-screen section library-hidden";
   list.id = "libraryList";
+  list.className = "library-screen section library-hidden";
 
   main.prepend(list);
   main.prepend(home);
 
+  // نوار پایین
   const bottom = document.createElement("nav");
   bottom.className = "library-bottom";
 
@@ -203,30 +254,34 @@
   document.body.appendChild(bottom);
 
   let currentCategory = "quran";
-  let currentReader = null;
   let currentItems = [];
 
+  // مخفی کردن صفحه‌های دیگر
   function hideAll() {
     [home, list, quran, duas, cheleh, months].forEach(section => {
-      if (section) section.classList.add("library-hidden");
+      if (section) {
+        section.classList.add("library-hidden");
+      }
     });
   }
 
+  // صفحه اصلی دسته‌بندی
   function showHome() {
     hideAll();
     home.classList.remove("library-hidden");
-    currentReader = null;
     renderHome();
+    window.scrollTo(0, 0);
   }
 
   function renderHome() {
     home.innerHTML = `
       <div class="library-heading">
-        <h2>همراه مادر</h2>
-        <p>قرآن، دعاها و زیارت‌های دوران بارداری</p>
+        <h2>همراه مادر ♡</h2>
+        <p>همراهی آرام در دوران بارداری</p>
       </div>
 
       <div class="library-grid">
+
         <button class="library-card" data-category="quran">
           <span class="symbol">۞</span>
           <strong>فهرست سوره‌ها</strong>
@@ -262,6 +317,7 @@
           <strong>ماه‌های بارداری</strong>
           <small>همراهی در ماه‌های بارداری</small>
         </button>
+
       </div>
     `;
 
@@ -272,24 +328,22 @@
     });
   }
 
+  // خواندن فهرست دعاها از فایل dua.js
   function getDuaItems(category) {
     if (!duaSelect) return [];
 
+    const allowed = duaCategories[category] || [];
+
     return Array.from(duaSelect.options)
-      .filter(option => option.value)
-      .filter(option => {
-        if (category === "ziyarat") {
-          return option.value === "waritha";
-        }
-        return true;
-      })
+      .filter(option => allowed.includes(option.value))
       .map(option => ({
         id: option.value,
-        title: option.textContent,
+        title: option.textContent.trim(),
         type: "dua"
       }));
   }
 
+  // باز کردن دسته‌بندی
   function openCategory(category) {
     currentCategory = category;
 
@@ -300,8 +354,7 @@
 
       if (target) {
         target.classList.remove("library-hidden");
-
-        addBackButton(target, () => showHome());
+        addBackButton(target, showHome);
       }
 
       return;
@@ -323,22 +376,19 @@
     renderList(items);
   }
 
+  // صفحه فهرست
   function renderList(items) {
     hideAll();
     list.classList.remove("library-hidden");
 
-    const titles = {
-      quran: "فهرست سوره‌ها",
-      duas: "دعاهای کاربردی",
-      ziyarat: "فهرست زیارت‌ها",
-      audio: "دعاهای صوتی"
-    };
-
     list.innerHTML = `
-      <button class="library-back" id="listBack">← بازگشت</button>
+      <button class="library-back" id="listBack">
+        ← بازگشت
+      </button>
 
       <div class="library-heading">
-        <h2>${titles[currentCategory] || "فهرست"}</h2>
+        <h2>${categoryTitles[currentCategory] || "فهرست"}</h2>
+        <p>مورد دلخواه را انتخاب کن</p>
       </div>
 
       <input
@@ -350,7 +400,8 @@
       <div class="library-list" id="libraryItems"></div>
     `;
 
-    list.querySelector("#listBack").addEventListener("click", showHome);
+    list.querySelector("#listBack")
+      .addEventListener("click", showHome);
 
     const container = list.querySelector("#libraryItems");
 
@@ -363,7 +414,8 @@
 
         const number = document.createElement("span");
         number.className = "library-number";
-        number.textContent = new Intl.NumberFormat("fa-IR").format(index + 1);
+        number.textContent =
+          new Intl.NumberFormat("fa-IR").format(index + 1);
 
         const title = document.createElement("strong");
         title.textContent = item.title;
@@ -382,20 +434,28 @@
       });
 
       if (!filtered.length) {
-        container.textContent = "موردی پیدا نشد.";
+        container.textContent = "موردی در این فهرست وجود ندارد.";
       }
     }
 
     draw(items);
 
-    list.querySelector("#librarySearch").addEventListener("input", event => {
-      const query = event.target.value.trim();
-      draw(items.filter(item => item.title.includes(query)));
-    });
+    list.querySelector("#librarySearch")
+      .addEventListener("input", event => {
+        const query = event.target.value.trim();
+
+        draw(
+          items.filter(item => item.title.includes(query))
+        );
+      });
+
+    window.scrollTo(0, 0);
   }
 
+  // دکمه بازگشت
   function addBackButton(section, callback) {
-    if (section.querySelector(".library-back")) return;
+    section.querySelectorAll(".library-back")
+      .forEach(button => button.remove());
 
     const button = document.createElement("button");
     button.className = "library-back";
@@ -406,25 +466,30 @@
     section.prepend(button);
   }
 
+  // باز کردن متن و پخش‌کننده
   function openReader(item) {
     hideAll();
-    currentReader = item;
 
     if (item.type === "quran") {
       quran.classList.remove("library-hidden");
 
       if (surahSelect) {
         surahSelect.value = item.id;
-        surahSelect.dispatchEvent(new Event("change"));
+        surahSelect.dispatchEvent(
+          new Event("change", { bubbles: true })
+        );
       }
 
       addBackButton(quran, () => renderList(currentItems));
+
     } else {
       duas.classList.remove("library-hidden");
 
       if (duaSelect) {
         duaSelect.value = item.id;
-        duaSelect.dispatchEvent(new Event("change"));
+        duaSelect.dispatchEvent(
+          new Event("change", { bubbles: true })
+        );
       }
 
       addBackButton(duas, () => renderList(currentItems));
@@ -433,6 +498,7 @@
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
+  // دکمه‌های پایین صفحه
   document.getElementById("libraryHomeBtn")
     .addEventListener("click", showHome);
 
@@ -442,5 +508,7 @@
   document.getElementById("libraryDuaBtn")
     .addEventListener("click", () => openCategory("duas"));
 
+  // شروع برنامه
   showHome();
+
 })();
