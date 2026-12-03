@@ -349,6 +349,10 @@
     if (translating || language !== "en") return;
     translating = true;
     records.forEach(record => {
+      if (record.type === "characterData") {
+        translateTextNode(record.target);
+        return;
+      }
       record.addedNodes.forEach(node => {
         if (node.nodeType === Node.TEXT_NODE) translateTextNode(node);
         else if (node.nodeType === Node.ELEMENT_NODE) translateElement(node);
@@ -359,7 +363,7 @@
 
   document.addEventListener("DOMContentLoaded", () => {
     installToggle();
-    observer.observe(document.body, { childList: true, subtree: true });
+    observer.observe(document.body, { childList: true, characterData: true, subtree: true });
   });
   if (document.readyState !== "loading") {
     installToggle();
