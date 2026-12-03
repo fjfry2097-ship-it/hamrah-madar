@@ -391,6 +391,9 @@
     .mother-prayer-arabic { color: #354c40; font-family: serif; font-size: 21px; line-height: 2.1; text-align: center; margin: 12px 0; }
     .mother-prayer-meaning { color: #526158; font-size: 14px; line-height: 2; }
     .mother-prayer-card a { color: #557b68; font-size: 13px; }
+    .mother-prayer-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 12px; }
+    .mother-prayer-copy { border: 0; border-radius: 10px; padding: 8px 12px; background: #edf4ef; color: #355b45; font: inherit; font-size: 12px; cursor: pointer; }
+    .mother-prayer-copy-status { color: #718075; font-size: 11px; line-height: 1.8; }
     .month-disclaimer { margin: 18px 4px; padding: 12px; border-radius: 12px; background: #f3f6f0; color: #68756d; font-size: 12px; line-height: 1.9; }
     #monthNote { display: block; width: 100%; box-sizing: border-box; margin: 12px 0; padding: 12px; border: 1px solid #dce7df; border-radius: 12px; background: #fff; color: #29352f; font: inherit; line-height: 1.9; resize: vertical; }
     @media (prefers-reduced-motion: reduce) { .calm-breath, .calm-breath.breathing-active { animation: none; transition: none; } }
@@ -751,7 +754,30 @@
       source.target = "_blank";
       source.rel = "noopener noreferrer";
       source.textContent = "مشاهده آیه در قرآن";
-      card.append(heading, reference, arabic, meaning, source);
+      const actions = document.createElement("div");
+      actions.className = "mother-prayer-actions";
+      const copy = document.createElement("button");
+      copy.type = "button";
+      copy.className = "mother-prayer-copy";
+      copy.textContent = "کپی دعا و ترجمه";
+      const copyStatus = document.createElement("small");
+      copyStatus.className = "mother-prayer-copy-status";
+      copyStatus.setAttribute("role", "status");
+      copyStatus.setAttribute("aria-live", "polite");
+      copy.addEventListener("click", async () => {
+        const content = prayer.title + "\\n" + prayer.reference + "\\n" + prayer.arabic + "\\n" + prayer.meaning;
+        try {
+          if (!navigator.clipboard || !navigator.clipboard.writeText) {
+            throw new Error("Clipboard unavailable");
+          }
+          await navigator.clipboard.writeText(content);
+          copyStatus.textContent = "متن دعا و ترجمه کپی شد.";
+        } catch (error) {
+          copyStatus.textContent = "کپی خودکار در این مرورگر در دسترس نیست؛ می‌توانی متن را انتخاب کنی.";
+        }
+      });
+      actions.append(copy, copyStatus);
+      card.append(heading, reference, arabic, meaning, source, actions);
       container.appendChild(card);
     });
   }
