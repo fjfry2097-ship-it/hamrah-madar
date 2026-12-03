@@ -14,21 +14,21 @@ const duaItems = {
     audio: "https://mp3.duas.org/mohd_naqvi/tawwasul.mp3",
     arabic: "اللَّهُمَّ إِنِّي أَسْأَلُكَ وَأَتَوَجَّهُ إِلَيْكَ بِنَبِيِّكَ نَبِيِّ الرَّحْمَةِ",
     translation: "خدایا، از تو درخواست می‌کنم و به‌سوی تو روی می‌آورم به‌وسیله پیامبرت، پیامبر رحمت.",
-    source: "https://persianquran.com/dua/mafatih/46/"
+    source: "https://sartitrha.ir/doa/tavassol"
   },
   nudba: {
     title: "دعای ندبه",
     audio: "https://mp3.duas.org/mohd_naqvi/nudba.mp3",
     arabic: "الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ وَصَلَّى اللَّهُ عَلَى سَيِّدِنَا مُحَمَّدٍ",
     translation: "ستایش مخصوص خداوند، پروردگار جهانیان است و درود خدا بر سرور ما محمد.",
-    source: "https://najaf.click/fa/mafatih/mf_3dff82a8d42707ccb5f2"
+    source: "https://sartitrha.ir/doa/nodbeh"
   },
   waritha: {
     title: "زیارت وارث",
     audio: "https://mp3.duas.org/mohd_naqvi/waritha.mp3",
     arabic: "السَّلَامُ عَلَيْكَ يَا وَارِثَ آدَمَ صَفْوَةِ اللَّهِ",
     translation: "سلام بر تو ای وارث آدم، برگزیده خدا.",
-    source: "https://theshia.org/fa/ziyarat/waritha/"
+    source: "https://sartitrha.ir/doa/vares"
   }
 };
 
