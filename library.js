@@ -2,6 +2,18 @@
 (() => {
   "use strict";
 
+// دسترسی امن به ذخیره‌سازی؛ در حالت خصوصی/محدود برنامه متوقف نمی‌شود.
+function librarySafeGet(key) {
+  try { return window.localStorage.getItem(key); } catch (_) { return null; }
+}
+function librarySafeSet(key, value) {
+  try { window.localStorage.setItem(key, value); return true; } catch (_) { return false; }
+}
+function librarySafeRemove(key) {
+  try { window.localStorage.removeItem(key); return true; } catch (_) { return false; }
+}
+
+
   const main = document.querySelector("main");
   const quran = document.getElementById("quran");
   const duas = document.getElementById("duas");
@@ -746,7 +758,7 @@
 
   function renderMonths() {
     if (!months) return;
-    const saved = JSON.parse(localStorage.getItem("hamrah-madar-month-notes") || "{}");
+    const saved = JSON.parse(librarySafeGet("hamrah-madar-month-notes") || "{}");
     months.innerHTML = `
       <div class="library-heading"><h2>دفتر همراهی ماه‌به‌ماه</h2><p>یادداشت‌هایی آرام برای ثبت احساسات و خاطره‌ها</p></div>
       <div class="library-list" id="monthEntries"></div>
@@ -777,7 +789,7 @@
 
   function openMonthNote(index, description, prompt) {
     const [title] = monthEntries[index];
-    const saved = JSON.parse(localStorage.getItem("hamrah-madar-month-notes") || "{}");
+    const saved = JSON.parse(librarySafeGet("hamrah-madar-month-notes") || "{}");
     months.innerHTML = `
       <button class="library-back" id="monthBack" type="button">← بازگشت به ماه‌ها</button>
       <div class="library-heading"><h2>${title}</h2><p>${description}</p></div>
@@ -789,9 +801,9 @@
     months.querySelector("#monthNote").value = saved[index] || "";
     months.querySelector("#monthBack").addEventListener("click", renderMonths);
     months.querySelector("#saveMonthNote").addEventListener("click", () => {
-      const notes = JSON.parse(localStorage.getItem("hamrah-madar-month-notes") || "{}");
+      const notes = JSON.parse(librarySafeGet("hamrah-madar-month-notes") || "{}");
       notes[index] = months.querySelector("#monthNote").value;
-      localStorage.setItem("hamrah-madar-month-notes", JSON.stringify(notes));
+      librarySafeSet("hamrah-madar-month-notes", JSON.stringify(notes));
       months.querySelector("#monthSaveStatus").textContent = "یادداشتت در همین دستگاه ذخیره شد.";
     });
   }
@@ -973,14 +985,14 @@
     `;
     addBackButton(heartNotes, showHome);
     const field = heartNotes.querySelector("#heartNoteText");
-    field.value = localStorage.getItem("hamrah-madar-heart-note") || "";
+    field.value = librarySafeGet("hamrah-madar-heart-note") || "";
     heartNotes.querySelector("#saveHeartNote").addEventListener("click", () => {
-      localStorage.setItem("hamrah-madar-heart-note", field.value);
+      librarySafeSet("hamrah-madar-heart-note", field.value);
       heartNotes.querySelector("#heartNoteStatus").textContent = "نوشته‌ات روی همین دستگاه نگهداری شد.";
     });
     heartNotes.querySelector("#clearHeartNote").addEventListener("click", () => {
       field.value = "";
-      localStorage.removeItem("hamrah-madar-heart-note");
+      librarySafeRemove("hamrah-madar-heart-note");
       heartNotes.querySelector("#heartNoteStatus").textContent = "نوشته قبلی پاک شد؛ هر وقت خواستی می‌توانی دوباره بنویسی.";
     });
   }
