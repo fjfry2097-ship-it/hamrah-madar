@@ -44,14 +44,15 @@ section.innerHTML = `
     <option value="waritha">زیارت وارث</option>
   </select>
 
-  <div class="arabic" id="duaArabic"></div>
+  <h3 id="duaTitle" class="dua-title"></h3>
+  <div class="arabic" id="duaArabic" lang="ar" dir="rtl"></div>
 
   <p class="translation" id="duaTranslation"></p>
 
   <label>قرائت صوتی</label>
-  <audio id="duaAudio" controls preload="none"></audio>
+  <audio id="duaAudio" controls preload="none" aria-label="پخش صوت دعا یا زیارت"></audio>
 
-  <p id="duaStatus" class="muted">
+  <p id="duaStatus" class="muted" role="status" aria-live="polite">
     برای شنیدن قرائت، دکمه پخش را بزن.
   </p>
 
@@ -71,12 +72,17 @@ section.innerHTML = `
 const duaSelect = document.getElementById("duaSelect");
 const duaAudio = document.getElementById("duaAudio");
 const duaArabic = document.getElementById("duaArabic");
+const duaTitle = document.getElementById("duaTitle");
+const duaStorageKey = "hamrah-madar-selected-dua";
 const duaTranslation = document.getElementById("duaTranslation");
 const duaSource = document.getElementById("duaSource");
 const duaStatus = document.getElementById("duaStatus");
 
 function showDua() {
   const item = duaItems[duaSelect.value];
+  if (!item) return;
+  localStorage.setItem(duaStorageKey, duaSelect.value);
+  duaTitle.textContent = item.title;
 
   duaAudio.pause();
   duaAudio.src = item.audio;
@@ -85,8 +91,11 @@ function showDua() {
   duaArabic.textContent = item.arabic;
   duaTranslation.textContent = item.translation;
   duaSource.href = item.source;
-  duaStatus.textContent = "قرائت " + item.title + " آماده پخش است.";
+  duaStatus.textContent = "برای شنیدن قرائت، دکمه پخش را بزن.";
 }
+
+const savedDua = localStorage.getItem(duaStorageKey);
+if (savedDua && duaItems[savedDua]) duaSelect.value = savedDua;
 
 duaSelect.addEventListener("change", showDua);
 
@@ -96,6 +105,16 @@ duaAudio.addEventListener("error", () => {
 
 duaAudio.addEventListener("playing", () => {
   duaStatus.textContent = "در حال پخش قرائت...";
+});
+
+duaAudio.addEventListener("waiting", () => {
+  duaStatus.textContent = "در حال دریافت فایل صوتی...";
+});
+
+duaAudio.addEventListener("pause", () => {
+  if (!duaAudio.ended && duaAudio.currentTime > 0) {
+    duaStatus.textContent = "قرائت متوقف شد.";
+  }
 });
 
 duaAudio.addEventListener("ended", () => {
