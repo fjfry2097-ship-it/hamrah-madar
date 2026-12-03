@@ -44,6 +44,7 @@
     "ثبت روزهای انجام چله": "Track completed days",
     "تعداد روزهای انجام‌شده": "Completed days",
     "ثبت یک روز": "Mark one day",
+    "امروز ثبت شده": "Already recorded today",
     "شروع دوباره": "Start again",
     "دفتر همراهی ماه‌به‌ماه": "Your month-by-month journal",
     "یادداشت‌هایی آرام برای ثبت احساسات و خاطره‌ها": "A gentle space for feelings and memories",
