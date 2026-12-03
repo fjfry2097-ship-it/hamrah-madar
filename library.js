@@ -595,9 +595,9 @@
 
   function renderPregnancyQuran() {
     pregnancyQuran.innerHTML = `
-      <div class="library-heading"><h2>قرآن و سوره‌های دوران بارداری</h2><p>پیشنهادهای معنوی برای همراهی در هر ماه؛ بدون اجبار و تکلیف</p></div>
+      <div class="library-heading"><h2>قرآن و سوره‌های دوران بارداری</h2><p>هر ماه، فرصتی تازه برای خلوتی شیرین با خدا و سپردن دل به مهربانی او</p></div>
       <div class="library-list" id="pregnancySurahList"></div>
-      <div class="month-disclaimer">این دسته‌بندی، پیشنهاد موضوعی برای تلاوت و تأمل است؛ نه نسخه عبادی واجب و نه ادعای اثر قطعی بر سلامت، جنسیت یا ویژگی‌های جنین. برای تلاوت، متن کامل و صوت هر سوره از بخش قرآن در دسترس است.</div>
+      <div class="month-disclaimer">مادر نازنین، هر سوره را هر زمان که دلت خواست بخوان؛ با آرامش، عشق و امید. خداوند از نجواهای دل تو آگاه است. متن کامل و قرائت صوتی سوره‌ها در بخش قرآن همراه توست.</div>
     `;
     addBackButton(pregnancyQuran, showHome);
     const container = pregnancyQuran.querySelector("#pregnancySurahList");
