@@ -348,14 +348,21 @@
 
   // خواندن فهرست دعاها از فایل dua.js
   function getDuaItems(category) {
-    const catalog = duaCatalog[category] || [];
-    const availableIds = new Set(
-      duaSelect ? Array.from(duaSelect.options).map(option => option.value) : []
-    );
+    const availableOptions = duaSelect ? Array.from(duaSelect.options) : [];
+    const availableIds = new Set(availableOptions.map(option => option.value));
 
+    if (category === "audio") {
+      return availableOptions.map(option => ({
+        id: option.value,
+        title: option.textContent.trim(),
+        type: "dua",
+        available: true
+      }));
+    }
+
+    const catalog = duaCatalog[category] || [];
     return catalog.map(item => ({
       ...item,
-      title: item.title,
       type: "dua",
       available: availableIds.has(item.id)
     }));
