@@ -134,7 +134,7 @@ section.innerHTML = `
   <audio id="duaAudio" controls preload="none" aria-label="پخش صوت دعا یا زیارت"></audio>
   <button id="retryDuaAudio" type="button" class="calm-start" hidden>تلاش دوباره برای دریافت و پخش صوت</button>
 
-  <p id="duaStatus" class="muted" role="status" aria-live="polite" role="status" aria-live="polite">
+  <p id="duaStatus" class="muted" role="status" aria-live="polite">
     هر وقت دلت خواست، می‌توانی به قرائت گوش بسپاری.
   </p>
 
