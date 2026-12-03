@@ -275,6 +275,8 @@
     "آرامش دل و امید به گشایش": "Peace of heart and hope for relief",
     "همراهی معنوی با روایت مادرانه حضرت مریم": "Spiritual reflection alongside Mary’s motherhood story"
     "متن و صوت در حال تکمیل": "Text and audio are being prepared"
+    "هر ماه، فرصتی تازه برای خلوتی شیرین با خدا و سپردن دل به مهربانی او": "Each month is a fresh opportunity for a tender moment with God and to rest your heart in His kindness",
+    "مادر نازنین، هر سوره را هر زمان که دلت خواست بخوان؛ با آرامش، عشق و امید. خداوند از نجواهای دل تو آگاه است. متن کامل و قرائت صوتی سوره‌ها در بخش قرآن همراه توست.": "Dear mother, read any surah whenever your heart wishes, with peace, love, and hope. God knows the whispers of your heart. The full text and audio recitation are waiting for you in the Quran section.",
   };
 
   const reverse = Object.fromEntries(
