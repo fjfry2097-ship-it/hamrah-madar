@@ -361,6 +361,17 @@
       cursor: pointer;
     }
 
+    .library-bottom button[aria-current="page"] {
+      background: #315342;
+      color: #fff;
+      box-shadow: 0 2px 8px #31534230;
+    }
+
+    .library-bottom button:focus-visible {
+      outline: 3px solid #d5a6ae;
+      outline-offset: 3px;
+    }
+
     .library-item:active,
     .library-card:active {
       background: #edf4ef;
@@ -586,8 +597,18 @@
   }
 
   // صفحه اصلی دسته‌بندی
+  function setBottomActive(activeId) {
+    ["libraryHomeBtn", "libraryQuranBtn", "libraryDuaBtn"].forEach(id => {
+      const button = document.getElementById(id);
+      if (!button) return;
+      if (id === activeId) button.setAttribute("aria-current", "page");
+      else button.removeAttribute("aria-current");
+    });
+  }
+
   function showHome() {
     hideAll();
+    setBottomActive("libraryHomeBtn");
     home.classList.remove("library-hidden");
     renderHome();
     window.scrollTo(0, 0);
@@ -960,6 +981,10 @@
   function openCategory(category) {
     currentCategory = category;
     currentSearchQuery = "";
+    setBottomActive(
+      category === "quran" ? "libraryQuranBtn" :
+      category === "duas" ? "libraryDuaBtn" : null
+    );
 
     if (category === "heartNotes") {
       hideAll();
