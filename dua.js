@@ -1,3 +1,11 @@
+// دسترسی امن به ذخیره‌سازی؛ محدودیت مرورگر نباید پخش دعا را از کار بیندازد.
+function duaSafeGet(key) {
+  try { return window.localStorage.getItem(key); } catch (_) { return null; }
+}
+function duaSafeSet(key, value) {
+  try { window.localStorage.setItem(key, value); return true; } catch (_) { return false; }
+}
+
 
 const section = document.getElementById("duas");
 
