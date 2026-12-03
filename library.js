@@ -9,6 +9,9 @@
   const months = document.getElementById("months");
   const calm = document.createElement("section");
   const pregnancyQuran = document.createElement("section");
+  const heartNotes = document.createElement("section");
+  heartNotes.id = "heartNotes";
+  heartNotes.className = "library-screen section library-hidden";
   pregnancyQuran.id = "pregnancyQuran";
   pregnancyQuran.className = "library-screen section library-hidden";
   calm.id = "calmMoment";
@@ -20,6 +23,7 @@
   if (!main || !quran || !duas) return;
   main.appendChild(calm);
   main.appendChild(pregnancyQuran);
+  main.appendChild(heartNotes);
 
   // فهرست سوره‌ها
   const surahs = [
@@ -411,7 +415,7 @@
   // مخفی کردن صفحه‌های دیگر
   function hideAll() {
     if (stopCalmSession) stopCalmSession();
-    [home, list, quran, duas, cheleh, months, calm, pregnancyQuran].forEach(section => {
+    [home, list, quran, duas, cheleh, months, calm, pregnancyQuran, heartNotes].forEach(section => {
       if (section) {
         section.classList.add("library-hidden");
       }
@@ -469,6 +473,12 @@
           <span class="symbol">۴۰</span>
           <strong>چله و اعمال عبادی</strong>
           <small>ثبت و پیگیری روزها</small>
+        </button>
+
+        <button class="library-card" data-category="heartNotes">
+          <span class="symbol">♡</span>
+          <strong>خلوت دل با خدا</strong>
+          <small>حرف‌های دلت را بنویس؛ بی‌قضاوت و بی‌عجله</small>
         </button>
 
         <button class="library-card" data-category="pregnancyQuran">
@@ -629,9 +639,38 @@
     });
   }
 
+  function renderHeartNotes() {
+    heartNotes.innerHTML = `
+      <div class="library-heading">
+        <h2>خلوت دل با خدا</h2>
+        <p>اینجا می‌توانی هر چه در دل داری، با زبان خودت بنویسی؛ شکر، امید، نگرانی‌ها، آرزوها و دعاهایت.</p>
+      </div>
+      <label for="heartNoteText">نجوای امروز من</label>
+      <textarea id="heartNoteText" rows="9" maxlength="5000" placeholder="خدایا... هر چه در دلت هست بنویس."></textarea>
+      <button class="calm-start" id="saveHeartNote" type="button">نگهداری نوشته‌ام</button>
+      <p id="heartNoteStatus" role="status" aria-live="polite"></p>
+      <div class="month-disclaimer">این خلوت، فقط برای دل توست. هر زمان خواستی بنویس و هر زمان نخواستی، فقط در آرامش بمان. نوشته‌ها روی همین دستگاه ذخیره می‌شوند.</div>
+    `;
+    addBackButton(heartNotes, showHome);
+    const field = heartNotes.querySelector("#heartNoteText");
+    field.value = localStorage.getItem("hamrah-madar-heart-note") || "";
+    heartNotes.querySelector("#saveHeartNote").addEventListener("click", () => {
+      localStorage.setItem("hamrah-madar-heart-note", field.value);
+      heartNotes.querySelector("#heartNoteStatus").textContent = "نوشته‌ات روی همین دستگاه نگهداری شد.";
+    });
+  }
+
   // باز کردن دسته‌بندی
   function openCategory(category) {
     currentCategory = category;
+
+    if (category === "heartNotes") {
+      hideAll();
+      heartNotes.classList.remove("library-hidden");
+      renderHeartNotes();
+      window.scrollTo(0, 0);
+      return;
+    }
 
     if (category === "pregnancyQuran") {
       hideAll();
