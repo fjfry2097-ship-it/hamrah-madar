@@ -405,3 +405,97 @@ footer {
     padding: 32px;
   }
 }
+
+
+/* هماهنگ‌سازی ظاهر صفحه اصلی با ساختار فعلی HTML */
+.hero {
+  text-align: center;
+  padding: 28px 18px 22px;
+  background: linear-gradient(145deg, #eaf2eb, #f8f5e9);
+  color: var(--deep);
+}
+.hero .logo {
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 8px;
+  display: grid;
+  place-items: center;
+  border-radius: 20px;
+  background: #ffffffb8;
+  color: var(--green);
+  font-size: 38px;
+}
+.hero h1 { margin: 4px 0; font-size: 25px; }
+.hero p { margin: 2px 0; color: #647269; font-size: 13px; }
+.main-nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px;
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+}
+.main-nav a {
+  text-decoration: none;
+  color: var(--deep);
+  background: var(--pale);
+  border-radius: 20px;
+  padding: 6px 12px;
+  font-size: 12px;
+}
+.section {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 18px;
+  margin: 14px 0;
+  scroll-margin-top: 12px;
+}
+.section h2 { color: var(--deep); font-size: 18px; margin: 0 0 10px; }
+.section p { color: #68756d; font-size: 13px; }
+.player-controls {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin: 15px 0;
+}
+.player-controls button,
+#markDay,
+#resetDays {
+  border: 0;
+  border-radius: 12px;
+  padding: 10px 14px;
+  background: var(--pale);
+  color: var(--deep);
+  font: inherit;
+  font-size: 13px;
+}
+#playQuran, #markDay {
+  background: var(--green);
+  color: #fff;
+}
+.month-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+}
+.month-list div {
+  padding: 12px 5px;
+  text-align: center;
+  border-radius: 12px;
+  background: var(--pale);
+  color: var(--deep);
+  font-size: 12px;
+}
+button, select, audio { max-width: 100%; }
+button:focus-visible, a:focus-visible, select:focus-visible {
+  outline: 2px solid #8eaa98;
+  outline-offset: 3px;
+}
+@media (max-width: 420px) {
+  .hero { padding-top: 20px; }
+  .month-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .section { padding: 15px; }
+}
