@@ -711,16 +711,24 @@
           id: option.value,
           title: option.textContent.trim(),
           type: "dua",
-          available: true
+          available: true,
+          stateText: "پیوند صوتی بیرونی؛ پخش و مجوز بررسی‌نشده"
         }));
     }
 
     const catalog = duaCatalog[category] || [];
-    return catalog.map(item => ({
-      ...item,
-      type: "dua",
-      available: availableIds.has(item.id)
-    }));
+    return catalog.map(item => {
+      const option = availableOptions.find(entry => entry.value === item.id);
+      const hasAudioLink = option?.dataset.hasAudio === "true";
+      return {
+        ...item,
+        type: "dua",
+        available: availableIds.has(item.id),
+        stateText: hasAudioLink
+          ? "گزیده متن؛ پیوند صوتی بیرونی، بررسی‌نشده"
+          : "گزیده متن؛ بدون فایل صوتی بررسی‌شده"
+      };
+    });
   }
 
   // دفتر همراهی ماه‌به‌ماه؛ یادداشت‌های شخصی و غیرپزشکی مادر
@@ -1165,10 +1173,10 @@
         titleWrap.style.flex = "1";
         titleWrap.appendChild(title);
 
-        if (item.available === false) {
+        if (item.stateText || item.available === false) {
           const state = document.createElement("small");
           state.className = "item-state";
-          state.textContent = "متن و صوت در حال تکمیل";
+          state.textContent = item.stateText || "این بخش هنوز آماده نیست";
           titleWrap.appendChild(state);
         }
 
