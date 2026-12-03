@@ -176,8 +176,8 @@
       { id: "ashura", title: "زیارت عاشورا" },
       { id: "waritha", title: "زیارت وارث" },
       { id: "aminallah", title: "زیارت امین‌الله" },
-      { id: "aal_yasin", title: "زیارت آل‌یاسین" },
-      { id: "jamea_kabira", title: "زیارت جامعه کبیره" }
+      { id: "alyasin", title: "زیارت آل‌یاسین" },
+      { id: "jamiakabira", title: "زیارت جامعه کبیره" }
     ]
   };
 
