@@ -342,6 +342,9 @@
     "برای مطالعه متن کامل، پیوند متن دعا در دسترس توست.": "The link to the complete prayer is here for you.",
     "فایل‌های صوتی از پیوندهای بیرونی دریافت می‌شوند؛ ممکن است دسترسی آن‌ها به اینترنت و فعال بودن منبع وابسته باشد.": "Audio files are loaded from external links; availability may depend on your internet connection and whether the source is online.",
     "بخش عربی، آغاز دعا یا زیارت را نمایش می‌دهد.": "The Arabic section displays the opening of the prayer or ziyarat.",
+    "گزیده آغازین دعا یا زیارت": "Opening excerpt of the prayer or ziyarat",
+    "گزیده آغازین دعا یا زیارت؛ نه متن کامل": "Opening excerpt of the prayer or ziyarat; not the complete text",
+
     "دعای هفتم صحیفه سجادیه": "Supplication 7 of al-Sahifa al-Sajjadiyya",
     "يَا مَنْ تُحَلُّ بِهِ عُقَدُ الْمَكَارِهِ، وَيَا مَنْ يَفْثَأُ بِهِ حَدُّ الشَّدَائِدِ، وَيَا مَنْ يُلْتَمَسُ مِنْهُ الْمَخْرَجُ إِلَى رَوْحِ الْفَرَجِ.": "O You through whom the knots of hardships are untied, through whom the severity of trials is eased, and from whom a way to relief and comfort is sought.",
     "ای آن‌که گره دشواری‌ها به دست تو گشوده می‌شود، و تندی سختی‌ها به لطف تو فرو می‌نشیند، و راه رهایی و آسایش از سوی تو جسته می‌شود.": "O You through whom the knots of hardship are untied, the intensity of trials is eased, and a way to relief and comfort is sought.",
