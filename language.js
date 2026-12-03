@@ -390,6 +390,10 @@
   let language = localStorage.getItem("hamrah-madar-language") || "fa";
   let translating = false;
 
+  const dynamicStatusTranslations = {
+    "در حال دریافت آیات سوره...": "Loading surah verses...",
+  };
+
   function translateValue(value) {
     const dictionary = language === "en" ? translations : reverse;
     if (dictionary[value]) return dictionary[value];
