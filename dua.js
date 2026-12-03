@@ -107,6 +107,7 @@ section.innerHTML = `
 
   <label>همراهی صوتی دعا</label>
   <audio id="duaAudio" controls preload="none" aria-label="پخش صوت دعا یا زیارت"></audio>
+  <button id="retryDuaAudio" type="button" class="calm-start" hidden>تلاش دوباره برای دریافت و پخش صوت</button>
 
   <p id="duaStatus" class="muted" role="status" aria-live="polite">
     هر وقت دلت خواست، می‌توانی به قرائت گوش بسپاری.
@@ -133,6 +134,7 @@ const duaStorageKey = "hamrah-madar-selected-dua";
 const duaTranslation = document.getElementById("duaTranslation");
 const duaSource = document.getElementById("duaSource");
 const duaStatus = document.getElementById("duaStatus");
+const retryDuaAudio = document.getElementById("retryDuaAudio");
 
 function showDua() {
   const item = duaItems[duaSelect.value];
@@ -145,11 +147,13 @@ function showDua() {
     duaAudio.src = item.audio;
     duaAudio.load();
     duaAudio.hidden = false;
+    retryDuaAudio.hidden = false;
   } else {
     duaAudio.pause();
     duaAudio.removeAttribute("src");
     duaAudio.load();
     duaAudio.hidden = true;
+    retryDuaAudio.hidden = true;
   }
 
   duaArabic.textContent = item.arabic;
@@ -165,8 +169,28 @@ if (savedDua && duaItems[savedDua]) duaSelect.value = savedDua;
 
 duaSelect.addEventListener("change", showDua);
 
+retryDuaAudio.addEventListener("click", async () => {
+  const item = duaItems[duaSelect.value];
+  if (!item || !item.audio) return;
+  duaStatus.textContent = "دوباره در حال دریافت فایل صوتی...";
+  duaAudio.pause();
+  duaAudio.src = item.audio;
+  duaAudio.load();
+  try {
+    await duaAudio.play();
+  } catch (error) {
+    duaStatus.textContent = "پخش خودکار انجام نشد؛ پس از آماده‌شدن فایل، دکمه پخش را بزن.";
+  }
+});
+
 duaAudio.addEventListener("error", () => {
-  duaStatus.textContent = "فعلاً پخش صوت در دسترس نیست؛ می‌توانی متن دعا را با آرامش بخوانی.";
+  duaStatus.textContent = "دریافت این فایل صوتی موفق نبود؛ می‌توانی دوباره تلاش کنی یا متن دعا را از پیوند منبع بخوانی.";
+});
+
+duaAudio.addEventListener("canplay", () => {
+  if (duaItems[duaSelect.value]?.audio) {
+    duaStatus.textContent = "قرائت آماده است؛ هر زمان خواستی پخش کن.";
+  }
 });
 
 duaAudio.addEventListener("playing", () => {
