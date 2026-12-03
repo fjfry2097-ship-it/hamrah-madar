@@ -26,7 +26,10 @@
     "اینجا می‌توانی لحظه‌ای آرام بگیری، با خدا نجوا کنی و به مهر مادرانه‌ات گوش بسپاری.": "A place to pause, whisper to God, and listen to the love within your mother's heart.",
     "ورود به دنیای قرآن": "Enter the world of the Quran",
     "نجوای دعا": "A prayerful whisper",
-    "با مهر؛ بی‌شتاب، بی‌اجبار، به انتخاب دل تو": "With love; unhurried, without pressure, guided by your heart"
+    "با مهر؛ بی‌شتاب، بی‌اجبار، به انتخاب دل تو": "With love; unhurried, without pressure, guided by your heart",
+    "دعای فرج (الهی عظم البلاء)": "Dua al-Faraj (Ilahi Azuma al-Bala)",
+    "إِلٰهِى عَظُمَ الْبَلاءُ، وَبَرِحَ الْخَفاءُ، وَانْكَشَفَ الْغِطاءُ، وَانْقَطَعَ الرَّجاءُ، وَضاقَتِ الْأَرْضُ، وَمُنِعَتِ السَّماءُ، وَأَنْتَ الْمُسْتَعانُ، وَإِلَيْكَ الْمُشْتَكىٰ، وَعَلَيْكَ الْمُعَوَّلُ فِى الشِّدَّةِ وَالرَّخاءِ.": "My God, the hardship has grown great, the hidden has become manifest, the veil has been lifted, hope has dwindled, the earth has become narrow, and the sky has withheld its blessings. You are the One whose help is sought; to You we turn in complaint, and upon You we rely in hardship and ease.",
+    "خدایا، گرفتاری بزرگ شد و پوشیده آشکار گشت و پرده کنار رفت و امید بریده و زمین تنگ شده و از خیرات آسمان دریغ شده است؛ پشتیبان تویی و شکایت به سوی توست و در سختی و آسانی تنها بر تو تکیه می‌کنیم.": "O God, the hardship has grown great, what was hidden has become clear, the veil has lifted, hope has dwindled, and the earth has become narrow. You are our support; to You we turn, and upon You we rely in hardship and ease.",
     "همراهی آرام در دوران بارداری": "A calm companion through pregnancy",
     "به نام خداوند مهربان": "In the name of the Most Merciful God",
     "لحظه‌ای آرام برای دل مادر": "A peaceful moment for a mother's heart",
