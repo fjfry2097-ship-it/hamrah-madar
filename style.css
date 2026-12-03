@@ -567,3 +567,11 @@ body.english-ui .arabic { direction: rtl; }
   min-height: 24px;
   line-height: 1.8;
 }
+
+
+#markDay:disabled {
+  opacity: .65;
+  cursor: not-allowed;
+  background: #dce8df;
+  color: #315342;
+}
