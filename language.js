@@ -167,6 +167,8 @@
     "دریافت صوت ناموفق بود؛ اتصال اینترنت را بررسی کن.": "Could not load audio. Check your internet connection.",
     "برای شنیدن قرائت، دکمه پخش را بزن.": "Press Play to hear the recitation.",
     "تلاش دوباره برای دریافت و پخش صوت": "Retry audio download and playback",
+    "پخش خودکار انجام نشد؛ پس از آماده‌شدن فایل، دکمه پخش را بزن.": "Automatic playback did not start; press play when the audio is ready.",
+    "در حال آماده‌سازی پیوند صوتی...": "Preparing the audio link...",
     "دوباره در حال دریافت فایل صوتی...": "Retrying audio download...",
     "پس از آماده‌شدن فایل، دکمه پخش را بزن.": "When the file is ready, press Play.",
     "قرائت آماده است؛ هر زمان خواستی پخش کن.": "The recitation is ready; play whenever you wish.",
