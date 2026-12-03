@@ -260,6 +260,20 @@
     "زیارت امین‌الله": "Ziyarat Amin Allah",
     "زیارت آل‌یاسین": "Ziyarat Aal Yasin",
     "زیارت جامعه کبیره": "Ziyarat Jami'a Kabira",
+    "سوره‌های پیشنهادی بارداری": "Suggested Surahs for Pregnancy",
+    "پیشنهادهای معنوی به تفکیک ماه‌های بارداری": "Spiritual reflections by month of pregnancy",
+    "قرآن و سوره‌های دوران بارداری": "Quran and Surahs During Pregnancy",
+    "پیشنهادهای معنوی برای همراهی در هر ماه؛ بدون اجبار و تکلیف": "Gentle spiritual suggestions for each month, with no pressure or obligation",
+    "این دسته‌بندی، پیشنهاد موضوعی برای تلاوت و تأمل است؛ نه نسخه عبادی واجب و نه ادعای اثر قطعی بر سلامت، جنسیت یا ویژگی‌های جنین. برای تلاوت، متن کامل و صوت هر سوره از بخش قرآن در دسترس است.": "These are thematic suggestions for recitation and reflection, not obligatory practices or claims of proven effects on a baby’s health, sex, or traits. Full text and recitation are available in the Quran section.",
+    "تأمل در نعمت‌ها و رحمت خداوند": "Reflect on God’s blessings and mercy",
+    "یادآوری امید و گشایش در کنار دشواری‌ها": "A reminder of hope and relief amid difficulties",
+    "تأمل در صبر، امید و توکل": "Reflect on patience, hope, and trust in God",
+    "توجه به حکمت و سفارش‌های لقمان درباره تربیت فرزند": "Reflect on wisdom and Luqman’s advice about raising a child",
+    "تأمل در روایت حضرت مریم و توکل بر خدا": "Reflect on the story of Mary and trust in God",
+    "یادآوری نعمت‌ها و شکرگزاری": "A reminder of blessings and gratitude",
+    "تأمل در مهر، حکمت و تربیت": "Reflect on compassion, wisdom, and nurturing",
+    "آرامش دل و امید به گشایش": "Peace of heart and hope for relief",
+    "همراهی معنوی با روایت مادرانه حضرت مریم": "Spiritual reflection alongside Mary’s motherhood story"
     "متن و صوت در حال تکمیل": "Text and audio are being prepared"
   };
 
