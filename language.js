@@ -92,6 +92,8 @@
     "قرائت متوقف شد.": "Recitation paused.",
     "دریافت صوت ناموفق بود؛ اتصال اینترنت را بررسی کن.": "Could not load audio. Check your internet connection.",
     "پخش صوت دعا یا زیارت": "Play supplication or ziyarat audio",
+    "در حال دریافت فایل صوتی آیه...": "Loading ayah audio...",
+    "چله کامل شد": "40-day practice completed",
     "قرائت صوتی": "Audio recitation",
     "مشاهده متن کامل و منبع": "View full text and source",
     "دعای کمیل": "Dua Kumayl",
