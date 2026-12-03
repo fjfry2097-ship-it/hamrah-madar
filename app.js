@@ -185,13 +185,28 @@ async function playCurrentAyah() {
 // -------------------------
 
 if (playButton) {
-  playButton.addEventListener("click", () => {
+  playButton.addEventListener("click", async () => {
     if (!audio.paused) {
       audio.pause();
       showStatus("قرائت متوقف شد.");
-    } else {
-      playCurrentAyah();
+      return;
     }
+
+    // اگر آیه فقط متوقف شده، از همان نقطه ادامه بده؛ از ابتدا پخش نکن.
+    if (audio.hasAttribute("src") && ayahs.length) {
+      if (audio.ended) audio.currentTime = 0;
+
+      try {
+        await audio.play();
+        showStatus(`در حال پخش آیه ${ayahs[currentIndex]?.numberInSurah || ""}...`);
+      } catch (error) {
+        console.error("Audio resume error:", error);
+        showStatus("پخش صدا انجام نشد. اینترنت یا دسترسی به فایل صوتی را بررسی کن.");
+      }
+      return;
+    }
+
+    playCurrentAyah();
   });
 }
 
