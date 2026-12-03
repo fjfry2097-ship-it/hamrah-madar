@@ -572,6 +572,7 @@
 
   let currentCategory = "quran";
   let currentItems = [];
+  let currentSearchQuery = "";
   let stopCalmSession = null;
 
   // مخفی کردن صفحه‌های دیگر
@@ -958,6 +959,7 @@
   // باز کردن دسته‌بندی
   function openCategory(category) {
     currentCategory = category;
+    currentSearchQuery = "";
 
     if (category === "heartNotes") {
       hideAll();
@@ -1165,16 +1167,14 @@
       }
     }
 
-    draw(items);
+    const searchInput = list.querySelector("#librarySearch");
+    searchInput.value = currentSearchQuery;
+    draw(items.filter(item => item.title.includes(currentSearchQuery)));
 
-    list.querySelector("#librarySearch")
-      .addEventListener("input", event => {
-        const query = event.target.value.trim();
-
-        draw(
-          items.filter(item => item.title.includes(query))
-        );
-      });
+    searchInput.addEventListener("input", event => {
+      currentSearchQuery = event.target.value.trim();
+      draw(items.filter(item => item.title.includes(currentSearchQuery)));
+    });
 
     window.scrollTo(0, 0);
   }
