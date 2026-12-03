@@ -322,7 +322,8 @@ if (reciterSelect) {
 const key = "hamrah-madar-cheleh-days";
 const datesKey = "hamrah-madar-cheleh-recorded-dates";
 
-let days = Math.min(40, Math.max(0, Number(localStorage.getItem(key) || 0)));
+const storedDays = Number.parseInt(localStorage.getItem(key) || "0", 10);
+let days = Number.isFinite(storedDays) ? Math.min(40, Math.max(0, storedDays)) : 0;
 let recordedDates = [];
 try {
   const parsedDates = JSON.parse(localStorage.getItem(datesKey) || "[]");
@@ -393,4 +394,11 @@ if (resetDays) {
 
 setupReciters();
 renderDays();
+
+// اگر برنامه هنگام نیمه‌شب باز مانده باشد، وضعیت ثبت روز تازه شود.
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) renderDays();
+});
+window.addEventListener("focus", renderDays);
+
 loadSurah();
