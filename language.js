@@ -142,6 +142,13 @@
     "دعای توسل": "Dua Tawassul",
     "دعای ندبه": "Dua Nudba",
     "زیارت وارث": "Ziyarat Warith",
+    "دعای عهد": "Dua Ahd",
+    "زیارت عاشورا": "Ziyarat Ashura",
+    "زیارت امین‌الله": "Ziyarat Amin Allah",
+    "زیارت آل‌یاسین": "Ziyarat Aal Yasin",
+    "زیارت جامعه کبیره": "Ziyarat Jami'a Kabira",
+    "خدایا، ای پروردگار نور بزرگ، کرسی بلند و دریای سرشار...": "O God, Lord of the great light, the lofty Throne, and the surging sea...",
+    "برای این مورد هنوز فایل صوتیِ بررسی‌شده به برنامه متصل نشده است؛ متن کامل از پیوند منبع در دسترس است.": "No verified audio is connected for this item yet; the complete text is available through the source link."
     "سوره حمد": "Surah Al-Fatiha",
     "سوره بقره": "Surah Al-Baqarah",
     "سوره آل‌عمران": "Surah Aal-e-Imran",
