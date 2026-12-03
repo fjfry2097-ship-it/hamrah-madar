@@ -21,7 +21,7 @@
     "در حال آماده‌سازی قرآن...": "Preparing the Quran...",
     "متن و قرائت صوتی دعاها و زیارت‌ها": "Supplication and ziyarat text with recitation",
     "متن آغازین، ترجمه و قرائت صوتی دعاها و زیارت‌ها": "Opening text, translation, and audio recitation of supplications and ziyarat",
-    "منبع صوت: آرشیو Duas.org؛ قرائت سید محمد نقوی.": "Audio source: Duas.org archive; recitation by Sayyid Mohammad Naqvi.",
+    "برای پخش صوت به اینترنت نیاز است؛ در صورت در دسترس نبودن صوت، متن کامل را از پیوند منبع مطالعه کن.": "An internet connection is required for audio. If audio is unavailable, read the full text through the source link.",
     "پیوند منبع متن برای مطالعه نسخه کامل ارائه شده است.": "The text-source link opens the complete version for reading."
     "ثبت روزهای انجام چله": "Track completed days",
     "تعداد روزهای انجام‌شده": "Completed days",
