@@ -342,6 +342,13 @@
     "برای مطالعه متن کامل، پیوند متن دعا در دسترس توست.": "The link to the complete prayer is here for you.",
     "فایل‌های صوتی از پیوندهای بیرونی دریافت می‌شوند؛ ممکن است دسترسی آن‌ها به اینترنت و فعال بودن منبع وابسته باشد.": "Audio files are loaded from external links; availability may depend on your internet connection and whether the source is online.",
     "بخش عربی، آغاز دعا یا زیارت را نمایش می‌دهد.": "The Arabic section displays the opening of the prayer or ziyarat.",
+    "دعای هفتم صحیفه سجادیه": "Supplication 7 of al-Sahifa al-Sajjadiyya",
+    "يَا مَنْ تُحَلُّ بِهِ عُقَدُ الْمَكَارِهِ، وَيَا مَنْ يَفْثَأُ بِهِ حَدُّ الشَّدَائِدِ، وَيَا مَنْ يُلْتَمَسُ مِنْهُ الْمَخْرَجُ إِلَى رَوْحِ الْفَرَجِ.": "O You through whom the knots of hardships are untied, through whom the severity of trials is eased, and from whom a way to relief and comfort is sought.",
+    "ای آن‌که گره دشواری‌ها به دست تو گشوده می‌شود، و تندی سختی‌ها به لطف تو فرو می‌نشیند، و راه رهایی و آسایش از سوی تو جسته می‌شود.": "O You through whom the knots of hardship are untied, the intensity of trials is eased, and a way to relief and comfort is sought.",
+    "دعای مشلول": "Dua al-Mashlul",
+    "اللَّهُمَّ إِنِّي أَسْأَلُكَ بِاسْمِكَ، بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ، يَا ذَا الْجَلَالِ وَالْإِكْرَامِ، يَا حَيُّ يَا قَيُّومُ، يَا حَيُّ لَا إِلَهَ إِلَّا أَنْتَ.": "O Allah, I beseech You by Your Name; in the name of Allah, the Most Compassionate, the Most Merciful. O Lord of Majesty and Honor, O Ever-Living, O Sustainer, there is no god but You.",
+    "خدایا، تو را به نامت می‌خوانم؛ به نام خداوند بخشنده مهربان، ای صاحب شکوه و بزرگواری، ای زنده و پاینده، ای زنده‌ای که جز تو معبودی نیست.": "O Allah, I call upon You by Your Name; in the name of the Most Compassionate, the Most Merciful. O Lord of Majesty and Honor, O Ever-Living and Sustainer, there is no god but You."
+
     "فعلاً پخش صوت در دسترس نیست؛ می‌توانی متن دعا را با آرامش بخوانی.": "Audio is temporarily unavailable; you can still read the prayer peacefully.",
     "در حال پخش قرائت دلنشین دعا...": "Playing the beautiful recitation...",
     "امیدواریم این لحظه، آرامش‌بخش دلت بوده باشد.": "May this moment have brought peace to your heart.",
