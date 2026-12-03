@@ -499,3 +499,24 @@ button:focus-visible, a:focus-visible, select:focus-visible {
   .month-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .section { padding: 15px; }
 }
+
+
+.language-toggle {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  border: 1px solid #dce7df;
+  border-radius: 20px;
+  background: #ffffffd9;
+  color: var(--deep);
+  padding: 7px 12px;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+.hero { position: relative; }
+body.english-ui { direction: ltr; }
+body.english-ui .library-item { text-align: left; }
+body.english-ui .tile { text-align: left; align-items: flex-start; }
+body.english-ui .quran-verses,
+body.english-ui .arabic { direction: rtl; }
