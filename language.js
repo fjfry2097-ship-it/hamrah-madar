@@ -89,7 +89,13 @@
     "سوره تین": "Surah At-Tin",
     "سوره قدر": "Surah Al-Qadr",
     "سوره نصر": "Surah An-Nasr",
-    "سوره توحید": "Surah Al-Ikhlas"
+    "سوره توحید": "Surah Al-Ikhlas",
+    "مشاری بن راشد العفاسی": "Mishary Rashid Alafasy",
+    "عبدالرحمن السدیس": "Abdul Rahman Al-Sudais",
+    "محمود خلیل الحصری": "Mahmoud Khalil Al-Husary",
+    "محمد صدیق المنشاوی": "Mohamed Siddiq Al-Minshawi",
+    "در حال پخش قرائت...": "Recitation is playing...",
+    "فهرست": "List"
   };
 
   const reverse = Object.fromEntries(
@@ -98,12 +104,28 @@
   let language = localStorage.getItem("hamrah-madar-language") || "fa";
   let translating = false;
 
+  function translateValue(value) {
+    const dictionary = language === "en" ? translations : reverse;
+    if (dictionary[value]) return dictionary[value];
+    if (language === "en") {
+      let match = value.match(/^سوره بارگذاری شد؛\s*(\d+)\s*آیه$/);
+      if (match) return "Surah loaded; " + match[1] + " verses";
+      match = value.match(/^قرائت (.+) آماده پخش است\.$/);
+      if (match) return "Recitation " + match[1] + " is ready to play.";
+    } else {
+      let match = value.match(/^Surah loaded;\s*(\d+)\s*verses$/);
+      if (match) return "سوره بارگذاری شد؛ " + match[1] + " آیه";
+      match = value.match(/^Recitation (.+) is ready to play\.$/);
+      if (match) return "قرائت " + match[1] + " آماده پخش است.";
+    }
+    return null;
+  }
+
   function translateTextNode(node) {
     const original = node.nodeValue;
     const trimmed = original.trim();
     if (!trimmed) return;
-    const dictionary = language === "en" ? translations : reverse;
-    const translated = dictionary[trimmed];
+    const translated = translateValue(trimmed);
     if (translated) {
       const leading = original.match(/^\s*/)?.[0] || "";
       const trailing = original.match(/\s*$/)?.[0] || "";
