@@ -30,6 +30,27 @@ const duaItems = {
     translation: "سلام بر تو ای اباعبدالله، سلام بر تو ای فرزند رسول خدا.",
     source: "https://hadana.ir/متن-کامل-زیارت-عاشورا-با-ترجمه-فارسی/"
   },
+  aminullah: {
+    title: "زیارت امین‌الله",
+    audio: "",
+    arabic: "السَّلَامُ عَلَيْكَ يَا أَمِينَ اللَّهِ فِي أَرْضِهِ وَحُجَّتَهُ عَلَى عِبَادِهِ",
+    translation: "سلام بر تو، ای امین خدا در زمین او و حجت او بر بندگانش.",
+    source: "https://thaqalayn.com/duas"
+  },
+  alyasin: {
+    title: "زیارت آل‌یاسین",
+    audio: "",
+    arabic: "سَلَامٌ عَلَىٰ آلْ يَاسِينَ",
+    translation: "سلام بر آل‌یاسین.",
+    source: "https://thaqalayn.com/duas"
+  },
+  jamiakabira: {
+    title: "زیارت جامعه کبیره",
+    audio: "",
+    arabic: "السَّلَامُ عَلَيْكُمْ يَا أَهْلَ بَيْتِ النُّبُوَّةِ وَمَوْضِعَ الرِّسَالَةِ",
+    translation: "سلام بر شما ای خاندان نبوت و جایگاه رسالت.",
+    source: "https://www.duas.org/pdfs/Ziarat%20Jamia%20Kabira.pdf"
+  },
   waritha: {
     title: "زیارت وارث",
     audio: "https://mp3.duas.org/mohd_naqvi/waritha.mp3",
@@ -50,6 +71,9 @@ section.innerHTML = `
     <option value="nudba">دعای ندبه</option>
     <option value="waritha">زیارت وارث</option>
     <option value="ashura">زیارت عاشورا</option>
+    <option value="aminullah">زیارت امین‌الله</option>
+    <option value="alyasin">زیارت آل‌یاسین</option>
+    <option value="jamiakabira">زیارت جامعه کبیره</option>
   </select>
 
   <h3 id="duaTitle" class="dua-title"></h3>
@@ -93,13 +117,23 @@ function showDua() {
   duaTitle.textContent = item.title;
 
   duaAudio.pause();
-  duaAudio.src = item.audio;
-  duaAudio.load();
+  if (item.audio) {
+    duaAudio.src = item.audio;
+    duaAudio.load();
+    duaAudio.hidden = false;
+  } else {
+    duaAudio.pause();
+    duaAudio.removeAttribute("src");
+    duaAudio.load();
+    duaAudio.hidden = true;
+  }
 
   duaArabic.textContent = item.arabic;
   duaTranslation.textContent = item.translation;
   duaSource.href = item.source;
-  duaStatus.textContent = "برای شنیدن قرائت، دکمه پخش را بزن.";
+  duaStatus.textContent = item.audio
+    ? "برای شنیدن قرائت، دکمه پخش را بزن."
+    : "برای این مورد هنوز فایل صوتیِ بررسی‌شده به برنامه متصل نشده است؛ متن کامل از پیوند منبع در دسترس است.";
 }
 
 const savedDua = localStorage.getItem(duaStorageKey);
