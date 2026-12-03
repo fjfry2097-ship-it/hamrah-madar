@@ -8,6 +8,9 @@
   const cheleh = document.getElementById("cheleh");
   const months = document.getElementById("months");
   const calm = document.createElement("section");
+  const pregnancyQuran = document.createElement("section");
+  pregnancyQuran.id = "pregnancyQuran";
+  pregnancyQuran.className = "library-screen section library-hidden";
   calm.id = "calmMoment";
   calm.className = "library-screen section library-hidden";
 
@@ -16,6 +19,7 @@
 
   if (!main || !quran || !duas) return;
   main.appendChild(calm);
+  main.appendChild(pregnancyQuran);
 
   // فهرست سوره‌ها
   const surahs = [
@@ -407,7 +411,7 @@
   // مخفی کردن صفحه‌های دیگر
   function hideAll() {
     if (stopCalmSession) stopCalmSession();
-    [home, list, quran, duas, cheleh, months, calm].forEach(section => {
+    [home, list, quran, duas, cheleh, months, calm, pregnancyQuran].forEach(section => {
       if (section) {
         section.classList.add("library-hidden");
       }
@@ -465,6 +469,12 @@
           <span class="symbol">۴۰</span>
           <strong>چله و اعمال عبادی</strong>
           <small>ثبت و پیگیری روزها</small>
+        </button>
+
+        <button class="library-card" data-category="pregnancyQuran">
+          <span class="symbol">۞</span>
+          <strong>سوره‌های پیشنهادی بارداری</strong>
+          <small>پیشنهادهای معنوی به تفکیک ماه‌های بارداری</small>
         </button>
 
         <button class="library-card" data-category="months">
@@ -570,9 +580,66 @@
     });
   }
 
+  // پیشنهادهای موضوعی تلاوت در هر ماه؛ نه دستور عبادی یا ادعای اثر پزشکی
+  const pregnancySurahPlan = [
+    ["ماه اول", "سوره الرحمن", "تأمل در نعمت‌ها و رحمت خداوند"],
+    ["ماه دوم", "سوره شرح", "یادآوری امید و گشایش در کنار دشواری‌ها"],
+    ["ماه سوم", "سوره یوسف", "تأمل در صبر، امید و توکل"],
+    ["ماه چهارم", "سوره لقمان", "توجه به حکمت و سفارش‌های لقمان درباره تربیت فرزند"],
+    ["ماه پنجم", "سوره مریم", "تأمل در روایت حضرت مریم و توکل بر خدا"],
+    ["ماه ششم", "سوره الرحمن", "یادآوری نعمت‌ها و شکرگزاری"],
+    ["ماه هفتم", "سوره لقمان", "تأمل در مهر، حکمت و تربیت"],
+    ["ماه هشتم", "سوره شرح", "آرامش دل و امید به گشایش"],
+    ["ماه نهم", "سوره مریم", "همراهی معنوی با روایت مادرانه حضرت مریم"]
+  ];
+
+  function renderPregnancyQuran() {
+    pregnancyQuran.innerHTML = `
+      <div class="library-heading"><h2>قرآن و سوره‌های دوران بارداری</h2><p>پیشنهادهای معنوی برای همراهی در هر ماه؛ بدون اجبار و تکلیف</p></div>
+      <div class="library-list" id="pregnancySurahList"></div>
+      <div class="month-disclaimer">این دسته‌بندی، پیشنهاد موضوعی برای تلاوت و تأمل است؛ نه نسخه عبادی واجب و نه ادعای اثر قطعی بر سلامت، جنسیت یا ویژگی‌های جنین. برای تلاوت، متن کامل و صوت هر سوره از بخش قرآن در دسترس است.</div>
+    `;
+    addBackButton(pregnancyQuran, showHome);
+    const container = pregnancyQuran.querySelector("#pregnancySurahList");
+    pregnancySurahPlan.forEach(([month, surah, reason]) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "library-item";
+      const label = document.createElement("strong");
+      label.textContent = month;
+      const detail = document.createElement("small");
+      detail.textContent = `${surah} — ${reason}`;
+      const wrap = document.createElement("span");
+      wrap.style.flex = "1";
+      wrap.append(label, detail);
+      const arrow = document.createElement("span");
+      arrow.className = "library-arrow";
+      arrow.textContent = "›";
+      button.append(wrap, arrow);
+      button.addEventListener("click", () => {
+        const match = surahs.find((item) => item[1] === surah);
+        if (!match || !surahSelect) return;
+        surahSelect.value = match[0];
+        hideAll();
+        quran.classList.remove("library-hidden");
+        surahSelect.dispatchEvent(new Event("change", { bubbles: true }));
+        window.scrollTo(0, 0);
+      });
+      container.appendChild(button);
+    });
+  }
+
   // باز کردن دسته‌بندی
   function openCategory(category) {
     currentCategory = category;
+
+    if (category === "pregnancyQuran") {
+      hideAll();
+      pregnancyQuran.classList.remove("library-hidden");
+      renderPregnancyQuran();
+      window.scrollTo(0, 0);
+      return;
+    }
 
     if (category === "calm") {
       showCalmMoment();
