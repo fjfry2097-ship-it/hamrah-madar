@@ -37,21 +37,25 @@
     ["112", "سوره توحید"]
   ];
 
-  // دسته‌بندی دعاها و زیارت‌ها
-  const duaCategories = {
+  // فهرست یکپارچه دعاها و زیارت‌های مورد تأیید پروژه
+  // فقط مواردی که متن/پخش‌کننده فعلی دارند قابل انتخاب هستند.
+  const duaCatalog = {
     duas: [
-      "kumayl",
-      "tawassul",
-      "nudba"
+      { id: "kumayl", title: "دعای کمیل" },
+      { id: "tawassul", title: "دعای توسل" },
+      { id: "nudba", title: "دعای ندبه" },
+      { id: "ahd", title: "دعای عهد" },
+      { id: "faraj", title: "دعای فرج" },
+      { id: "salamati", title: "دعای سلامتی امام زمان" },
+      { id: "sahifa7", title: "دعای هفتم صحیفه سجادیه" },
+      { id: "mashlul", title: "دعای مشلول" }
     ],
     ziyarat: [
-      "waritha"
-    ],
-    audio: [
-      "kumayl",
-      "tawassul",
-      "nudba",
-      "waritha"
+      { id: "ashura", title: "زیارت عاشورا" },
+      { id: "waritha", title: "زیارت وارث" },
+      { id: "aminallah", title: "زیارت امین‌الله" },
+      { id: "aal_yasin", title: "زیارت آل‌یاسین" },
+      { id: "jamea_kabira", title: "زیارت جامعه کبیره" }
     ]
   };
 
@@ -157,6 +161,20 @@
       text-align: right;
       cursor: pointer;
       width: 100%;
+    }
+
+    .library-item.unavailable {
+      opacity: .72;
+      cursor: not-allowed;
+      background: #f7f8f5;
+    }
+
+    .library-item .item-state {
+      display: block;
+      color: #8a806d;
+      font-size: 11px;
+      margin-top: 4px;
+      font-weight: 400;
     }
 
     .library-number {
@@ -330,17 +348,17 @@
 
   // خواندن فهرست دعاها از فایل dua.js
   function getDuaItems(category) {
-    if (!duaSelect) return [];
+    const catalog = duaCatalog[category] || [];
+    const availableIds = new Set(
+      duaSelect ? Array.from(duaSelect.options).map(option => option.value) : []
+    );
 
-    const allowed = duaCategories[category] || [];
-
-    return Array.from(duaSelect.options)
-      .filter(option => allowed.includes(option.value))
-      .map(option => ({
-        id: option.value,
-        title: option.textContent.trim(),
-        type: "dua"
-      }));
+    return catalog.map(item => ({
+      ...item,
+      title: item.title,
+      type: "dua",
+      available: availableIds.has(item.id)
+    }));
   }
 
   // باز کردن دسته‌بندی
@@ -410,7 +428,8 @@
 
       filtered.forEach((item, index) => {
         const button = document.createElement("button");
-        button.className = "library-item";
+        button.className = "library-item" + (item.available === false ? " unavailable" : "");
+        if (item.available === false) button.disabled = true;
 
         const number = document.createElement("span");
         number.className = "library-number";
@@ -420,15 +439,28 @@
         const title = document.createElement("strong");
         title.textContent = item.title;
 
+        const titleWrap = document.createElement("span");
+        titleWrap.style.flex = "1";
+        titleWrap.appendChild(title);
+
+        if (item.available === false) {
+          const state = document.createElement("small");
+          state.className = "item-state";
+          state.textContent = "متن و صوت در حال تکمیل";
+          titleWrap.appendChild(state);
+        }
+
         const arrow = document.createElement("span");
         arrow.className = "library-arrow";
-        arrow.textContent = "›";
+        arrow.textContent = item.available === false ? "…" : "›";
 
-        button.append(number, title, arrow);
+        button.append(number, titleWrap, arrow);
 
-        button.addEventListener("click", () => {
-          openReader(item);
-        });
+        if (item.available !== false) {
+          button.addEventListener("click", () => {
+            openReader(item);
+          });
+        }
 
         container.appendChild(button);
       });
