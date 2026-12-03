@@ -111,12 +111,12 @@
       let match = value.match(/^سوره بارگذاری شد؛\s*(\d+)\s*آیه$/);
       if (match) return "Surah loaded; " + match[1] + " verses";
       match = value.match(/^قرائت (.+) آماده پخش است\.$/);
-      if (match) return "Recitation " + match[1] + " is ready to play.";
+      if (match) return "Recitation " + (translations[match[1]] || match[1]) + " is ready to play.";
     } else {
       let match = value.match(/^Surah loaded;\s*(\d+)\s*verses$/);
       if (match) return "سوره بارگذاری شد؛ " + match[1] + " آیه";
       match = value.match(/^Recitation (.+) is ready to play\.$/);
-      if (match) return "قرائت " + match[1] + " آماده پخش است.";
+      if (match) return "قرائت " + (reverse[match[1]] || match[1]) + " آماده پخش است.";
     }
     return null;
   }
