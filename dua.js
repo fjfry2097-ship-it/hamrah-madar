@@ -151,6 +151,11 @@ const duaTitle = document.getElementById("duaTitle");
 const duaStorageKey = "hamrah-madar-selected-dua";
 const duaTranslation = document.getElementById("duaTranslation");
 const duaSource = document.getElementById("duaSource");
+
+// برچسب‌گذاری گزینه‌ها بر اساس وجود نشانی صوت در داده‌های همین دعا
+Array.from(duaSelect.options).forEach(option => {
+  option.dataset.hasAudio = String(Boolean(duaItems[option.value]?.audio));
+});
 const duaStatus = document.getElementById("duaStatus");
 const retryDuaAudio = document.getElementById("retryDuaAudio");
 const copyDuaText = document.getElementById("copyDuaText");
