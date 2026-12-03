@@ -143,6 +143,9 @@
     "دعای ندبه": "Dua Nudba",
     "زیارت وارث": "Ziyarat Warith",
     "دعای عهد": "Dua Ahd",
+    "دعای فرج": "Dua Faraj",
+    "دعای سلامتی امام زمان": "Prayer for the Wellbeing of Imam Mahdi",
+    "خدایا، برای ولیّ خود، حجت بن الحسن، که درودت بر او و پدرانش باد، در این ساعت و هر ساعت سرپرست و نگهبان و پیشوا و یاور و راهنما و دیده‌بان باش، تا او را با خشنودی در زمینت جای دهی و زمانی طولانی بهره‌مندش سازی.": "O God, be the guardian, protector, leader, supporter, guide, and watchful care for Your representative, al-Hujjah ibn al-Hasan, blessings upon him and his forefathers, at this hour and every hour, until You grant him a willing dwelling on Your earth and let him enjoy it for a long time."
     "زیارت عاشورا": "Ziyarat Ashura",
     "زیارت امین‌الله": "Ziyarat Amin Allah",
     "زیارت آل‌یاسین": "Ziyarat Aal Yasin",
