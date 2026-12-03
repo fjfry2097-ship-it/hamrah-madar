@@ -1,4 +1,4 @@
-const CACHE = "hamrah-madar-v6";
+const CACHE = "hamrah-madar-v7";
 
 const ASSETS = [
   "./",
