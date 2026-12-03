@@ -126,7 +126,7 @@ section.innerHTML = `
   <audio id="duaAudio" controls preload="none" aria-label="پخش صوت دعا یا زیارت"></audio>
   <button id="retryDuaAudio" type="button" class="calm-start" hidden>تلاش دوباره برای دریافت و پخش صوت</button>
 
-  <p id="duaStatus" class="muted" role="status" aria-live="polite">
+  <p id="duaStatus" class="muted" role="status" aria-live="polite" role="status" aria-live="polite">
     هر وقت دلت خواست، می‌توانی به قرائت گوش بسپاری.
   </p>
 
@@ -249,7 +249,14 @@ retryDuaAudio.addEventListener("click", async () => {
 });
 
 duaAudio.addEventListener("error", () => {
+  if (!duaAudio.currentSrc && !duaAudio.src) return;
   duaStatus.textContent = "دریافت این فایل صوتی موفق نبود؛ می‌توانی دوباره تلاش کنی یا متن دعا را از پیوند منبع بخوانی.";
+});
+
+duaAudio.addEventListener("loadstart", () => {
+  if (duaItems[duaSelect.value]?.audio) {
+    duaStatus.textContent = "در حال آماده‌سازی پیوند صوتی...";
+  }
 });
 
 duaAudio.addEventListener("canplay", () => {
