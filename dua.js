@@ -167,7 +167,7 @@ const copyDuaText = document.getElementById("copyDuaText");
 function showDua() {
   const item = duaItems[duaSelect.value];
   if (!item) return;
-  localStorage.setItem(duaStorageKey, duaSelect.value);
+  duaSafeSet(duaStorageKey, duaSelect.value);
   duaTitle.textContent = item.title;
 
   duaAudio.pause();
@@ -192,7 +192,7 @@ function showDua() {
     : "برای این مورد هنوز فایل صوتیِ بررسی‌شده به برنامه متصل نشده است؛ متن کامل از پیوند منبع در دسترس است.";
 }
 
-const savedDua = localStorage.getItem(duaStorageKey);
+const savedDua = duaSafeGet(duaStorageKey);
 if (savedDua && duaItems[savedDua]) duaSelect.value = savedDua;
 
 duaSelect.addEventListener("change", showDua);
