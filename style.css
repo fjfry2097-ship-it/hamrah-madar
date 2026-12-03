@@ -520,3 +520,11 @@ body.english-ui .library-item { text-align: left; }
 body.english-ui .tile { text-align: left; align-items: flex-start; }
 body.english-ui .quran-verses,
 body.english-ui .arabic { direction: rtl; }
+
+
+/* خوانایی یادداشت‌های بخش دعا */
+.dua-notes span {
+  display: block;
+  margin: 5px 0;
+  line-height: 1.9;
+}
