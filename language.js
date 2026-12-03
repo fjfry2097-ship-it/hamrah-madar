@@ -382,6 +382,7 @@
     "نگهداری نوشته‌ام": "Save my words",
     "نوشته‌ات روی همین دستگاه نگهداری شد.": "Your writing has been saved on this device.",
     "این خلوت، فقط برای دل توست. هر زمان خواستی بنویس و هر زمان نخواستی، فقط در آرامش بمان. نوشته‌ها روی همین دستگاه ذخیره می‌شوند.": "This quiet space is just for your heart. Write whenever you wish, or simply rest in peace. Your words are saved on this device.",
+    "در حال دریافت آیات سوره...": "Loading surah verses...",
   };
 
   const reverse = Object.fromEntries(
@@ -390,9 +391,6 @@
   let language = localStorage.getItem("hamrah-madar-language") || "fa";
   let translating = false;
 
-  const dynamicStatusTranslations = {
-    "در حال دریافت آیات سوره...": "Loading surah verses...",
-  };
 
   function translateValue(value) {
     const dictionary = language === "en" ? translations : reverse;
