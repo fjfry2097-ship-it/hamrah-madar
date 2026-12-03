@@ -336,14 +336,16 @@ function renderDays() {
   if (bar) {
     bar.style.width = Math.min((days / 40) * 100, 100) + "%";
   }
+
+  if (markDay) {
+    markDay.disabled = days >= 40;
+    markDay.textContent = days >= 40 ? "چله کامل شد" : "ثبت یک روز";
+  }
 }
 
 if (markDay) {
   markDay.addEventListener("click", () => {
-    if (days >= 40) {
-      showStatus("چله ۴۰ روزه کامل شده است.");
-      return;
-    }
+    if (days >= 40) return;
     days++;
     localStorage.setItem(key, days);
     renderDays();
