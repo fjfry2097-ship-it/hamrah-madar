@@ -95,7 +95,17 @@
     "محمود خلیل الحصری": "Mahmoud Khalil Al-Husary",
     "محمد صدیق المنشاوی": "Mohamed Siddiq Al-Minshawi",
     "در حال پخش قرائت...": "Recitation is playing...",
-    "فهرست": "List"
+    "فهرست": "List",
+    "دعای عهد": "Dua Ahd",
+    "دعای فرج": "Dua Faraj",
+    "دعای سلامتی امام زمان": "Prayer for the Well-being of Imam Mahdi",
+    "دعای هفتم صحیفه سجادیه": "Supplication 7 from Sahifa Sajjadiya",
+    "دعای مشلول": "Dua Mashlul",
+    "زیارت عاشورا": "Ziyarat Ashura",
+    "زیارت امین‌الله": "Ziyarat Amin Allah",
+    "زیارت آل‌یاسین": "Ziyarat Aal Yasin",
+    "زیارت جامعه کبیره": "Ziyarat Jami'a Kabira",
+    "متن و صوت در حال تکمیل": "Text and audio are being prepared"
   };
 
   const reverse = Object.fromEntries(
