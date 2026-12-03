@@ -3,6 +3,23 @@
 
   const translations = {
     "همراه مادر": "Mother's Companion",
+    "لحظه آرامش": "A Moment of Calm",
+    "تنفس آرام، ذکر و پیوند مادر و فرزند": "Gentle breathing, dhikr, and the bond between mother and child",
+    "لحظه‌ای برای آرامش دل مادر": "A moment of peace for a mother's heart",
+    "چند لحظه مکث؛ بدون عجله و بدون هیچ اجباری": "Pause for a few moments, with no rush or pressure",
+    "اگر راحتی، دم آرام و بی‌فشار بگیر؛ سپس به‌آرامی بازدم کن. نفس را حبس نکن.": "If comfortable, breathe in gently, then breathe out slowly. Do not hold your breath.",
+    "شروع تنفس آرام": "Start gentle breathing",
+    "توقف تمرین": "Stop exercise",
+    "ذکر آرام این لحظه": "A gentle dhikr for this moment",
+    "یا رَحمان، یا رَحیم": "O Most Merciful, O Most Compassionate",
+    "به نام خداوند مهربان": "In the name of the Most Merciful God",
+    "این تمرین اختیاری است. هر زمان احساس ناراحتی کردی، به تنفس طبیعی خود برگرد و تمرین را متوقف کن.": "This exercise is optional. If you feel uncomfortable at any time, return to your natural breathing and stop the exercise.",
+    "هر وقت آماده بودی، می‌توانی دوباره شروع کنی؛ نفس طبیعی و راحت کافی است.": "Whenever you are ready, you can begin again. Natural, comfortable breathing is enough.",
+    "دم آرام": "Breathe in gently",
+    "به‌آرامی و فقط تا جایی که راحتی دم بگیر.": "Breathe in gently, only as much as feels comfortable.",
+    "بازدم آرام": "Breathe out gently",
+    "بدون فشار، به‌آرامی بازدم کن.": "Breathe out slowly, without forcing it.",
+
     "همراهی آرام در دوران بارداری": "A calm companion through pregnancy",
     "به نام خداوند مهربان": "In the name of the Most Merciful God",
     "لحظه‌ای آرام برای دل مادر": "A peaceful moment for a mother's heart",
