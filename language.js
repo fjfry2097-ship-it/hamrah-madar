@@ -1,3 +1,14 @@
+
+// دسترسی امن به ذخیره‌سازی؛ در حالت خصوصی/محدود برنامه متوقف نمی‌شود.
+function languageSafeGet(key) {
+  try { return window.localStorage.getItem(key); } catch (_) { return null; }
+}
+function languageSafeSet(key, value) {
+  try { window.localStorage.setItem(key, value); return true; } catch (_) { return false; }
+}
+function languageSafeRemove(key) {
+  try { window.localStorage.removeItem(key); return true; } catch (_) { return false; }
+}
 (() => {
   "use strict";
 
@@ -388,7 +399,7 @@
   const reverse = Object.fromEntries(
     Object.entries(translations).map(([fa, en]) => [en, fa])
   );
-  let language = localStorage.getItem("hamrah-madar-language") || "fa";
+  let language = languageSafeGet("hamrah-madar-language") || "fa";
   let translating = false;
 
 
@@ -462,7 +473,7 @@
     button.className = "language-toggle";
     button.addEventListener("click", () => {
       language = language === "fa" ? "en" : "fa";
-      localStorage.setItem("hamrah-madar-language", language);
+      languageSafeSet("hamrah-madar-language", language);
       applyLanguage();
     });
     const hero = document.querySelector(".hero");
