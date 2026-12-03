@@ -7,28 +7,28 @@ const duaItems = {
     audio: "https://mp3.duas.org/mohd_naqvi/kumayl_new.mp3",
     arabic: "اللّٰهُمَّ إِنِّي أَسْأَلُكَ بِرَحْمَتِكَ الَّتِي وَسِعَتْ كُلَّ شَيْءٍ",
     translation: "خدایا، از تو درخواست می‌کنم به رحمتت که همه چیز را فراگرفته است.",
-    source: "https://www.duas.org/ereaderpdfs/kumayl.htm"
+    source: "https://fa.wikisource.org/wiki/برگه:کتاب_مفاتیح_الجنان.pdf/۶۲"
   },
   tawassul: {
     title: "دعای توسل",
     audio: "https://mp3.duas.org/mohd_naqvi/tawwasul.mp3",
     arabic: "اللَّهُمَّ إِنِّي أَسْأَلُكَ وَأَتَوَجَّهُ إِلَيْكَ بِنَبِيِّكَ نَبِيِّ الرَّحْمَةِ",
     translation: "خدایا، از تو درخواست می‌کنم و به‌سوی تو روی می‌آورم به‌وسیله پیامبرت، پیامبر رحمت.",
-    source: "https://www.duas.org/tawassul/DuaTawassul.pdf"
+    source: "https://persianquran.com/dua/mafatih/46/"
   },
   nudba: {
     title: "دعای ندبه",
     audio: "https://mp3.duas.org/mohd_naqvi/nudba.mp3",
     arabic: "الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ وَصَلَّى اللَّهُ عَلَى سَيِّدِنَا مُحَمَّدٍ",
     translation: "ستایش مخصوص خداوند، پروردگار جهانیان است و درود خدا بر سرور ما محمد.",
-    source: "https://www.duas.org/audio.htm"
+    source: "https://najaf.click/fa/mafatih/mf_3dff82a8d42707ccb5f2"
   },
   waritha: {
     title: "زیارت وارث",
     audio: "https://mp3.duas.org/mohd_naqvi/waritha.mp3",
     arabic: "السَّلَامُ عَلَيْكَ يَا وَارِثَ آدَمَ صَفْوَةِ اللَّهِ",
     translation: "سلام بر تو ای وارث آدم، برگزیده خدا.",
-    source: "https://www.duas.org/ppt/Ziyarat_Waritha_Eng_Urdu.pdf"
+    source: "https://theshia.org/fa/ziyarat/waritha/"
   }
 };
 
@@ -62,7 +62,7 @@ section.innerHTML = `
   </p>
 
   <small class="muted">
-    منبع صوت: آرشیو Duas.org؛ قرائت سید محمد نقوی.
+    منبع صوت: آرشیو Duas.org؛ قرائت سید محمد نقوی.\n    پیوند منبع متن برای مطالعه نسخه کامل ارائه شده است.
     متن نمایش‌داده‌شده در این بخش، آغاز دعا یا زیارت است.
   </small>
 `;
