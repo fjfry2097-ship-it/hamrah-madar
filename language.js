@@ -63,6 +63,7 @@
     "لطفاً صبر کن تا سوره بارگذاری شود.": "Please wait for the surah to load.",
     "دریافت سوره ناموفق بود؛ اتصال اینترنت را بررسی کن.": "Could not load the surah. Check your internet connection.",
     "فایل صوتی دریافت نشد؛ قاری دیگری را امتحان کن.": "Audio unavailable. Try another reciter.",
+    "پخش صدا انجام نشد. اینترنت یا دسترسی به فایل صوتی را بررسی کن.": "Audio could not be played. Check your internet connection or access to the audio file.",
     "قاری تغییر کرد؛ برای پخش دوباره دکمه پخش را بزن.": "Reciter changed. Press Play to listen.",
     "دریافت صوت ناموفق بود؛ اتصال اینترنت را بررسی کن.": "Could not load audio. Check your internet connection.",
     "برای شنیدن قرائت، دکمه پخش را بزن.": "Press Play to hear the recitation.",
@@ -121,12 +122,16 @@
     const dictionary = language === "en" ? translations : reverse;
     if (dictionary[value]) return dictionary[value];
     if (language === "en") {
-      let match = value.match(/^سوره بارگذاری شد؛\s*(\d+)\s*آیه$/);
+      let match = value.match(/^در حال پخش آیه\s*(\d+)\.\.\.$/);
+      if (match) return "Playing ayah " + match[1] + "...";
+      match = value.match(/^سوره بارگذاری شد؛\s*(\d+)\s*آیه$/);
       if (match) return "Surah loaded; " + match[1] + " verses";
       match = value.match(/^قرائت (.+) آماده پخش است\.$/);
       if (match) return "Recitation " + (translations[match[1]] || match[1]) + " is ready to play.";
     } else {
-      let match = value.match(/^Surah loaded;\s*(\d+)\s*verses$/);
+      let match = value.match(/^Playing ayah\s*(\d+)\.\.\.$/);
+      if (match) return "در حال پخش آیه " + match[1] + "...";
+      match = value.match(/^Surah loaded;\s*(\d+)\s*verses$/);
       if (match) return "سوره بارگذاری شد؛ " + match[1] + " آیه";
       match = value.match(/^Recitation (.+) is ready to play\.$/);
       if (match) return "قرائت " + (reverse[match[1]] || match[1]) + " آماده پخش است.";
