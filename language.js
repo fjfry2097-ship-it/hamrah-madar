@@ -21,6 +21,12 @@
     "بازدم آرام": "Breathe out gently",
     "بدون فشار، به‌آرامی بازدم کن.": "Breathe out slowly, without forcing it.",
 
+    "همراهی آرام در مسیر مادر شدن": "A gentle companion on the journey to motherhood",
+    "لحظه‌ای آرام برای دل مادر": "A peaceful moment for a mother's heart",
+    "اینجا می‌توانی لحظه‌ای آرام بگیری، با خدا نجوا کنی و به مهر مادرانه‌ات گوش بسپاری.": "A place to pause, whisper to God, and listen to the love within your mother's heart.",
+    "ورود به دنیای قرآن": "Enter the world of the Quran",
+    "نجوای دعا": "A prayerful whisper",
+    "با مهر؛ بی‌شتاب، بی‌اجبار، به انتخاب دل تو": "With love; unhurried, without pressure, guided by your heart"
     "همراهی آرام در دوران بارداری": "A calm companion through pregnancy",
     "به نام خداوند مهربان": "In the name of the Most Merciful God",
     "لحظه‌ای آرام برای دل مادر": "A peaceful moment for a mother's heart",
