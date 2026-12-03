@@ -14,6 +14,7 @@ const audio = $("quranAudio");
 const status = $("quranStatus");
 const surahText = $("surahText");
 
+const reciterStorageKey = "hamrah-madar-reciter";
 const reciters = [
   { id: "ar.alafasy", name: "مشاری بن راشد العفاسی" },
   { id: "ar.sudais", name: "عبدالرحمن السدیس" },
@@ -42,7 +43,10 @@ function setupReciters() {
     reciterSelect.appendChild(option);
   });
 
-  reciterSelect.value = "ar.alafasy";
+  const savedReciter = localStorage.getItem(reciterStorageKey);
+  reciterSelect.value = reciters.some((item) => item.id === savedReciter)
+    ? savedReciter
+    : "ar.alafasy";
 }
 
 // -------------------------
@@ -281,6 +285,21 @@ audio.addEventListener("error", () => {
   showStatus("فایل صوتی دریافت نشد؛ قاری دیگری را امتحان کن.");
 });
 
+audio.addEventListener("waiting", () => {
+  if (audio.getAttribute("src")) showStatus("در حال دریافت فایل صوتی آیه...");
+});
+
+audio.addEventListener("playing", () => {
+  const ayah = ayahs[currentIndex];
+  if (ayah) showStatus(`در حال پخش آیه ${ayah.numberInSurah}...`);
+});
+
+audio.addEventListener("pause", () => {
+  if (audio.getAttribute("src") && !audio.ended && audio.currentTime > 0) {
+    showStatus("قرائت متوقف شد.");
+  }
+});
+
 // تغییر سوره
 if (surahSelect) {
   surahSelect.addEventListener("change", loadSurah);
@@ -289,6 +308,7 @@ if (surahSelect) {
 // تغییر قاری
 if (reciterSelect) {
   reciterSelect.addEventListener("change", () => {
+    localStorage.setItem(reciterStorageKey, reciterSelect.value);
     audio.pause();
     audio.removeAttribute("src");
     showStatus("قاری تغییر کرد؛ برای پخش دوباره دکمه پخش را بزن.");
@@ -320,6 +340,10 @@ function renderDays() {
 
 if (markDay) {
   markDay.addEventListener("click", () => {
+    if (days >= 40) {
+      showStatus("چله ۴۰ روزه کامل شده است.");
+      return;
+    }
     days++;
     localStorage.setItem(key, days);
     renderDays();
