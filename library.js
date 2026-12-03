@@ -353,6 +353,23 @@
     #libraryItems {
       margin-bottom: 20px;
     }
+
+    .calm-heading { text-align: center; padding: 18px 8px 8px; color: #315342; }
+    .calm-heading h2 { font-size: 20px; margin: 8px 0; }
+    .calm-heading p, .calm-note { color: #758078; font-size: 13px; line-height: 1.9; text-align: center; }
+    .calm-moon { display: inline-grid; place-items: center; width: 54px; height: 54px; border-radius: 50%; background: #edf4ef; font-size: 30px; }
+    .calm-breath-wrap { display: grid; place-items: center; padding: 22px 0; }
+    .calm-breath { width: 150px; height: 150px; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle, #fff 20%, #e8f1e9 72%); border: 1px solid #d5e4d8; box-shadow: 0 0 0 12px #edf4ef; color: #315342; font-size: 17px; transition: transform 4s ease-in-out, box-shadow 4s ease-in-out; }
+    .calm-breath.breathing-active { animation: calmBreathCycle 8s ease-in-out infinite; }
+    @keyframes calmBreathCycle { 0%, 100% { transform: scale(.88); box-shadow: 0 0 0 9px #edf4ef; } 50% { transform: scale(1.12); box-shadow: 0 0 0 17px #e4efe6; } }
+    .calm-guidance { min-height: 48px; text-align: center; color: #53665a; line-height: 1.9; }
+    .calm-start { display: block; margin: 14px auto 22px; border: 0; border-radius: 22px; padding: 11px 22px; background: #557b68; color: white; font: inherit; cursor: pointer; }
+    .calm-dhikr { text-align: center; background: #f3f6f0; border-radius: 16px; padding: 17px 10px; color: #315342; }
+    .calm-dhikr span, .calm-dhikr p { display: block; color: #758078; font-size: 12px; }
+    .calm-dhikr strong { display: block; font-size: 22px; margin: 10px 0; }
+    .calm-note { margin-top: 16px; }
+    @media (prefers-reduced-motion: reduce) { .calm-breath, .calm-breath.breathing-active { animation: none; transition: none; } }
+
   `;
 
   document.head.appendChild(style);
