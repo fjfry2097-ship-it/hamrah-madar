@@ -648,8 +648,9 @@
       <label for="heartNoteText">نجوای امروز من</label>
       <textarea id="heartNoteText" rows="9" maxlength="5000" placeholder="خدایا... هر چه در دلت هست بنویس."></textarea>
       <button class="calm-start" id="saveHeartNote" type="button">نگهداری نوشته‌ام</button>
+      <button class="library-back" id="clearHeartNote" type="button">پاک کردن نوشته</button>
       <p id="heartNoteStatus" role="status" aria-live="polite"></p>
-      <div class="month-disclaimer">این خلوت، فقط برای دل توست. هر زمان خواستی بنویس و هر زمان نخواستی، فقط در آرامش بمان. نوشته‌ها روی همین دستگاه ذخیره می‌شوند.</div>
+      <div class="month-disclaimer">این خلوت، فقط برای دل توست. هر زمان خواستی بنویس و هر زمان نخواستی، فقط در آرامش بمان. نوشته‌ها فقط در حافظه همین دستگاه ذخیره می‌شوند و با پاک‌کردن داده‌های مرورگر ممکن است از بین بروند.</div>
     `;
     addBackButton(heartNotes, showHome);
     const field = heartNotes.querySelector("#heartNoteText");
@@ -657,6 +658,11 @@
     heartNotes.querySelector("#saveHeartNote").addEventListener("click", () => {
       localStorage.setItem("hamrah-madar-heart-note", field.value);
       heartNotes.querySelector("#heartNoteStatus").textContent = "نوشته‌ات روی همین دستگاه نگهداری شد.";
+    });
+    heartNotes.querySelector("#clearHeartNote").addEventListener("click", () => {
+      field.value = "";
+      localStorage.removeItem("hamrah-madar-heart-note");
+      heartNotes.querySelector("#heartNoteStatus").textContent = "نوشته قبلی پاک شد؛ هر وقت خواستی می‌توانی دوباره بنویسی.";
     });
   }
 
