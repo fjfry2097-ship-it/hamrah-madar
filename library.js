@@ -10,12 +10,12 @@
   const calm = document.createElement("section");
   calm.id = "calmMoment";
   calm.className = "library-screen section library-hidden";
-  main.appendChild(calm);
 
   const surahSelect = document.getElementById("surahSelect");
   const duaSelect = document.getElementById("duaSelect");
 
   if (!main || !quran || !duas) return;
+  main.appendChild(calm);
 
   // فهرست سوره‌ها
   const surahs = [
@@ -503,6 +503,70 @@
     }));
   }
 
+  // دفتر همراهی ماه‌به‌ماه؛ یادداشت‌های شخصی و غیرپزشکی مادر
+  const monthEntries = [
+    ["ماه اول", "شروع یک مسیر تازه؛ به خودت فرصت بده با تغییرات و احساسات این روزها آرام‌آرام همراه شوی.", "امروز چه احساسی دارم؟ دوست دارم چه چیزی را با فرزندم در میان بگذارم؟"],
+    ["ماه دوم", "روزها ممکن است متفاوت باشند. استراحت، مهربانی با خود و کمک‌گرفتن از اطرافیان ارزشمند است.", "چه چیزی امروز کمی آرامشم را بیشتر می‌کند؟"],
+    ["ماه سوم", "می‌توانی لحظه‌های کوچک این مسیر را ثبت کنی؛ حتی یک جمله یا یک دعای کوتاه.", "یک خاطره یا امید کوچک برای فرزندم بنویسم."],
+    ["ماه چهارم", "برای خودت زمانی کوتاه و بی‌فشار کنار بگذار؛ لازم نیست هر روز حال یکسانی داشته باشی.", "چه کسی می‌تواند در این روزها پشتیبان من باشد؟"],
+    ["ماه پنجم", "این دفتر جای ثبت پرسش‌ها و تجربه‌های شخصی توست؛ پرسش‌های پزشکی را برای گفت‌وگو با مراقب سلامت نگه دار.", "پرسش‌هایی که می‌خواهم در ویزیت بعدی بپرسم."],
+    ["ماه ششم", "با آرامش به نیازهای خودت توجه کن و درباره نگرانی‌ها یا تغییرات بدنی با مراقب سلامت صحبت کن.", "چه چیزی را لازم است با پزشک یا ماما در میان بگذارم؟"],
+    ["ماه هفتم", "می‌توانی برای روزهای پیش رو از همراهان قابل اعتماد کمک بخواهی و خواسته‌هایت را یادداشت کنی.", "برای احساس امنیت و آرامش بیشتر به چه حمایتی نیاز دارم؟"],
+    ["ماه هشتم", "آمادگی هر خانواده متفاوت است؛ قدم‌های کوچک و متناسب با شرایط خودت کافی است.", "چه چیزهایی را دوست دارم با همراهانم هماهنگ کنم؟"],
+    ["ماه نهم", "به خودت یادآوری کن که لازم نیست همه چیز بی‌نقص باشد. برای راهنمایی‌های زایمان با تیم درمانت در ارتباط بمان.", "پیامی از عشق و امید برای فرزندم بنویسم."]
+  ];
+
+  function renderMonths() {
+    if (!months) return;
+    const saved = JSON.parse(localStorage.getItem("hamrah-madar-month-notes") || "{}");
+    months.innerHTML = `
+      <div class="library-heading"><h2>دفتر همراهی ماه‌به‌ماه</h2><p>یادداشت‌هایی آرام برای ثبت احساسات و خاطره‌ها</p></div>
+      <div class="library-list" id="monthEntries"></div>
+      <div class="month-disclaimer">این بخش دفتر یادداشت و همراهی عاطفی است، نه راهنمای تشخیص یا درمان. برای پرسش‌های پزشکی و علائم نگران‌کننده با پزشک یا ماما تماس بگیر.</div>
+    `;
+    const container = months.querySelector("#monthEntries");
+    monthEntries.forEach(([title, description, prompt], index) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "library-item";
+      const label = document.createElement("strong");
+      label.textContent = title;
+      const state = document.createElement("small");
+      state.className = "item-state";
+      state.textContent = saved[index] ? "یادداشت ذخیره‌شده داری" : "برای نوشتن و ثبت خاطره انتخاب کن";
+      const wrap = document.createElement("span");
+      wrap.style.flex = "1";
+      wrap.append(label, state);
+      const arrow = document.createElement("span");
+      arrow.className = "library-arrow";
+      arrow.textContent = "›";
+      button.append(wrap, arrow);
+      button.addEventListener("click", () => openMonthNote(index, description, prompt));
+      container.appendChild(button);
+    });
+  }
+
+  function openMonthNote(index, description, prompt) {
+    const [title] = monthEntries[index];
+    const saved = JSON.parse(localStorage.getItem("hamrah-madar-month-notes") || "{}");
+    months.innerHTML = `
+      <button class="library-back" id="monthBack" type="button">← بازگشت به ماه‌ها</button>
+      <div class="library-heading"><h2>${title}</h2><p>${description}</p></div>
+      <label for="monthNote">${prompt}</label>
+      <textarea id="monthNote" rows="7" maxlength="3000" placeholder="اینجا برای خودت و فرزندت بنویس..."></textarea>
+      <button class="calm-start" id="saveMonthNote" type="button">ذخیره یادداشت</button>
+      <p id="monthSaveStatus" role="status" aria-live="polite"></p>
+    `;
+    months.querySelector("#monthNote").value = saved[index] || "";
+    months.querySelector("#monthBack").addEventListener("click", renderMonths);
+    months.querySelector("#saveMonthNote").addEventListener("click", () => {
+      const notes = JSON.parse(localStorage.getItem("hamrah-madar-month-notes") || "{}");
+      notes[index] = months.querySelector("#monthNote").value;
+      localStorage.setItem("hamrah-madar-month-notes", JSON.stringify(notes));
+      months.querySelector("#monthSaveStatus").textContent = "یادداشتت در همین دستگاه ذخیره شد.";
+    });
+  }
+
   // باز کردن دسته‌بندی
   function openCategory(category) {
     currentCategory = category;
@@ -519,6 +583,7 @@
 
       if (target) {
         target.classList.remove("library-hidden");
+        if (category === "months") renderMonths();
         addBackButton(target, showHome);
       }
 
