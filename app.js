@@ -320,15 +320,33 @@ if (reciterSelect) {
 // -------------------------
 
 const key = "hamrah-madar-cheleh-days";
+const datesKey = "hamrah-madar-cheleh-recorded-dates";
 
-let days = Number(localStorage.getItem(key) || 0);
+let days = Math.min(40, Math.max(0, Number(localStorage.getItem(key) || 0)));
+let recordedDates = [];
+try {
+  const parsedDates = JSON.parse(localStorage.getItem(datesKey) || "[]");
+  if (Array.isArray(parsedDates)) recordedDates = parsedDates.filter(value => typeof value === "string");
+} catch (_) {
+  recordedDates = [];
+}
 
 const count = $("count");
 const bar = $("progressBar");
 const markDay = $("markDay");
 const resetDays = $("resetDays");
 
+function getLocalDateKey() {
+  const now = new Date();
+  const year = now.getFullYear();
+  const month = String(now.getMonth() + 1).padStart(2, "0");
+  const day = String(now.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+}
+
 function renderDays() {
+  const alreadyRecordedToday = recordedDates.includes(getLocalDateKey());
+
   if (count) {
     count.textContent = new Intl.NumberFormat("fa-IR").format(days);
   }
@@ -338,16 +356,21 @@ function renderDays() {
   }
 
   if (markDay) {
-    markDay.disabled = days >= 40;
-    markDay.textContent = days >= 40 ? "چله کامل شد" : "ثبت یک روز";
+    markDay.disabled = days >= 40 || alreadyRecordedToday;
+    markDay.textContent = days >= 40
+      ? "چله کامل شد"
+      : alreadyRecordedToday ? "امروز ثبت شده" : "ثبت یک روز";
   }
 }
 
 if (markDay) {
   markDay.addEventListener("click", () => {
-    if (days >= 40) return;
-    days++;
-    localStorage.setItem(key, days);
+    const today = getLocalDateKey();
+    if (days >= 40 || recordedDates.includes(today)) return;
+    days = Math.min(40, days + 1);
+    recordedDates.push(today);
+    localStorage.setItem(key, String(days));
+    localStorage.setItem(datesKey, JSON.stringify(recordedDates));
     renderDays();
   });
 }
@@ -356,7 +379,9 @@ if (resetDays) {
   resetDays.addEventListener("click", () => {
     if (confirm("شمارنده چله از ابتدا شروع شود؟")) {
       days = 0;
-      localStorage.setItem(key, days);
+      recordedDates = [];
+      localStorage.setItem(key, "0");
+      localStorage.setItem(datesKey, "[]");
       renderDays();
     }
   });
