@@ -542,3 +542,28 @@ body.english-ui .arabic { direction: rtl; }
   outline: 2px solid #c5ddca;
   outline-offset: 2px;
 }
+
+
+/* خوانایی عنوان و متن عربی در کتابخانه دعا */
+.dua-title {
+  margin: 18px 0 10px;
+  color: var(--deep);
+  text-align: center;
+  font-size: 18px;
+}
+#duaArabic {
+  line-height: 2.4;
+  font-size: 22px;
+  text-align: center;
+  padding: 18px 12px;
+  background: #f7f8f3;
+  border-radius: 15px;
+}
+#duaTranslation {
+  line-height: 2;
+  text-align: center;
+}
+#duaStatus {
+  min-height: 24px;
+  line-height: 1.8;
+}
