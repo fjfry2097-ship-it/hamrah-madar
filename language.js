@@ -20,6 +20,9 @@
     "آیه بعد": "Next Ayah",
     "در حال آماده‌سازی قرآن...": "Preparing the Quran...",
     "متن و قرائت صوتی دعاها و زیارت‌ها": "Supplication and ziyarat text with recitation",
+    "متن آغازین، ترجمه و قرائت صوتی دعاها و زیارت‌ها": "Opening text, translation, and audio recitation of supplications and ziyarat",
+    "منبع صوت: آرشیو Duas.org؛ قرائت سید محمد نقوی.": "Audio source: Duas.org archive; recitation by Sayyid Mohammad Naqvi.",
+    "پیوند منبع متن برای مطالعه نسخه کامل ارائه شده است.": "The text-source link opens the complete version for reading."
     "ثبت روزهای انجام چله": "Track completed days",
     "تعداد روزهای انجام‌شده": "Completed days",
     "ثبت یک روز": "Mark one day",
