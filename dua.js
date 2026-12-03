@@ -57,7 +57,7 @@ section.innerHTML = `
   </p>
 
   <p>
-    <a id="duaSource" target="_blank" rel="noopener">
+    <a id="duaSource" target="_blank" rel="noopener noreferrer">
       مشاهده متن کامل و منبع
     </a>
   </p>
