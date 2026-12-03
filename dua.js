@@ -23,6 +23,13 @@ const duaItems = {
     translation: "ستایش مخصوص خداوند، پروردگار جهانیان است و درود خدا بر سرور ما محمد.",
     source: "https://shaheedmudassir.com/fa/library/nudba"
   },
+  ashura: {
+    title: "زیارت عاشورا",
+    audio: "https://eheyat.com/wp-content/uploads/2023/07/Ali-Fani-Ziyarate-Ashura-320.mp3",
+    arabic: "اَلسَّلامُ عَلَیْکَ یا اَباعَبْدِاللهِ، اَلسَّلامُ عَلَیْکَ یَابْنَ رَسُولِ اللهِ",
+    translation: "سلام بر تو ای اباعبدالله، سلام بر تو ای فرزند رسول خدا.",
+    source: "https://hadana.ir/متن-کامل-زیارت-عاشورا-با-ترجمه-فارسی/"
+  },
   waritha: {
     title: "زیارت وارث",
     audio: "https://mp3.duas.org/mohd_naqvi/waritha.mp3",
@@ -42,6 +49,7 @@ section.innerHTML = `
     <option value="tawassul">دعای توسل</option>
     <option value="nudba">دعای ندبه</option>
     <option value="waritha">زیارت وارث</option>
+    <option value="ashura">زیارت عاشورا</option>
   </select>
 
   <h3 id="duaTitle" class="dua-title"></h3>
