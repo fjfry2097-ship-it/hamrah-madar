@@ -623,6 +623,11 @@ function librarySafeRemove(key) {
     setBottomActive("libraryHomeBtn");
     home.classList.remove("library-hidden");
     renderHome();
+    const heading = home.querySelector("h2");
+    if (heading) {
+      heading.setAttribute("tabindex", "-1");
+      heading.focus({ preventScroll: true });
+    }
     window.scrollTo(0, 0);
   }
 
@@ -1163,6 +1168,12 @@ function librarySafeRemove(key) {
     list.querySelector("#listBack")
       .addEventListener("click", showHome);
 
+    const listHeading = list.querySelector("h2");
+    if (listHeading) {
+      listHeading.setAttribute("tabindex", "-1");
+      listHeading.focus({ preventScroll: true });
+    }
+
     const container = list.querySelector("#libraryItems");
 
     function draw(filtered) {
@@ -1253,6 +1264,8 @@ function librarySafeRemove(key) {
       }
 
       addBackButton(quran, () => renderList(currentItems));
+      quran.setAttribute("tabindex", "-1");
+      quran.focus({ preventScroll: true });
 
     } else {
       duas.classList.remove("library-hidden");
@@ -1265,6 +1278,8 @@ function librarySafeRemove(key) {
       }
 
       addBackButton(duas, () => renderList(currentItems));
+      duas.setAttribute("tabindex", "-1");
+      duas.focus({ preventScroll: true });
     }
 
     window.scrollTo({ top: 0, behavior: "smooth" });
