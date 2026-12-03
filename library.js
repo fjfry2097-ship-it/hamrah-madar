@@ -10,6 +10,9 @@
   const calm = document.createElement("section");
   const pregnancyQuran = document.createElement("section");
   const heartNotes = document.createElement("section");
+  const motherWhispers = document.createElement("section");
+  motherWhispers.id = "motherWhispers";
+  motherWhispers.className = "library-screen section library-hidden";
   heartNotes.id = "heartNotes";
   heartNotes.className = "library-screen section library-hidden";
   pregnancyQuran.id = "pregnancyQuran";
@@ -24,6 +27,7 @@
   main.appendChild(calm);
   main.appendChild(pregnancyQuran);
   main.appendChild(heartNotes);
+  main.appendChild(motherWhispers);
 
   // فهرست سوره‌ها
   const surahs = [
@@ -415,7 +419,7 @@
   // مخفی کردن صفحه‌های دیگر
   function hideAll() {
     if (stopCalmSession) stopCalmSession();
-    [home, list, quran, duas, cheleh, months, calm, pregnancyQuran, heartNotes].forEach(section => {
+    [home, list, quran, duas, cheleh, months, calm, pregnancyQuran, heartNotes, motherWhispers].forEach(section => {
       if (section) {
         section.classList.add("library-hidden");
       }
@@ -479,6 +483,12 @@
           <span class="symbol">♡</span>
           <strong>خلوت دل با خدا</strong>
           <small>حرف‌های دلت را بنویس؛ بی‌قضاوت و بی‌عجله</small>
+        </button>
+
+        <button class="library-card" data-category="motherWhispers">
+          <span class="symbol">♡</span>
+          <strong>نجواهای مادرانه</strong>
+          <small>چند جمله عاشقانه برای لحظه‌های کنار فرزندت</small>
         </button>
 
         <button class="library-card" data-category="pregnancyQuran">
@@ -639,6 +649,34 @@
     });
   }
 
+  function renderMotherWhispers() {
+    const whispers = [
+      ["فرزند نازنینم، حضورت از همین امروز در قلب من جای ویژه‌ای دارد. با عشق برایت دعا می‌کنم و روزهای آمدنت را به خدا می‌سپارم."],
+      ["خدای مهربان، دل کوچک فرزندم را سرشار از آرامش و زندگی‌مان را لبریز از مهر و برکت کن."],
+      ["عزیز دلم، هر روز با امید و محبت به تو فکر می‌کنم؛ باشد که مسیرمان زیر سایه لطف خدا روشن باشد."],
+      ["پروردگارا، به من دلی آرام، صبری مهربان و توان همراهی با فرزندم عطا کن."],
+      ["فرزندم، لازم نیست چیزی بگویی؛ همین که با عشق به یادت هستم، این لحظه را برایم شیرین می‌کند."]
+    ];
+    motherWhispers.innerHTML = `
+      <div class="library-heading">
+        <h2>نجواهای مادرانه ♡</h2>
+        <p>چند جمله از جنس عشق؛ برای زمزمه‌ای آرام در کنار فرزندت</p>
+      </div>
+      <div class="library-list" id="whisperList"></div>
+      <div class="month-disclaimer">مادر نازنین، هر جمله را دوست داشتی بخوان یا با زبان دل خودت تغییر بده. همین لحظه‌های ساده و عاشقانه ارزشمندند.</div>
+    `;
+    addBackButton(motherWhispers, showHome);
+    const container = motherWhispers.querySelector("#whisperList");
+    whispers.forEach(([message], index) => {
+      const card = document.createElement("article");
+      card.className = "library-item";
+      card.style.cursor = "default";
+      card.textContent = message;
+      card.setAttribute("lang", "fa");
+      container.appendChild(card);
+    });
+  }
+
   function renderHeartNotes() {
     heartNotes.innerHTML = `
       <div class="library-heading">
@@ -674,6 +712,14 @@
       hideAll();
       heartNotes.classList.remove("library-hidden");
       renderHeartNotes();
+      window.scrollTo(0, 0);
+      return;
+    }
+
+    if (category === "motherWhispers") {
+      hideAll();
+      motherWhispers.classList.remove("library-hidden");
+      renderMotherWhispers();
       window.scrollTo(0, 0);
       return;
     }
