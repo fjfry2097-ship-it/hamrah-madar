@@ -15,6 +15,7 @@
     "به نام خداوند مهربان": "In the name of the Most Merciful God",
     "این تمرین اختیاری است. هر زمان احساس ناراحتی کردی، به تنفس طبیعی خود برگرد و تمرین را متوقف کن.": "This exercise is optional. If you feel uncomfortable at any time, return to your natural breathing and stop the exercise.",
     "هر وقت آماده بودی، می‌توانی دوباره شروع کنی؛ نفس طبیعی و راحت کافی است.": "Whenever you are ready, you can begin again. Natural, comfortable breathing is enough.",
+    "آرام": "Calm",
     "دم آرام": "Breathe in gently",
     "به‌آرامی و فقط تا جایی که راحتی دم بگیر.": "Breathe in gently, only as much as feels comfortable.",
     "بازدم آرام": "Breathe out gently",
