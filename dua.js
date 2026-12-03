@@ -107,7 +107,9 @@ section.innerHTML = `
     <option value="waritha">زیارت وارث</option>
     <option value="ahd">دعای عهد</option>
     <option value="faraj">دعای فرج (الهی عظم البلاء)</option>
-    <option value="salamati">دعای سلامتی امام زمان (اللهم کن لولیک)</option>\n    <option value="sahifa7">دعای هفتم صحیفه سجادیه</option>\n    <option value="mashlul">دعای مشلول</option>
+    <option value="salamati">دعای سلامتی امام زمان (اللهم کن لولیک)</option>
+    <option value="sahifa7">دعای هفتم صحیفه سجادیه</option>
+    <option value="mashlul">دعای مشلول</option>
     <option value="ashura">زیارت عاشورا</option>
     <option value="aminullah">زیارت امین‌الله</option>
     <option value="alyasin">زیارت آل‌یاسین</option>
@@ -115,7 +117,8 @@ section.innerHTML = `
   </select>
 
   <h3 id="duaTitle" class="dua-title"></h3>
-  <p class="muted" id="duaExcerptLabel">گزیده آغازین دعا یا زیارت</p>\n  <div class="arabic" id="duaArabic" lang="ar" dir="rtl"></div>
+  <p class="muted" id="duaExcerptLabel">گزیده آغازین دعا یا زیارت</p>
+  <div class="arabic" id="duaArabic" lang="ar" dir="rtl"></div>
 
   <p class="translation" id="duaTranslation"></p>
 
