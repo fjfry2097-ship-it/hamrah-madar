@@ -127,6 +127,9 @@ section.innerHTML = `
     هر وقت دلت خواست، می‌توانی به قرائت گوش بسپاری.
   </p>
 
+  <button id="copyDuaText" type="button" class="calm-start">
+    کپی متن عربی و ترجمه
+  </button>
   <p>
     <a id="duaSource" target="_blank" rel="noopener noreferrer">
       مطالعه متن کامل دعا
@@ -150,6 +153,8 @@ const duaTranslation = document.getElementById("duaTranslation");
 const duaSource = document.getElementById("duaSource");
 const duaStatus = document.getElementById("duaStatus");
 const retryDuaAudio = document.getElementById("retryDuaAudio");
+const copyDuaText = document.getElementById("copyDuaText");
+
 
 function showDua() {
   const item = duaItems[duaSelect.value];
@@ -183,6 +188,42 @@ const savedDua = localStorage.getItem(duaStorageKey);
 if (savedDua && duaItems[savedDua]) duaSelect.value = savedDua;
 
 duaSelect.addEventListener("change", showDua);
+
+copyDuaText.addEventListener("click", async () => {
+  const item = duaItems[duaSelect.value];
+  if (!item) return;
+  const text = `${item.title}
+${item.arabic}
+
+${item.translation}`;
+  try {
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(text);
+    } else {
+      throw new Error("Clipboard API unavailable");
+    }
+    duaStatus.textContent = "متن عربی و ترجمه کپی شد.";
+  } catch (error) {
+    const helper = document.createElement("textarea");
+    helper.value = text;
+    helper.setAttribute("readonly", "");
+    helper.style.position = "fixed";
+    helper.style.opacity = "0";
+    document.body.appendChild(helper);
+    helper.select();
+    let copied = false;
+    try {
+      copied = document.execCommand("copy");
+    } catch (fallbackError) {
+      copied = false;
+    }
+    helper.remove();
+    duaStatus.textContent = copied
+      ? "متن عربی و ترجمه کپی شد."
+      : "کپی خودکار در این مرورگر در دسترس نیست؛ می‌توانی متن را انتخاب کنی.";
+  }
+});
+
 
 retryDuaAudio.addEventListener("click", async () => {
   const item = duaItems[duaSelect.value];
