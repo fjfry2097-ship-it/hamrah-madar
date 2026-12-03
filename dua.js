@@ -51,6 +51,13 @@ const duaItems = {
     translation: "سلام بر شما ای خاندان نبوت و جایگاه رسالت.",
     source: "https://www.duas.org/pdfs/Ziarat%20Jamia%20Kabira.pdf"
   },
+  ahd: {
+    title: "دعای عهد",
+    audio: "",
+    arabic: "اللّٰهُمَّ رَبَّ النُّورِ الْعَظِيمِ وَرَبَّ الْكُرْسِيِّ الرَّفِيعِ وَرَبَّ الْبَحْرِ الْمَسْجُورِ",
+    translation: "خدایا، ای پروردگار نور بزرگ، کرسی بلند و دریای سرشار...",
+    source: "https://najaf.click/fa/mafatih/mf_5fff72d3e4c75ab9d876"
+  },
   waritha: {
     title: "زیارت وارث",
     audio: "https://mp3.duas.org/mohd_naqvi/waritha.mp3",
@@ -70,6 +77,7 @@ section.innerHTML = `
     <option value="tawassul">دعای توسل</option>
     <option value="nudba">دعای ندبه</option>
     <option value="waritha">زیارت وارث</option>
+    <option value="ahd">دعای عهد</option>
     <option value="ashura">زیارت عاشورا</option>
     <option value="aminullah">زیارت امین‌الله</option>
     <option value="alyasin">زیارت آل‌یاسین</option>
