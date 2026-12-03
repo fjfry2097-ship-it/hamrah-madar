@@ -277,6 +277,18 @@
     "متن و صوت در حال تکمیل": "Text and audio are being prepared"
     "هر ماه، فرصتی تازه برای خلوتی شیرین با خدا و سپردن دل به مهربانی او": "Each month is a fresh opportunity for a tender moment with God and to rest your heart in His kindness",
     "مادر نازنین، هر سوره را هر زمان که دلت خواست بخوان؛ با آرامش، عشق و امید. خداوند از نجواهای دل تو آگاه است. متن کامل و قرائت صوتی سوره‌ها در بخش قرآن همراه توست.": "Dear mother, read any surah whenever your heart wishes, with peace, love, and hope. God knows the whispers of your heart. The full text and audio recitation are waiting for you in the Quran section.",
+    "لحظه‌ای برای نجوا با خدا؛ با هر دعا، دلت را به مهربانی او بسپار.": "A moment to whisper to God; with every prayer, rest your heart in His kindness.",
+    "دعایی را که دلت می‌خواهد همراهت باشد انتخاب کن": "Choose the prayer you would like to keep close to your heart",
+    "همراهی صوتی دعا": "Listen to the prayer",
+    "هر وقت دلت خواست، می‌توانی به قرائت گوش بسپاری.": "Whenever your heart wishes, you can listen to the recitation.",
+    "مطالعه متن کامل دعا": "Read the complete prayer",
+    "متن و قرائت اینجا فرصتی برای انس و خلوت با خداست؛ هر زمان که خواستی از آن بهره ببر.": "The text and recitation are here for a quiet moment with God, whenever you wish.",
+    "برای مطالعه متن کامل، پیوند متن دعا در دسترس توست.": "The link to the complete prayer is here for you.",
+    "بخش عربی، آغاز دعا یا زیارت را نمایش می‌دهد.": "The Arabic section displays the opening of the prayer or ziyarat.",
+    "فعلاً پخش صوت در دسترس نیست؛ می‌توانی متن دعا را با آرامش بخوانی.": "Audio is temporarily unavailable; you can still read the prayer peacefully.",
+    "در حال پخش قرائت دلنشین دعا...": "Playing the beautiful recitation...",
+    "امیدواریم این لحظه، آرامش‌بخش دلت بوده باشد.": "May this moment have brought peace to your heart.",
+    "هر زمان خواستی، می‌توانی دوباره ادامه بدهی.": "You can continue again whenever you wish.",
   };
 
   const reverse = Object.fromEntries(
