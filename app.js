@@ -1,4 +1,15 @@
 
+// دسترسی امن به ذخیره‌سازی؛ در حالت خصوصی/محدود برنامه متوقف نمی‌شود.
+function appSafeGet(key) {
+  try { return window.localStorage.getItem(key); } catch (_) { return null; }
+}
+function appSafeSet(key, value) {
+  try { window.localStorage.setItem(key, value); return true; } catch (_) { return false; }
+}
+function appSafeRemove(key) {
+  try { window.localStorage.removeItem(key); return true; } catch (_) { return false; }
+}
+
 const $ = (id) => document.getElementById(id);
 
 // -------------------------
@@ -43,7 +54,7 @@ function setupReciters() {
     reciterSelect.appendChild(option);
   });
 
-  const savedReciter = localStorage.getItem(reciterStorageKey);
+  const savedReciter = appSafeGet(reciterStorageKey);
   reciterSelect.value = reciters.some((item) => item.id === savedReciter)
     ? savedReciter
     : "ar.alafasy";
@@ -308,7 +319,7 @@ if (surahSelect) {
 // تغییر قاری
 if (reciterSelect) {
   reciterSelect.addEventListener("change", () => {
-    localStorage.setItem(reciterStorageKey, reciterSelect.value);
+    appSafeSet(reciterStorageKey, reciterSelect.value);
     audio.pause();
     audio.removeAttribute("src");
     showStatus("قاری تغییر کرد؛ برای پخش دوباره دکمه پخش را بزن.");
@@ -322,11 +333,11 @@ if (reciterSelect) {
 const key = "hamrah-madar-cheleh-days";
 const datesKey = "hamrah-madar-cheleh-recorded-dates";
 
-const storedDays = Number.parseInt(localStorage.getItem(key) || "0", 10);
+const storedDays = Number.parseInt(appSafeGet(key) || "0", 10);
 let days = Number.isFinite(storedDays) ? Math.min(40, Math.max(0, storedDays)) : 0;
 let recordedDates = [];
 try {
-  const parsedDates = JSON.parse(localStorage.getItem(datesKey) || "[]");
+  const parsedDates = JSON.parse(appSafeGet(datesKey) || "[]");
   if (Array.isArray(parsedDates)) recordedDates = parsedDates.filter(value => typeof value === "string");
 } catch (_) {
   recordedDates = [];
@@ -370,8 +381,8 @@ if (markDay) {
     if (days >= 40 || recordedDates.includes(today)) return;
     days = Math.min(40, days + 1);
     recordedDates.push(today);
-    localStorage.setItem(key, String(days));
-    localStorage.setItem(datesKey, JSON.stringify(recordedDates));
+    appSafeSet(key, String(days));
+    appSafeSet(datesKey, JSON.stringify(recordedDates));
     renderDays();
   });
 }
@@ -381,8 +392,8 @@ if (resetDays) {
     if (confirm("شمارنده چله از ابتدا شروع شود؟")) {
       days = 0;
       recordedDates = [];
-      localStorage.setItem(key, "0");
-      localStorage.setItem(datesKey, "[]");
+      appSafeSet(key, "0");
+      appSafeSet(datesKey, "[]");
       renderDays();
     }
   });
