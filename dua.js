@@ -7,28 +7,28 @@ const duaItems = {
     audio: "https://mp3.duas.org/mohd_naqvi/kumayl_new.mp3",
     arabic: "اللّٰهُمَّ إِنِّي أَسْأَلُكَ بِرَحْمَتِكَ الَّتِي وَسِعَتْ كُلَّ شَيْءٍ",
     translation: "خدایا، از تو درخواست می‌کنم به رحمتت که همه چیز را فراگرفته است.",
-    source: "https://fa.wikisource.org/wiki/برگه:کتاب_مفاتیح_الجنان.pdf/۶۲"
+    source: "https://shaheedmudassir.com/fa/library/kumayl"
   },
   tawassul: {
     title: "دعای توسل",
     audio: "https://mp3.duas.org/mohd_naqvi/tawwasul.mp3",
     arabic: "اللَّهُمَّ إِنِّي أَسْأَلُكَ وَأَتَوَجَّهُ إِلَيْكَ بِنَبِيِّكَ نَبِيِّ الرَّحْمَةِ",
     translation: "خدایا، از تو درخواست می‌کنم و به‌سوی تو روی می‌آورم به‌وسیله پیامبرت، پیامبر رحمت.",
-    source: "https://sartitrha.ir/doa/tavassol"
+    source: "https://shaheedmudassir.com/fa/library/tawassul"
   },
   nudba: {
     title: "دعای ندبه",
     audio: "https://mp3.duas.org/mohd_naqvi/nudba.mp3",
     arabic: "الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ وَصَلَّى اللَّهُ عَلَى سَيِّدِنَا مُحَمَّدٍ",
     translation: "ستایش مخصوص خداوند، پروردگار جهانیان است و درود خدا بر سرور ما محمد.",
-    source: "https://sartitrha.ir/doa/nodbeh"
+    source: "https://shaheedmudassir.com/fa/library/nudba"
   },
   waritha: {
     title: "زیارت وارث",
     audio: "https://mp3.duas.org/mohd_naqvi/waritha.mp3",
     arabic: "السَّلَامُ عَلَيْكَ يَا وَارِثَ آدَمَ صَفْوَةِ اللَّهِ",
     translation: "سلام بر تو ای وارث آدم، برگزیده خدا.",
-    source: "https://sartitrha.ir/doa/vares"
+    source: "https://shaheedmudassir.com/fa/library/warith"
   }
 };
 
