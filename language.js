@@ -289,6 +289,14 @@
     "در حال پخش قرائت دلنشین دعا...": "Playing the beautiful recitation...",
     "امیدواریم این لحظه، آرامش‌بخش دلت بوده باشد.": "May this moment have brought peace to your heart.",
     "هر زمان خواستی، می‌توانی دوباره ادامه بدهی.": "You can continue again whenever you wish.",
+    "خلوت دل با خدا": "A quiet moment with God",
+    "حرف‌های دلت را بنویس؛ بی‌قضاوت و بی‌عجله": "Write what is in your heart, without judgment or hurry",
+    "اینجا می‌توانی هر چه در دل داری، با زبان خودت بنویسی؛ شکر، امید، نگرانی‌ها، آرزوها و دعاهایت.": "Here you can write whatever is in your heart in your own words: gratitude, hope, worries, wishes, and prayers.",
+    "نجوای امروز من": "My whisper to God today",
+    "خدایا... هر چه در دلت هست بنویس.": "Dear God... write whatever is in your heart.",
+    "نگهداری نوشته‌ام": "Save my words",
+    "نوشته‌ات روی همین دستگاه نگهداری شد.": "Your writing has been saved on this device.",
+    "این خلوت، فقط برای دل توست. هر زمان خواستی بنویس و هر زمان نخواستی، فقط در آرامش بمان. نوشته‌ها روی همین دستگاه ذخیره می‌شوند.": "This quiet space is just for your heart. Write whenever you wish, or simply rest in peace. Your words are saved on this device.",
   };
 
   const reverse = Object.fromEntries(
