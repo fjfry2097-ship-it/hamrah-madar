@@ -400,9 +400,11 @@
 
   let currentCategory = "quran";
   let currentItems = [];
+  let stopCalmSession = null;
 
   // مخفی کردن صفحه‌های دیگر
   function hideAll() {
+    if (stopCalmSession) stopCalmSession();
     [home, list, quran, duas, cheleh, months, calm].forEach(section => {
       if (section) {
         section.classList.add("library-hidden");
@@ -582,7 +584,9 @@
       breath.querySelector("span").textContent = "آرام";
       start.textContent = "شروع تنفس آرام";
       guidance.textContent = "هر وقت آماده بودی، می‌توانی دوباره شروع کنی؛ نفس طبیعی و راحت کافی است.";
+      if (stopCalmSession === stopBreathing) stopCalmSession = null;
     }
+    stopCalmSession = stopBreathing;
     start.addEventListener("click", () => {
       if (running) { stopBreathing(); return; }
       running = true;
