@@ -620,3 +620,33 @@ body.english-ui .arabic { direction: rtl; }
     transition-duration: 0.01ms !important;
   }
 }
+
+
+/* نمایش درست صفحه‌های فعال کتابخانه */
+.library-hidden { display: none !important; }
+.library-bottom {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 20;
+  display: flex;
+  justify-content: space-around;
+  gap: 8px;
+  padding: 9px 10px calc(9px + env(safe-area-inset-bottom));
+  background: #fff;
+  border-top: 1px solid var(--line);
+}
+.library-bottom button {
+  flex: 1;
+  border: 0;
+  border-radius: 12px;
+  padding: 9px 5px;
+  background: transparent;
+  color: var(--deep);
+  font: inherit;
+  font-size: 12px;
+}
+.library-bottom button[aria-current="page"] {
+  background: var(--pale);
+  font-weight: 700;
+}
