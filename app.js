@@ -90,8 +90,10 @@ async function loadSurah() {
       const verse = document.createElement("span");
       verse.className = "ayah";
       verse.dataset.index = index;
-      verse.textContent =
-        ayah.text + " ۞ ";
+      verse.setAttribute("role", "button");
+      verse.setAttribute("tabindex", "0");
+      verse.setAttribute("aria-label", `پخش آیه ${ayah.numberInSurah}`);
+      verse.textContent = ayah.text + " ۞ ";
 
       surahText.appendChild(verse);
     });
@@ -130,6 +132,30 @@ function highlightAyah() {
       block: "center"
     });
   }
+}
+
+// انتخاب مستقیم آیه با لمس متن یا صفحه‌کلید
+if (surahText) {
+  const playSelectedAyah = (target) => {
+    const verse = target.closest(".ayah");
+    if (!verse || !surahText.contains(verse)) return;
+    const index = Number(verse.dataset.index);
+    if (!Number.isInteger(index) || index < 0 || index >= ayahs.length) return;
+    currentIndex = index;
+    playCurrentAyah();
+  };
+
+  surahText.addEventListener("click", (event) => {
+    playSelectedAyah(event.target);
+  });
+
+  surahText.addEventListener("keydown", (event) => {
+    if (event.key !== "Enter" && event.key !== " ") return;
+    const verse = event.target.closest(".ayah");
+    if (!verse) return;
+    event.preventDefault();
+    playSelectedAyah(verse);
+  });
 }
 
 // -------------------------
@@ -250,6 +276,8 @@ audio.addEventListener("ended", () => {
 });
 
 audio.addEventListener("error", () => {
+  // خطای ناشی از پاک‌کردن منبع هنگام تعویض سوره/قاری نادیده گرفته شود.
+  if (!audio.getAttribute("src")) return;
   showStatus("فایل صوتی دریافت نشد؛ قاری دیگری را امتحان کن.");
 });
 
