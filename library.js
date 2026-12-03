@@ -7,6 +7,10 @@
   const duas = document.getElementById("duas");
   const cheleh = document.getElementById("cheleh");
   const months = document.getElementById("months");
+  const calm = document.createElement("section");
+  calm.id = "calmMoment";
+  calm.className = "library-screen section library-hidden";
+  main.appendChild(calm);
 
   const surahSelect = document.getElementById("surahSelect");
   const duaSelect = document.getElementById("duaSelect");
@@ -382,7 +386,7 @@
 
   // مخفی کردن صفحه‌های دیگر
   function hideAll() {
-    [home, list, quran, duas, cheleh, months].forEach(section => {
+    [home, list, quran, duas, cheleh, months, calm].forEach(section => {
       if (section) {
         section.classList.add("library-hidden");
       }
@@ -405,6 +409,12 @@
       </div>
 
       <div class="library-grid">
+
+        <button class="library-card" data-category="calm">
+          <span class="symbol">☾</span>
+          <strong>لحظه آرامش</strong>
+          <small>تنفس آرام، ذکر و پیوند مادر و فرزند</small>
+        </button>
 
         <button class="library-card" data-category="quran">
           <span class="symbol">۞</span>
@@ -478,6 +488,11 @@
   function openCategory(category) {
     currentCategory = category;
 
+    if (category === "calm") {
+      showCalmMoment();
+      return;
+    }
+
     if (category === "cheleh" || category === "months") {
       hideAll();
 
@@ -505,6 +520,67 @@
 
     currentItems = items;
     renderList(items);
+  }
+
+
+  // لحظه آرامش مادر: تجربه‌ای اختیاری و بدون اجبار
+  function showCalmMoment() {
+    hideAll();
+    calm.classList.remove("library-hidden");
+    calm.innerHTML = `
+      <button class="library-back" id="calmBack">← بازگشت به فهرست</button>
+      <div class="calm-heading">
+        <span class="calm-moon">☾</span>
+        <h2>لحظه‌ای برای آرامش دل مادر</h2>
+        <p>چند لحظه مکث؛ بدون عجله و بدون هیچ اجباری</p>
+      </div>
+      <div class="calm-breath-wrap">
+        <div class="calm-breath" id="calmBreath"><span>آرام</span></div>
+      </div>
+      <p class="calm-guidance" id="calmGuidance">اگر راحتی، دم آرام و بی‌فشار بگیر؛ سپس به‌آرامی بازدم کن. نفس را حبس نکن.</p>
+      <button class="calm-start" id="calmStart" type="button">شروع تنفس آرام</button>
+      <div class="calm-dhikr">
+        <span>ذکر آرام این لحظه</span>
+        <strong>یا رَحمان، یا رَحیم</strong>
+        <p>به نام خداوند مهربان</p>
+      </div>
+      <p class="calm-note">این تمرین اختیاری است. هر زمان احساس ناراحتی کردی، به تنفس طبیعی خود برگرد و تمرین را متوقف کن.</p>
+    `;
+
+    calm.querySelector("#calmBack").addEventListener("click", showHome);
+    const start = calm.querySelector("#calmStart");
+    const breath = calm.querySelector("#calmBreath");
+    const guidance = calm.querySelector("#calmGuidance");
+    let running = false;
+    let phaseTimer = null;
+    let phase = 0;
+    const phases = [
+      { label: "دم آرام", help: "به‌آرامی و فقط تا جایی که راحتی دم بگیر." },
+      { label: "بازدم آرام", help: "بدون فشار، به‌آرامی بازدم کن." }
+    ];
+    function stopBreathing() {
+      running = false;
+      window.clearInterval(phaseTimer);
+      breath.classList.remove("breathing-active");
+      breath.querySelector("span").textContent = "آرام";
+      start.textContent = "شروع تنفس آرام";
+      guidance.textContent = "هر وقت آماده بودی، می‌توانی دوباره شروع کنی؛ نفس طبیعی و راحت کافی است.";
+    }
+    start.addEventListener("click", () => {
+      if (running) { stopBreathing(); return; }
+      running = true;
+      phase = 0;
+      breath.classList.add("breathing-active");
+      start.textContent = "توقف تمرین";
+      const updatePhase = () => {
+        breath.querySelector("span").textContent = phases[phase].label;
+        guidance.textContent = phases[phase].help;
+        phase = (phase + 1) % phases.length;
+      };
+      updatePhase();
+      phaseTimer = window.setInterval(updatePhase, 4000);
+    });
+    window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
   // صفحه فهرست
