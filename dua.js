@@ -193,6 +193,7 @@ copyDuaText.addEventListener("click", async () => {
   const item = duaItems[duaSelect.value];
   if (!item) return;
   const text = `${item.title}
+گزیده آغازین دعا یا زیارت؛ نه متن کامل
 ${item.arabic}
 
 ${item.translation}`;
