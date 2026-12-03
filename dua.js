@@ -72,6 +72,20 @@ const duaItems = {
     translation: "خدایا، برای ولیّ خود، حجت بن الحسن، که درودت بر او و پدرانش باد، در این ساعت و هر ساعت سرپرست و نگهبان و پیشوا و یاور و راهنما و دیده‌بان باش، تا او را با خشنودی در زمینت جای دهی و زمانی طولانی بهره‌مندش سازی.",
     source: "https://islamquest.net/fa/archive/fa48356/tmpl/component/printme/1"
   },
+  sahifa7: {
+    title: "دعای هفتم صحیفه سجادیه",
+    audio: "",
+    arabic: "يَا مَنْ تُحَلُّ بِهِ عُقَدُ الْمَكَارِهِ، وَيَا مَنْ يَفْثَأُ بِهِ حَدُّ الشَّدَائِدِ، وَيَا مَنْ يُلْتَمَسُ مِنْهُ الْمَخْرَجُ إِلَى رَوْحِ الْفَرَجِ.",
+    translation: "ای آن‌که گره دشواری‌ها به دست تو گشوده می‌شود، و تندی سختی‌ها به لطف تو فرو می‌نشیند، و راه رهایی و آسایش از سوی تو جسته می‌شود.",
+    source: "https://sufism.ir/library-files/hazrate-sajjad/fa/sahifeh-sajjadiyeh-fa.pdf"
+  },
+  mashlul: {
+    title: "دعای مشلول",
+    audio: "",
+    arabic: "اللَّهُمَّ إِنِّي أَسْأَلُكَ بِاسْمِكَ، بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ، يَا ذَا الْجَلَالِ وَالْإِكْرَامِ، يَا حَيُّ يَا قَيُّومُ، يَا حَيُّ لَا إِلَهَ إِلَّا أَنْتَ.",
+    translation: "خدایا، تو را به نامت می‌خوانم؛ به نام خداوند بخشنده مهربان، ای صاحب شکوه و بزرگواری، ای زنده و پاینده، ای زنده‌ای که جز تو معبودی نیست.",
+    source: "https://persianquran.com/dua/mafatih/37/"
+  },
   waritha: {
     title: "زیارت وارث",
     audio: "https://mp3.duas.org/mohd_naqvi/waritha.mp3",
@@ -93,7 +107,7 @@ section.innerHTML = `
     <option value="waritha">زیارت وارث</option>
     <option value="ahd">دعای عهد</option>
     <option value="faraj">دعای فرج (الهی عظم البلاء)</option>
-    <option value="salamati">دعای سلامتی امام زمان (اللهم کن لولیک)</option>
+    <option value="salamati">دعای سلامتی امام زمان (اللهم کن لولیک)</option>\n    <option value="sahifa7">دعای هفتم صحیفه سجادیه</option>\n    <option value="mashlul">دعای مشلول</option>
     <option value="ashura">زیارت عاشورا</option>
     <option value="aminullah">زیارت امین‌الله</option>
     <option value="alyasin">زیارت آل‌یاسین</option>
