@@ -15,7 +15,7 @@
 | دعای فرج (الهی عظم البلاء) | https://fa.al-shia.org/دعای-فرج/ | متن آغازین در برنامه؛ منبع، متن کامل و مأخذهای آن را معرفی می‌کند |
 | دعای سلامتی امام زمان (اللهم کن لولیک) | https://islamquest.net/fa/archive/fa48356/tmpl/component/printme/1 | متن مشهور دعا و بررسی اختلاف نسخه‌ها و مأخذها |
 | زیارت امین‌الله و زیارت آل‌یاسین | https://thaqalayn.com/duas | صفحه مرجع عمومی؛ تطبیق دقیق هر متن با نسخه مأخذ هنوز لازم است |
-| زیارت جامعه کبیره | https://www.duas.org/pdfs/Ziarat%20Jamia%20Kabira.pdf | فایل PDF متن زیارت |\n| دعای هفتم صحیفه سجادیه | https://sufism.ir/library-files/hazrate-sajjad/fa/sahifeh-sajjadiyeh-fa.pdf | متن عربی در نسخه PDF صحیفه؛ برای مقابله نهایی با نسخه چاپی نیازمند بررسی است |\n| دعای مشلول | https://persianquran.com/dua/mafatih/37/ | متن عربی و ترجمه فارسی؛ متن کامل در پیوند منبع |
+| زیارت جامعه کبیره | https://www.duas.org/pdfs/Ziarat%20Jamia%20Kabira.pdf | فایل PDF متن زیارت |\n| دعای هفتم صحیفه سجادیه | https://sufism.ir/library-files/hazrate-sajjad/fa/sahifeh-sajjadiyeh-fa.pdf | متن عربی در نسخه PDF صحیفه؛ برای مقابله نهایی با نسخه چاپی نیازمند بررسی است |\n| دعای مشلول | https://najaf.click/fa/mafatih/mf_6f3fdaaa45509c360988 | متن عربی و ترجمه فارسی؛ متن کامل در پیوند منبع |
 
 ## وضعیت پیاده‌سازی
 
