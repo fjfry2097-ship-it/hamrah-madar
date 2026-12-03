@@ -368,6 +368,8 @@
     .calm-dhikr span, .calm-dhikr p { display: block; color: #758078; font-size: 12px; }
     .calm-dhikr strong { display: block; font-size: 22px; margin: 10px 0; }
     .calm-note { margin-top: 16px; }
+    .month-disclaimer { margin: 18px 4px; padding: 12px; border-radius: 12px; background: #f3f6f0; color: #68756d; font-size: 12px; line-height: 1.9; }
+    #monthNote { display: block; width: 100%; box-sizing: border-box; margin: 12px 0; padding: 12px; border: 1px solid #dce7df; border-radius: 12px; background: #fff; color: #29352f; font: inherit; line-height: 1.9; resize: vertical; }
     @media (prefers-reduced-motion: reduce) { .calm-breath, .calm-breath.breathing-active { animation: none; transition: none; } }
 
   `;
@@ -524,6 +526,7 @@
       <div class="library-list" id="monthEntries"></div>
       <div class="month-disclaimer">این بخش دفتر یادداشت و همراهی عاطفی است، نه راهنمای تشخیص یا درمان. برای پرسش‌های پزشکی و علائم نگران‌کننده با پزشک یا ماما تماس بگیر.</div>
     `;
+    addBackButton(months, showHome);
     const container = months.querySelector("#monthEntries");
     monthEntries.forEach(([title, description, prompt], index) => {
       const button = document.createElement("button");
