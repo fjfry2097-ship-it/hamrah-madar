@@ -24,6 +24,7 @@ const reciters = [
 let ayahs = [];
 let currentIndex = 0;
 let loading = false;
+let loadRequestId = 0;
 
 function showStatus(message) {
   if (status) status.textContent = message;
@@ -55,6 +56,7 @@ async function loadSurah() {
 
   if (!surahNumber) return;
 
+  const requestId = ++loadRequestId;
   loading = true;
   audio.pause();
   audio.removeAttribute("src");
@@ -74,6 +76,9 @@ async function loadSurah() {
     }
 
     const result = await response.json();
+
+    // اگر هنگام دریافت، سوره دیگری انتخاب شده باشد، پاسخ قدیمی نادیده گرفته می‌شود.
+    if (requestId !== loadRequestId || surahSelect.value !== surahNumber) return;
 
     if (result.code !== 200 || !result.data?.ayahs) {
       throw new Error("متن سوره دریافت نشد");
@@ -97,9 +102,11 @@ async function loadSurah() {
 
   } catch (error) {
     console.error(error);
-    showStatus("دریافت سوره ناموفق بود؛ اتصال اینترنت را بررسی کن.");
+    if (requestId === loadRequestId) {
+      showStatus("دریافت سوره ناموفق بود؛ اتصال اینترنت را بررسی کن.");
+    }
   } finally {
-    loading = false;
+    if (requestId === loadRequestId) loading = false;
   }
 }
 
