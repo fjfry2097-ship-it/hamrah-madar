@@ -65,7 +65,7 @@
     "عزیز دلم، هر روز با امید و محبت به تو فکر می‌کنم؛ باشد که مسیرمان زیر سایه لطف خدا روشن باشد.": "My dear one, I think of you each day with hope and love. May God's kindness light our way.",
     "پروردگارا، به من دلی آرام، صبری مهربان و توان همراهی با فرزندم عطا کن.": "O Lord, grant me a peaceful heart, gentle patience, and the strength to accompany my child.",
     "فرزندم، لازم نیست چیزی بگویی؛ همین که با عشق به یادت هستم، این لحظه را برایم شیرین می‌کند.": "My child, you do not need to say a word. Remembering you with love makes this moment sweet.",
-    "مادر نازنین، هر جمله را دوست داشتی بخوان یا با زبان دل خودت تغییر بده. همین لحظه‌های ساده و عاشقانه ارزشمندند.": "Dear mother, read whichever words you like or make them your own. These simple moments of love are precious.",
+
     "نوشته قبلی پاک شد؛ هر وقت خواستی می‌توانی دوباره بنویسی.": "Your previous note has been cleared. You can write again whenever you wish.",
     "این خلوت، فقط برای دل توست. هر زمان خواستی بنویس و هر زمان نخواستی، فقط در آرامش بمان. نوشته‌ها فقط در حافظه همین دستگاه ذخیره می‌شوند و با پاک‌کردن داده‌های مرورگر ممکن است از بین بروند.": "This is a quiet space for your heart. Write whenever you wish, or simply rest. Notes are stored only on this device and may be lost if browser data is cleared.",
     "← بازگشت به ماه‌ها": "← Back to months",
