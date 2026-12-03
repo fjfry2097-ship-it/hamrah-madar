@@ -34,9 +34,9 @@ const duaItems = {
 
 section.innerHTML = `
   <h2>دعاها و زیارت‌ها</h2>
-  <p>متن آغازین، ترجمه و قرائت صوتی دعاها و زیارت‌ها</p>
+  <p>لحظه‌ای برای نجوا با خدا؛ با هر دعا، دلت را به مهربانی او بسپار.</p>
 
-  <label for="duaSelect">انتخاب دعا یا زیارت</label>
+  <label for="duaSelect">دعایی را که دلت می‌خواهد همراهت باشد انتخاب کن</label>
   <select id="duaSelect">
     <option value="kumayl">دعای کمیل</option>
     <option value="tawassul">دعای توسل</option>
@@ -49,23 +49,23 @@ section.innerHTML = `
 
   <p class="translation" id="duaTranslation"></p>
 
-  <label>قرائت صوتی</label>
+  <label>همراهی صوتی دعا</label>
   <audio id="duaAudio" controls preload="none" aria-label="پخش صوت دعا یا زیارت"></audio>
 
   <p id="duaStatus" class="muted" role="status" aria-live="polite">
-    برای شنیدن قرائت، دکمه پخش را بزن.
+    هر وقت دلت خواست، می‌توانی به قرائت گوش بسپاری.
   </p>
 
   <p>
     <a id="duaSource" target="_blank" rel="noopener noreferrer">
-      مشاهده متن کامل و منبع
+      مطالعه متن کامل دعا
     </a>
   </p>
 
   <small class="muted dua-notes">
-    <span>برای پخش صوت به اینترنت نیاز است؛ در صورت در دسترس نبودن صوت، متن کامل را از پیوند منبع مطالعه کن.</span>
-    <span>پیوند منبع متن برای مطالعه نسخه کامل ارائه شده است.</span>
-    <span>متن نمایش‌داده‌شده در این بخش، آغاز دعا یا زیارت است.</span>
+    <span>متن و قرائت اینجا فرصتی برای انس و خلوت با خداست؛ هر زمان که خواستی از آن بهره ببر.</span>
+    <span>برای مطالعه متن کامل، پیوند متن دعا در دسترس توست.</span>
+    <span>بخش عربی، آغاز دعا یا زیارت را نمایش می‌دهد.</span>
   </small>
 `;
 
@@ -100,11 +100,11 @@ if (savedDua && duaItems[savedDua]) duaSelect.value = savedDua;
 duaSelect.addEventListener("change", showDua);
 
 duaAudio.addEventListener("error", () => {
-  duaStatus.textContent = "دریافت صوت ناموفق بود؛ اتصال اینترنت را بررسی کن.";
+  duaStatus.textContent = "فعلاً پخش صوت در دسترس نیست؛ می‌توانی متن دعا را با آرامش بخوانی.";
 });
 
 duaAudio.addEventListener("playing", () => {
-  duaStatus.textContent = "در حال پخش قرائت...";
+  duaStatus.textContent = "در حال پخش قرائت دلنشین دعا...";
 });
 
 duaAudio.addEventListener("waiting", () => {
@@ -113,12 +113,12 @@ duaAudio.addEventListener("waiting", () => {
 
 duaAudio.addEventListener("pause", () => {
   if (!duaAudio.ended && duaAudio.currentTime > 0) {
-    duaStatus.textContent = "قرائت متوقف شد.";
+    duaStatus.textContent = "هر زمان خواستی، می‌توانی دوباره ادامه بدهی.";
   }
 });
 
 duaAudio.addEventListener("ended", () => {
-  duaStatus.textContent = "قرائت به پایان رسید.";
+  duaStatus.textContent = "امیدواریم این لحظه، آرامش‌بخش دلت بوده باشد.";
 });
 
 showDua();
