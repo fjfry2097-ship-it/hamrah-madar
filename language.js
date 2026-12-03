@@ -350,6 +350,9 @@
     "خدایا، تو را به نامت می‌خوانم؛ به نام خداوند بخشنده مهربان، ای صاحب شکوه و بزرگواری، ای زنده و پاینده، ای زنده‌ای که جز تو معبودی نیست.": "O Allah, I call upon You by Your Name; in the name of the Most Compassionate, the Most Merciful. O Lord of Majesty and Honor, O Ever-Living and Sustainer, there is no god but You."
 
     "فعلاً پخش صوت در دسترس نیست؛ می‌توانی متن دعا را با آرامش بخوانی.": "Audio is temporarily unavailable; you can still read the prayer peacefully.",
+    "کپی متن عربی و ترجمه": "Copy Arabic text and translation",
+    "متن عربی و ترجمه کپی شد.": "Arabic text and translation copied.",
+
     "در حال پخش قرائت دلنشین دعا...": "Playing the beautiful recitation...",
     "امیدواریم این لحظه، آرامش‌بخش دلت بوده باشد.": "May this moment have brought peace to your heart.",
     "هر زمان خواستی، می‌توانی دوباره ادامه بدهی.": "You can continue again whenever you wish.",
