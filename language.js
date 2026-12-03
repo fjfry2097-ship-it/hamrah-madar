@@ -149,6 +149,7 @@
     "سوره قدر": "Surah Al-Qadr",
     "سوره نصر": "Surah An-Nasr",
     "سوره توحید": "Surah Al-Ikhlas",
+    "سوره اخلاص": "Surah Al-Ikhlas",
     "سوره نساء": "Surah An-Nisa",
     "سوره مائده": "Surah Al-Ma'idah",
     "سوره انعام": "Surah Al-An'am",
