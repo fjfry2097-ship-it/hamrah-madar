@@ -115,7 +115,7 @@ section.innerHTML = `
   </select>
 
   <h3 id="duaTitle" class="dua-title"></h3>
-  <div class="arabic" id="duaArabic" lang="ar" dir="rtl"></div>
+  <p class="muted" id="duaExcerptLabel">گزیده آغازین دعا یا زیارت</p>\n  <div class="arabic" id="duaArabic" lang="ar" dir="rtl"></div>
 
   <p class="translation" id="duaTranslation"></p>
 
