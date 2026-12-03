@@ -11,6 +11,9 @@
   const pregnancyQuran = document.createElement("section");
   const heartNotes = document.createElement("section");
   const motherWhispers = document.createElement("section");
+  const motherPrayer = document.createElement("section");
+  motherPrayer.id = "motherPrayer";
+  motherPrayer.className = "library-screen section library-hidden";
   motherWhispers.id = "motherWhispers";
   motherWhispers.className = "library-screen section library-hidden";
   heartNotes.id = "heartNotes";
@@ -28,6 +31,7 @@
   main.appendChild(pregnancyQuran);
   main.appendChild(heartNotes);
   main.appendChild(motherWhispers);
+  main.appendChild(motherPrayer);
 
   // فهرست سوره‌ها
   const surahs = [
@@ -380,6 +384,13 @@
     .calm-dhikr span, .calm-dhikr p { display: block; color: #758078; font-size: 12px; }
     .calm-dhikr strong { display: block; font-size: 22px; margin: 10px 0; }
     .calm-note { margin-top: 16px; }
+    .mother-prayer-list { display: grid; gap: 13px; }
+    .mother-prayer-card { background: #fff; border: 1px solid #eadfe4; border-radius: 16px; padding: 16px; box-shadow: 0 2px 8px #00000008; }
+    .mother-prayer-card h3 { margin: 0 0 6px; color: #76566a; font-size: 16px; }
+    .mother-prayer-reference { display: block; color: #8a806d; font-size: 12px; margin-bottom: 12px; }
+    .mother-prayer-arabic { color: #354c40; font-family: serif; font-size: 21px; line-height: 2.1; text-align: center; margin: 12px 0; }
+    .mother-prayer-meaning { color: #526158; font-size: 14px; line-height: 2; }
+    .mother-prayer-card a { color: #557b68; font-size: 13px; }
     .month-disclaimer { margin: 18px 4px; padding: 12px; border-radius: 12px; background: #f3f6f0; color: #68756d; font-size: 12px; line-height: 1.9; }
     #monthNote { display: block; width: 100%; box-sizing: border-box; margin: 12px 0; padding: 12px; border: 1px solid #dce7df; border-radius: 12px; background: #fff; color: #29352f; font: inherit; line-height: 1.9; resize: vertical; }
     @media (prefers-reduced-motion: reduce) { .calm-breath, .calm-breath.breathing-active { animation: none; transition: none; } }
@@ -419,7 +430,7 @@
   // مخفی کردن صفحه‌های دیگر
   function hideAll() {
     if (stopCalmSession) stopCalmSession();
-    [home, list, quran, duas, cheleh, months, calm, pregnancyQuran, heartNotes, motherWhispers].forEach(section => {
+    [home, list, quran, duas, cheleh, months, calm, pregnancyQuran, heartNotes, motherWhispers, motherPrayer].forEach(section => {
       if (section) {
         section.classList.add("library-hidden");
       }
@@ -489,6 +500,12 @@
           <span class="symbol">♡</span>
           <strong>نجواهای مادرانه</strong>
           <small>چند جمله عاشقانه برای لحظه‌های کنار فرزندت</small>
+        </button>
+
+        <button class="library-card" data-category="motherPrayer">
+          <span class="symbol">🤲</span>
+          <strong>دعای مادر برای فرزند</strong>
+          <small>آیات قرآنی برای نجوا و آرامش دل</small>
         </button>
 
         <button class="library-card" data-category="pregnancyQuran">
@@ -677,6 +694,68 @@
     });
   }
 
+
+  // دعاهای قرآنی برای مادر و فرزند؛ متن آیات با نشانی دقیق سوره و آیه
+  function renderMotherPrayer() {
+    const prayers = [
+      {
+        title: "دعای زکریا برای فرزند پاکیزه",
+        reference: "سوره آل‌عمران، آیه ۳۸",
+        arabic: "رَبِّ هَبْ لِي مِنْ لَدُنْكَ ذُرِّيَّةً طَيِّبَةً إِنَّكَ سَمِيعُ الدُّعَاءِ",
+        meaning: "پروردگارا، از جانب خود فرزندی پاکیزه به من عطا کن؛ همانا تو شنونده دعایی.",
+        url: "https://quran.com/3/38"
+      },
+      {
+        title: "دعای حضرت ابراهیم برای خود و فرزندانش",
+        reference: "سوره ابراهیم، آیه ۴۰",
+        arabic: "رَبِّ اجْعَلْنِي مُقِيمَ الصَّلَاةِ وَمِنْ ذُرِّيَّتِي ۚ رَبَّنَا وَتَقَبَّلْ دُعَاءِ",
+        meaning: "پروردگارا، مرا برپادارنده نماز قرار ده و از فرزندانم نیز؛ پروردگارا، دعایم را بپذیر.",
+        url: "https://quran.com/14/40"
+      },
+      {
+        title: "دعای قرآنی برای روشنی چشم خانواده",
+        reference: "سوره فرقان، آیه ۷۴",
+        arabic: "رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ وَاجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا",
+        meaning: "پروردگارا، از همسران و فرزندانمان مایه روشنی چشم ما قرار ده و ما را پیشوای پرهیزگاران گردان.",
+        url: "https://quran.com/25/74"
+      }
+    ];
+    motherPrayer.innerHTML = `
+      <div class="library-heading">
+        <h2>دعای مادر برای فرزند ♡</h2>
+        <p>آیه‌هایی از قرآن برای نجوا با خدا و سپردن عزیزترین امیدها به مهربانی او</p>
+      </div>
+      <div class="mother-prayer-list" id="motherPrayerList"></div>
+      <p class="month-disclaimer">این‌ها دعاهای قرآنی‌اند و خواندنشان فرصتی برای انس و گفت‌وگو با خداست؛ نه تکلیف روزانه و نه وعده نتیجه‌ای خاص. هر زمان که دلت خواست، می‌توانی یکی را بخوانی یا فقط به معنایش دل بسپاری.</p>
+    `;
+    addBackButton(motherPrayer, showHome);
+    const container = motherPrayer.querySelector("#motherPrayerList");
+    prayers.forEach((prayer) => {
+      const card = document.createElement("article");
+      card.className = "mother-prayer-card";
+      const heading = document.createElement("h3");
+      heading.textContent = prayer.title;
+      const reference = document.createElement("small");
+      reference.className = "mother-prayer-reference";
+      reference.textContent = prayer.reference;
+      const arabic = document.createElement("p");
+      arabic.className = "mother-prayer-arabic";
+      arabic.lang = "ar";
+      arabic.dir = "rtl";
+      arabic.textContent = prayer.arabic;
+      const meaning = document.createElement("p");
+      meaning.className = "mother-prayer-meaning";
+      meaning.textContent = prayer.meaning;
+      const source = document.createElement("a");
+      source.href = prayer.url;
+      source.target = "_blank";
+      source.rel = "noopener noreferrer";
+      source.textContent = "مشاهده آیه در قرآن";
+      card.append(heading, reference, arabic, meaning, source);
+      container.appendChild(card);
+    });
+  }
+
   function renderHeartNotes() {
     heartNotes.innerHTML = `
       <div class="library-heading">
@@ -720,6 +799,14 @@
       hideAll();
       motherWhispers.classList.remove("library-hidden");
       renderMotherWhispers();
+      window.scrollTo(0, 0);
+      return;
+    }
+
+    if (category === "motherPrayer") {
+      hideAll();
+      motherPrayer.classList.remove("library-hidden");
+      renderMotherPrayer();
       window.scrollTo(0, 0);
       return;
     }
