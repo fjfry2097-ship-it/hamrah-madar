@@ -628,7 +628,7 @@
         <button class="library-card" data-category="audio">
           <span class="symbol">♫</span>
           <strong>دعاهای صوتی</strong>
-          <small>فهرست قرائت‌ها</small>
+          <small>موارد دارای نشانی صوتی بیرونی؛ پخش و مجوز هنوز نیازمند بررسی‌اند</small>
         </button>
 
         <button class="library-card" data-category="cheleh">
@@ -683,12 +683,14 @@
     const availableIds = new Set(availableOptions.map(option => option.value));
 
     if (category === "audio") {
-      return availableOptions.map(option => ({
-        id: option.value,
-        title: option.textContent.trim(),
-        type: "dua",
-        available: true
-      }));
+      return availableOptions
+        .filter(option => option.dataset.hasAudio === "true")
+        .map(option => ({
+          id: option.value,
+          title: option.textContent.trim(),
+          type: "dua",
+          available: true
+        }));
     }
 
     const catalog = duaCatalog[category] || [];
