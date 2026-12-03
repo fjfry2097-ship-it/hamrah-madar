@@ -370,6 +370,150 @@
       margin-bottom: 20px;
     }
 
+    /* هویت بصری یکپارچه برای صفحه‌های معنوی و مادرانه */
+    .library-screen {
+      color: #405348;
+      border: 1px solid #eee8e2;
+      border-radius: 22px;
+      padding: 18px;
+      background:
+        radial-gradient(circle at 8% 4%, #fff0f2 0, transparent 30%),
+        linear-gradient(160deg, #fffdfa 0%, #fbfaf6 58%, #f7f4ed 100%);
+      box-shadow: 0 8px 26px #6b58420b;
+    }
+
+    .library-screen .library-heading {
+      padding: 14px 10px 16px;
+      border-bottom: 1px solid #eee8e2;
+    }
+
+    .library-screen .library-heading h2 {
+      color: #76566a;
+      letter-spacing: -.2px;
+    }
+
+    .library-screen .library-heading p {
+      max-width: 520px;
+      margin: 8px auto 0;
+      line-height: 2;
+      color: #81766f;
+    }
+
+    .library-screen .library-back {
+      background: #f5e9e9;
+      color: #76566a;
+      border: 1px solid #eddddd;
+      transition: background .2s ease, transform .2s ease;
+    }
+
+    .library-screen .library-back:hover {
+      background: #efdddd;
+    }
+
+    .library-screen .library-card,
+    .library-screen .library-item {
+      border-color: #eee5e2;
+      box-shadow: 0 4px 14px #745d4b0a;
+      transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+    }
+
+    .library-screen .library-card:hover,
+    .library-screen .library-item:hover {
+      transform: translateY(-2px);
+      border-color: #e4cfd2;
+      box-shadow: 0 7px 18px #745d4b12;
+    }
+
+    .library-screen button:focus-visible,
+    .library-screen a:focus-visible,
+    .library-screen textarea:focus-visible,
+    .library-screen input:focus-visible {
+      outline: 2px solid #bd91a0;
+      outline-offset: 3px;
+    }
+
+    .library-screen textarea,
+    .library-screen input {
+      box-sizing: border-box;
+      max-width: 100%;
+      border: 1px solid #e8dedb;
+      border-radius: 13px;
+      background: #fff;
+      color: #405348;
+      padding: 12px;
+      font: inherit;
+      line-height: 1.9;
+    }
+
+    .library-screen textarea {
+      width: 100%;
+      resize: vertical;
+    }
+
+    .library-screen .month-disclaimer {
+      color: #847970;
+      background: #f7f1ed;
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 12px;
+      line-height: 2;
+    }
+
+    .mother-prayer-card {
+      background: #fffefa;
+      border: 1px solid #eee4df;
+      border-radius: 19px;
+      padding: 18px;
+      box-shadow: 0 5px 16px #745d4b0a;
+    }
+
+    .mother-prayer-arabic {
+      color: #385b49;
+      line-height: 2.25;
+      padding: 12px 8px;
+      background: #f8f6ef;
+      border-radius: 14px;
+    }
+
+    .mother-prayer-meaning {
+      line-height: 2.1;
+      color: #665e57;
+    }
+
+    .mother-prayer-copy {
+      border: 1px solid #e8dedb;
+      transition: background .2s ease;
+    }
+
+    .mother-prayer-copy:hover {
+      background: #e5eee7;
+    }
+
+    .motherWhispers-message,
+    .mother-whisper-card {
+      border-radius: 18px;
+    }
+
+    body.english-ui .library-screen {
+      direction: ltr;
+      text-align: left;
+    }
+
+    body.english-ui .library-screen .library-heading,
+    body.english-ui .mother-prayer-arabic {
+      text-align: center;
+    }
+
+    @media (max-width: 420px) {
+      .library-screen {
+        padding: 14px;
+        border-radius: 18px;
+      }
+      .mother-prayer-card {
+        padding: 14px;
+      }
+    }
+
     .calm-heading { text-align: center; padding: 18px 8px 8px; color: #315342; }
     .calm-heading h2 { font-size: 20px; margin: 8px 0; }
     .calm-heading p, .calm-note { color: #758078; font-size: 13px; line-height: 1.9; text-align: center; }
