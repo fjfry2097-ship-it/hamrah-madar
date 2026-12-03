@@ -15,7 +15,8 @@ function librarySafeRemove(key) {
 
 function readMonthNotes() {
   try {
-    const value = readMonthNotes();
+    const raw = librarySafeGet("hamrah-madar-month-notes");
+    const value = raw ? JSON.parse(raw) : {};
     return value && typeof value === "object" && !Array.isArray(value) ? value : {};
   } catch (_) {
     return {};
