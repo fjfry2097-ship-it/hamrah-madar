@@ -23,6 +23,7 @@
     "متن آغازین، ترجمه و قرائت صوتی دعاها و زیارت‌ها": "Opening text, translation, and audio recitation of supplications and ziyarat",
     "برای پخش صوت به اینترنت نیاز است؛ در صورت در دسترس نبودن صوت، متن کامل را از پیوند منبع مطالعه کن.": "An internet connection is required for audio. If audio is unavailable, read the full text through the source link.",
     "پیوند منبع متن برای مطالعه نسخه کامل ارائه شده است.": "The text-source link opens the complete version for reading.",
+    "متن نمایش‌داده‌شده در این بخش، آغاز دعا یا زیارت است.": "The text shown here is the opening of the supplication or ziyarat.",
     "ثبت روزهای انجام چله": "Track completed days",
     "تعداد روزهای انجام‌شده": "Completed days",
     "ثبت یک روز": "Mark one day",
