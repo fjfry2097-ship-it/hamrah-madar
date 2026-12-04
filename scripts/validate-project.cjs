@@ -169,6 +169,10 @@ const translationKeys = [...language.matchAll(/^\s*"([^"]+)"\s*:/gm)].map(match 
 if (!unique(translationKeys)) fail("The translation dictionary contains duplicate keys");
 const englishTranslations = [...language.matchAll(/^\s*"[^"]+"\s*:\s*"([^"]*)",?$/gm)].map(match => match[1]);
 if (!unique(englishTranslations)) fail("The translation dictionary contains duplicate English values; reverse translation would be ambiguous");
+if (!app.includes('window.translateAppText?.(ariaLabelFa, "en")') ||
+    !app.includes('playButton.setAttribute("aria-label", ariaLabel)')) {
+  fail("Quran playback screen-reader labels must follow the selected language");
+}
 const prayerTitles = [...duaBlock.matchAll(/title:\s*"([^"]+)"/g)].map(match => match[1]);
 const missingPrayerTitleTranslations = prayerTitles.filter(title => !translationKeys.includes(title));
 if (missingPrayerTitleTranslations.length) {
