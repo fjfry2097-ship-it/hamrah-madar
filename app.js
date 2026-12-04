@@ -1118,10 +1118,9 @@ window.addEventListener("focus", renderDays);
   if (monthFilter) monthFilter.addEventListener("change", renderEntries);
   if (monthGrid) monthGrid.addEventListener("click", event => {
     const button = event.target.closest("[data-pregnancy-month]");
-    if (!button || !monthFilter) return;
-    monthFilter.value = button.dataset.pregnancyMonth;
-    renderEntries();
-    $("motherDiary")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (!button) return;
+    const month = Number(button.dataset.pregnancyMonth);
+    window.dispatchEvent(new CustomEvent("hamrah-open-pregnancy-month", { detail: { month } }));
   });
   renderPregnancyProgress();
   renderEntries();
