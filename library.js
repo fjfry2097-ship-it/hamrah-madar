@@ -827,6 +827,19 @@ function readMonthNotes() {
     });
   }
 
+  // خلاصه رشد جنین بر پایه راهنمای NHS Inform؛ بازه ماه‌ها تقریبی است.
+  const pregnancyMonthGuide = [
+    ["ماه اول", "هفته‌های ۱ تا ۴", "آغاز بارداری و آماده‌شدن بدن برای تغییرات تازه. رشد اولیه از همین هفته‌ها شروع می‌شود."],
+    ["ماه دوم", "هفته‌های ۵ تا ۸", "ساختارهای اولیه مغز، قلب و اندام‌ها در حال شکل‌گیری‌اند؛ رشد در این مرحله سریع است."],
+    ["ماه سوم", "هفته‌های ۹ تا ۱۳", "چهره، دست‌ها و پاها شکل مشخص‌تری می‌گیرند و اندام‌های بدن به رشد و تکامل ادامه می‌دهند."],
+    ["ماه چهارم", "هفته‌های ۱۴ تا ۱۷", "بدن جنین رشد می‌کند و حرکت‌ها بیشتر می‌شوند؛ ممکن است هنوز حرکت‌ها را احساس نکنی."],
+    ["ماه پنجم", "هفته‌های ۱۸ تا ۲۲", "بسیاری از مادران در این بازه حرکت‌های جنین را واضح‌تر حس می‌کنند؛ زمان احساس حرکت برای همه یکسان نیست."],
+    ["ماه ششم", "هفته‌های ۲۳ تا ۲۷", "رشد و وزن‌گیری ادامه دارد و صداهای اطراف برای جنین قابل‌درک‌تر می‌شوند."],
+    ["ماه هفتم", "هفته‌های ۲۸ تا ۳۱", "سه‌ماهه پایانی آغاز می‌شود؛ مغز و حواس رشد می‌کنند و جنین به تمرین حرکت‌های تنفسی می‌پردازد."],
+    ["ماه هشتم", "هفته‌های ۳۲ تا ۳۵", "جنین به رشد و وزن‌گیری ادامه می‌دهد و بدنش برای زندگی بیرون از رحم آماده‌تر می‌شود."],
+    ["ماه نهم", "هفته‌های ۳۶ تا ۴۰", "جنین به آمادگی تولد نزدیک می‌شود؛ الگوی حرکت روزانه را بشناس و کاهش یا تغییر محسوس حرکت را فوری با مامایی/پزشک در میان بگذار."]
+  ];
+
   // دفتر همراهی ماه‌به‌ماه؛ یادداشت‌های شخصی و غیرپزشکی مادر
   const monthEntries = [
     ["ماه اول", "شروع یک مسیر تازه؛ به خودت فرصت بده با تغییرات و احساسات این روزها آرام‌آرام همراه شوی.", "امروز چه احساسی دارم؟ دوست دارم چه چیزی را با فرزندم در میان بگذارم؟"],
@@ -844,11 +857,37 @@ function readMonthNotes() {
     if (!months) return;
     const saved = readMonthNotes();
     months.innerHTML = `
-      <div class="library-heading"><h2>دفتر همراهی ماه‌به‌ماه</h2><p>یادداشت‌هایی آرام برای ثبت احساسات و خاطره‌ها</p></div>
+      <div class="library-heading"><h2>ماه‌های بارداری</h2><p>آشنایی آرام با رشد جنین و ثبت خاطره‌های این مسیر</p></div>
+      <div class="month-guide-heading"><h3>راهنمای رشد جنین</h3><p>برای آشنایی آرام با مسیر رشد؛ ماه‌بندی تقریبی است و سن بارداری دقیق را باید بر اساس پرونده و نظر مراقب سلامت در نظر گرفت.</p></div>
+      <div class="month-guide-list" id="monthGuideList"></div>
+      <p class="month-source">مبنای علمی: <a href="https://www.nhsinform.scot/ready-steady-baby/pregnancy/your-baby-s-development/how-your-baby-develops-week-to-week/" target="_blank" rel="noopener noreferrer">راهنمای رشد جنین، NHS Inform</a></p>
+      <div class="month-guide-heading"><h3>دفتر همراهی ماه‌به‌ماه</h3><p>یادداشت‌هایی آرام برای ثبت احساسات و خاطره‌ها</p></div>
       <div class="library-list" id="monthEntries"></div>
       <div class="month-disclaimer">این بخش دفتر یادداشت و همراهی عاطفی است، نه راهنمای تشخیص یا درمان. برای پرسش‌های پزشکی و علائم نگران‌کننده با پزشک یا ماما تماس بگیر.</div>
     `;
     addBackButton(months, showHome);
+
+    const guideContainer = months.querySelector("#monthGuideList");
+    pregnancyMonthGuide.forEach(([title, weeks, description], index) => {
+      const details = document.createElement("details");
+      details.className = "month-card";
+      const summary = document.createElement("summary");
+      const number = document.createElement("span");
+      number.className = "month-number";
+      number.textContent = String(index + 1);
+      const label = document.createElement("span");
+      label.className = "month-title";
+      label.textContent = title;
+      const range = document.createElement("span");
+      range.className = "month-weeks";
+      range.textContent = weeks;
+      summary.append(number, label, range);
+      const detail = document.createElement("p");
+      detail.textContent = description;
+      details.append(summary, detail);
+      guideContainer.appendChild(details);
+    });
+
     const container = months.querySelector("#monthEntries");
     monthEntries.forEach(([title, description, prompt], index) => {
       const button = document.createElement("button");
