@@ -335,9 +335,10 @@ async function loadSurah() {
       verseNumber.textContent = new Intl.NumberFormat(document.documentElement.lang === "en" ? "en-US" : "fa-IR").format(ayah.numberInSurah);
 
       const arabicText = document.createElement("span");
+      arabicText.className = "ayah-arabic";
       arabicText.lang = "ar";
       arabicText.dir = "rtl";
-      arabicText.textContent = ayah.text + " ";
+      arabicText.textContent = ayah.text;
 
       const persianTranslation = document.createElement("span");
       persianTranslation.className = "ayah-translation ayah-translation-fa";
