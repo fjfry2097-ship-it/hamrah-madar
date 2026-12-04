@@ -460,17 +460,24 @@ function renderAyahBookmarks() {
     open.textContent = `${item.name}؛ آیه ${item.ayah}`;
     open.addEventListener("click", () => {
       if (!surahSelect) return;
+      if (surahSearch) surahSearch.value = "";
+      filterSurahOptions();
       surahSelect.value = String(item.surah);
       if (surahSelect.value !== String(item.surah)) return;
       window.hamrahTargetAyah = { surah: String(item.surah), ayah: Number(item.ayah) };
       loadSurah();
       $("quran")?.scrollIntoView({ behavior: "smooth", block: "start" });
     });
+    open.textContent = document.documentElement.lang === "en"
+      ? `${window.translateAppText?.(item.name, "en") || item.name}; Ayah ${item.ayah}`
+      : `${item.name}؛ آیه ${item.ayah}`;
     const remove = document.createElement("button");
     remove.type = "button";
     remove.className = "bookmark-remove";
     remove.textContent = "حذف";
-    remove.setAttribute("aria-label", `حذف نشانک ${item.name} آیه ${item.ayah}`);
+    remove.setAttribute("aria-label", document.documentElement.lang === "en"
+      ? `Remove bookmark ${window.translateAppText?.(item.name, "en") || item.name}, ayah ${item.ayah}`
+      : `حذف نشانک ${item.name} آیه ${item.ayah}`);
     remove.addEventListener("click", () => {
       ayahBookmarks = ayahBookmarks.filter(saved =>
         !(String(saved.surah) === String(item.surah) && Number(saved.ayah) === Number(item.ayah))
