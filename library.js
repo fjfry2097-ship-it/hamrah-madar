@@ -874,7 +874,8 @@ function readMonthNotes() {
       const summary = document.createElement("summary");
       const number = document.createElement("span");
       number.className = "month-number";
-      number.textContent = String(index + 1);
+      number.dataset.numberValue = String(index + 1);
+      number.textContent = new Intl.NumberFormat(document.documentElement.lang === "en" ? "en-US" : "fa-IR").format(index + 1);
       const label = document.createElement("span");
       label.className = "month-title";
       label.textContent = title;
