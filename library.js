@@ -1121,6 +1121,11 @@ function readMonthNotes() {
         : "ذخیره‌سازی در این مرورگر در دسترس نیست؛ پیش از بستن صفحه، نوشته‌ات را کپی کن.";
     });
     heartNotes.querySelector("#clearHeartNote").addEventListener("click", () => {
+      const confirmation = "نوشته قبلی پاک شود؟";
+      const message = window.translateAppText
+        ? window.translateAppText(confirmation)
+        : confirmation;
+      if (!window.confirm(message)) return;
       const cleared = librarySafeRemove("hamrah-madar-heart-note");
       if (cleared) field.value = "";
       heartNotes.querySelector("#heartNoteStatus").textContent = cleared
