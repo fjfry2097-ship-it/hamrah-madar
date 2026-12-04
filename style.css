@@ -1653,3 +1653,32 @@ body.english-ui .month-card summary { text-align: left; }
   color: #547a38 !important;
   border: 1px solid #c5dfa9 !important;
 }
+
+
+
+/* مجموعه آیات آرامش و پناه‌جویی */
+#noorShield {
+  background:
+    radial-gradient(ellipse at 90% 5%, #e5f2ce 0, transparent 38%),
+    linear-gradient(145deg, #fbfff5 0%, #f0f8e6 55%, #e8f3dc 100%);
+  border: 1px solid #cfe2b8;
+  border-radius: 22px;
+  padding: 20px;
+}
+.noor-heading { text-align: center; margin: 8px 0 18px; }
+.noor-heading h2 { color: #527d35; margin: 8px 0; }
+.noor-heading p, .noor-intro { color: #657b55; line-height: 1.9; }
+.noor-symbol { color: #80a94f; font-size: 2rem; }
+.noor-verse-list { display: grid; gap: 12px; margin: 18px 0; }
+.noor-verse {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 5px;
+  width: 100%; padding: 15px 17px; text-align: start;
+  border: 1px solid #d2e4bf; border-radius: 16px;
+  background: linear-gradient(135deg, #fff, #f1f8e8);
+  color: #466c31; cursor: pointer; font: inherit;
+}
+.noor-verse strong { font-size: 1.05rem; }
+.noor-verse span, .noor-verse small { color: #6a805b; line-height: 1.7; }
+.noor-verse:focus-visible { outline: 3px solid #8dbb5c; outline-offset: 3px; }
+.noor-note { color: #718067; font-size: .88rem; line-height: 1.9; }
+body.english-ui #noorShield { direction: ltr; }
