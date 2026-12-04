@@ -409,8 +409,6 @@ function languageSafeRemove(key) {
     "امکان پاک‌کردن ذخیره‌شده در این مرورگر فراهم نیست.": "The saved content cannot be cleared in this browser.",
     "همراهی آرام در دوران بارداری؛ قرآن، دعاها و زیارت‌ها": "A calm companion through pregnancy, with the Quran, supplications, and ziyarat.",
     "پخش قرائت قرآن": "Play Quran recitation",
-    "همراهی صوتی دعا": "Dua audio",
-    "برای این دعا فایل صوتی متصل نشده است": "No audio file is connected for this supplication",
     "نصب همراه مادر": "Install Mother's Companion",
     "برای نصب: در اندروید از منوی Chrome گزینه Install app یا Add to Home screen را بزن؛ در آیفون، در Safari منوی اشتراک‌گذاری و سپس Add to Home Screen را انتخاب کن.": "To install: on Android, open the Chrome menu and choose Install app or Add to Home screen. On iPhone, open Safari’s Share menu and choose Add to Home Screen.",
     "تلاش دوباره برای دریافت سوره": "Retry loading the surah",
