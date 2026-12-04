@@ -21,7 +21,7 @@
 <body>
 <a class="skip-link" href="#main-content">رفتن به محتوای اصلی</a>
 
-<header class="hero">
+<header id="top" class="hero">
   <div class="hero-inner">
     <div class="hero-ornament" aria-hidden="true">✿</div>
     <div class="logo" aria-hidden="true">♡</div>
@@ -216,6 +216,14 @@
 
 </main>
 
+<nav class="bottom-nav" aria-label="ناوبری سریع">
+  <a href="#top" aria-current="page">خانه</a>
+  <a href="#quran">قرآن</a>
+  <a href="#duas">دعاها</a>
+  <a href="#months">ماه‌ها</a>
+  <a href="#motherDiary">دفترچه</a>
+</nav>
+
 <footer>
   <p>همراه مادر؛ همراهی آرام در مسیر مادر شدن ♡</p>
 </footer>
@@ -287,6 +295,30 @@
       attributeFilter: ["class"]
     });
     updateConnectionStatus();
+
+    // نوار پایین، بخش فعال را هنگام پیمایش مشخص می‌کند.
+    const bottomNavLinks = [...document.querySelectorAll(".bottom-nav a")];
+    const bottomNavTargets = bottomNavLinks
+      .map(link => document.querySelector(link.getAttribute("href")))
+      .filter(Boolean);
+    if ("IntersectionObserver" in window && bottomNavTargets.length) {
+      const visibleSections = new Map();
+      const bottomNavObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) visibleSections.set(entry.target, entry.boundingClientRect.top);
+          else visibleSections.delete(entry.target);
+        });
+        const activeSection = [...visibleSections.entries()]
+          .sort((a, b) => Math.abs(a[1]) - Math.abs(b[1]))[0]?.[0];
+        if (activeSection) {
+          bottomNavLinks.forEach(link => {
+            if (link.getAttribute("href") === "#" + activeSection.id) link.setAttribute("aria-current", "page");
+            else link.removeAttribute("aria-current");
+          });
+        }
+      }, { rootMargin: "-15% 0px -65% 0px", threshold: 0 });
+      bottomNavTargets.forEach(section => bottomNavObserver.observe(section));
+    }
   </script>
 </body>
 </html>
