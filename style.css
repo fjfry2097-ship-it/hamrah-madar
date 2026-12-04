@@ -1718,3 +1718,22 @@ body.english-ui #noorShield { direction: ltr; }
   background: #e8f2dc;
   border-color: #b9d39f;
 }
+
+
+/* جست‌وجوی سوره‌ها؛ مناسب لمس و نمایشگر موبایل */
+#surahSearch {
+  display: block;
+  width: 100%;
+  min-height: 46px;
+  margin: 7px 0 14px;
+  padding: 10px 14px;
+  border: 1px solid #cfe0c2;
+  border-radius: 13px;
+  background: #fff;
+  color: #294532;
+  font: inherit;
+}
+#surahSearch:focus-visible {
+  outline: 3px solid #8dbb5c;
+  outline-offset: 2px;
+}
