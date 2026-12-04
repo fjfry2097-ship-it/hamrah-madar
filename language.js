@@ -645,7 +645,7 @@ function languageSafeRemove(key) {
     "خدایا، برای ولیّ خود، حجت بن الحسن، که درودت بر او و پدرانش باد، در این ساعت و هر ساعت سرپرست و نگهبان و پیشوا و یاور و راهنما و دیده‌بان باش، تا او را با خشنودی در زمینت جای دهی و زمانی طولانی بهره‌مندش سازی.": "O God, be the guardian, protector, leader, supporter, guide, and watcher over Your representative, al-Hujjah ibn al-Hasan, in this hour and every hour, until You grant him a willing place on Your earth and let him enjoy it for a long time.",
     "ای آن‌که گره دشواری‌ها به دست تو گشوده می‌شود، و تندی سختی‌ها به لطف تو فرو می‌نشیند، و راه رهایی و آسایش از سوی تو جسته می‌شود.": "O You through whom the knots of hardships are untied, the severity of trials is eased, and the way to relief and comfort is sought.",
     "سلام بر تو ای وارث آدم، برگزیده خدا.": "Peace be upon you, O heir of Adam, God's chosen one.",
-    "ای صاحب شکوه و بزرگواری، ای زنده و پاینده، ای زنده‌ای که جز تو معبودی نیست.": "O Possessor of majesty and honor, O Ever-Living, O Sustainer, there is no deity but You.";
+    "ای صاحب شکوه و بزرگواری، ای زنده و پاینده، ای زنده‌ای که جز تو معبودی نیست.": "O Possessor of majesty and honor, O Ever-Living, O Sustainer, there is no deity but You.",
   };
 
   const reverse = Object.fromEntries(
