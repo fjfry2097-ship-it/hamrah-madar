@@ -378,23 +378,21 @@ if (reciterSelect) {
 }
 
 // -------------------------
-// شمارنده چله
-// -------------------------
-
-const key = "hamrah-madar-cheleh-days";
-const datesKey = "hamrah-madar-cheleh-recorded-dates";
-
-const storedDays = Number.parseInt(appSafeGet(key) || "0", 10);
-let days = Number.isFinite(storedDays) ? Math.min(40, Math.max(0, storedDays)) : 0;
-let recordedDates = [];
-try {
-  const parsedDates = JSON.parse(appSafeGet(datesKey) || "[]");
-  if (Array.isArray(parsedDates)) recordedDates = [...new Set(parsedDates.filter(value => typeof value === "string" && /^\d{4}-\d{2}-\d{2}$/.test(value)))];
-} catch (_) {
-  recordedDates = [];
-}
-days = Math.max(days, Math.min(40, recordedDates.length));
-
+// شمارنده چله‌های انتخابی؛ پیشرفت هر چله جداگانه نگهداری می‌شود
+const chelehItems = {
+  salavat: "چله صلوات",
+  quran: "چله انس با قرآن",
+  estغfar: "چله استغفار",
+  tawhid: "چله سوره توحید",
+  shokr: "چله شکرگزاری",
+  salam: "چله ذکر یا سلام",
+  dua: "چله دعا برای مادر و فرزند"
+};
+const selectedKey = "hamrah-madar-selected-cheleh";
+let selectedCheleh = appSafeGet(selectedKey) || "";
+const choices = $("chelehChoices");
+const counter = $("chelehCounter");
+const selectedTitle = $("selectedChelehTitle");
 const count = $("count");
 const bar = $("progressBar");
 const markDay = $("markDay");
@@ -402,87 +400,77 @@ const resetDays = $("resetDays");
 const chelehStatus = $("chelehStatus");
 const storageProbeKey = "hamrah-madar-storage-probe";
 const storageAvailable = appSafeSet(storageProbeKey, "1") && appSafeRemove(storageProbeKey);
-if (!storageAvailable && chelehStatus) {
-  chelehStatus.textContent = "ذخیره‌سازی در این مرورگر در دسترس نیست؛ شمارنده پس از بستن صفحه باقی نمی‌ماند.";
-}
+let days = 0;
+let recordedDates = [];
 
 function getLocalDateKey() {
   const now = new Date();
-  const year = now.getFullYear();
-  const month = String(now.getMonth() + 1).padStart(2, "0");
-  const day = String(now.getDate()).padStart(2, "0");
-  return `${year}-${month}-${day}`;
+  return `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,"0")}-${String(now.getDate()).padStart(2,"0")}`;
 }
-
+function loadSelectedCheleh() {
+  const prefix = `hamrah-madar-cheleh-${selectedCheleh}`;
+  days = Math.min(40, Math.max(0, Number.parseInt(appSafeGet(prefix + "-days") || "0",10) || 0));
+  try {
+    const dates = JSON.parse(appSafeGet(prefix + "-dates") || "[]");
+    recordedDates = Array.isArray(dates) ? [...new Set(dates.filter(v => typeof v === "string" && /^\\d{4}-\\d{2}-\\d{2}$/.test(v)))] : [];
+  } catch (_) { recordedDates = []; }
+  days = Math.max(days, Math.min(40, recordedDates.length));
+}
 function renderDays() {
-  const alreadyRecordedToday = recordedDates.includes(getLocalDateKey());
-
-  if (count) {
-    count.dataset.numberValue = String(days);
-    count.textContent = new Intl.NumberFormat(document.documentElement.lang === "en" ? "en-US" : "fa-IR").format(days);
-  }
-
-  if (bar) {
-    bar.style.width = Math.min((days / 40) * 100, 100) + "%";
-  }
-
+  const todayDone = recordedDates.includes(getLocalDateKey());
+  if (count) count.textContent = new Intl.NumberFormat(document.documentElement.lang === "en" ? "en-US" : "fa-IR").format(days);
+  if (bar) bar.style.width = Math.min(days / 40 * 100, 100) + "%";
   if (markDay) {
-    markDay.disabled = days >= 40 || alreadyRecordedToday || !storageAvailable;
-    markDay.textContent = days >= 40
-      ? "چله کامل شد"
-      : alreadyRecordedToday ? "امروز ثبت شده" : "ثبت یک روز";
+    markDay.disabled = days >= 40 || todayDone || !storageAvailable;
+    markDay.textContent = days >= 40 ? "چله کامل شد" : todayDone ? "امروز ثبت شده" : "ثبت امروز";
   }
   if (resetDays) resetDays.disabled = !storageAvailable;
 }
-
-if (markDay) {
-  markDay.addEventListener("click", () => {
-    const today = getLocalDateKey();
-    if (days >= 40 || recordedDates.includes(today)) return;
-    const nextDays = Math.min(40, days + 1);
-    const nextDates = [...recordedDates, today];
-    const datesSaved = appSafeSet(datesKey, JSON.stringify(nextDates));
-    const daysSaved = datesSaved && appSafeSet(key, String(nextDays));
-
-    if (!daysSaved) {
-      appSafeSet(datesKey, JSON.stringify(recordedDates));
-      if (chelehStatus) {
-        chelehStatus.textContent = "ذخیره روز انجام نشد؛ فضای ذخیره‌سازی مرورگر را بررسی کن.";
-      }
-      return;
-    }
-
-    days = nextDays;
-    recordedDates = nextDates;
-    if (chelehStatus) chelehStatus.textContent = "روز امروز روی همین دستگاه ذخیره شد.";
-    renderDays();
+function chooseCheleh(id) {
+  if (!chelehItems[id]) return;
+  selectedCheleh = id;
+  appSafeSet(selectedKey, id);
+  loadSelectedCheleh();
+  if (selectedTitle) selectedTitle.textContent = chelehItems[id];
+  if (counter) counter.hidden = false;
+  if (choices) choices.querySelectorAll("[data-cheleh]").forEach(button => {
+    const active = button.dataset.cheleh === id;
+    button.classList.toggle("active", active);
+    button.setAttribute("aria-pressed", String(active));
+  });
+  if (chelehStatus) chelehStatus.textContent = storageAvailable ? "پیشرفت این چله روی همین دستگاه نگهداری می‌شود." : "ذخیره‌سازی در این مرورگر در دسترس نیست.";
+  renderDays();
+}
+if (choices) {
+  choices.addEventListener("click", event => {
+    const button = event.target.closest("[data-cheleh]");
+    if (button) chooseCheleh(button.dataset.cheleh);
   });
 }
+if (selectedCheleh && chelehItems[selectedCheleh]) chooseCheleh(selectedCheleh);
+if (markDay) markDay.addEventListener("click", () => {
+  const today = getLocalDateKey();
+  if (!selectedCheleh || days >= 40 || recordedDates.includes(today)) return;
+  const prefix = `hamrah-madar-cheleh-${selectedCheleh}`;
+  const nextDates = [...recordedDates, today];
+  const saved = appSafeSet(prefix + "-dates", JSON.stringify(nextDates)) && appSafeSet(prefix + "-days", String(Math.min(40,days+1)));
+  if (!saved) { if (chelehStatus) chelehStatus.textContent = "ذخیره روز انجام نشد؛ فضای ذخیره‌سازی مرورگر را بررسی کن."; return; }
+  recordedDates = nextDates; days = Math.min(40,days+1);
+  if (chelehStatus) chelehStatus.textContent = "امروز ثبت شد.";
+  renderDays();
+});
+if (resetDays) resetDays.addEventListener("click", () => {
+  if (!selectedCheleh || !confirm("پیشرفت این چله از ابتدا شروع شود؟")) return;
+  const prefix = `hamrah-madar-cheleh-${selectedCheleh}`;
+  if (!appSafeSet(prefix + "-dates","[]") || !appSafeSet(prefix + "-days","0")) {
+    if (chelehStatus) chelehStatus.textContent = "بازنشانی ذخیره نشد؛ فضای ذخیره‌سازی مرورگر را بررسی کن.";
+    return;
+  }
+  days = 0; recordedDates = [];
+  if (chelehStatus) chelehStatus.textContent = "این چله از ابتدا آغاز شد.";
+  renderDays();
+});
 
-if (resetDays) {
-  resetDays.addEventListener("click", () => {
-    const confirmText = window.translateAppText
-      ? window.translateAppText("شمارنده چله از ابتدا شروع شود؟")
-      : "شمارنده چله از ابتدا شروع شود؟";
-    if (confirm(confirmText)) {
-      const datesSaved = appSafeSet(datesKey, "[]");
-      const daysSaved = datesSaved && appSafeSet(key, "0");
-      if (!daysSaved) {
-        appSafeSet(datesKey, JSON.stringify(recordedDates));
-        if (chelehStatus) {
-          chelehStatus.textContent = "بازنشانی ذخیره نشد؛ فضای ذخیره‌سازی مرورگر را بررسی کن.";
-        }
-        return;
-      }
-      days = 0;
-      recordedDates = [];
-      if (chelehStatus) chelehStatus.textContent = "شمارنده چله از ابتدا آغاز شد.";
-      renderDays();
-    }
-  });
-}
-
-// -------------------------
 // راه‌اندازی اولیه
 // -------------------------
 
