@@ -1286,12 +1286,12 @@ function readMonthNotes() {
 
   // دکمه بازگشت
   function addBackButton(section, callback) {
-    section.querySelectorAll(".library-back")
+    section.querySelectorAll(".library-generated-back")
       .forEach(button => button.remove());
 
     const button = document.createElement("button");
     button.type = "button";
-    button.className = "library-back";
+    button.className = "library-back library-generated-back";
     button.setAttribute("aria-label", "بازگشت به فهرست قبلی");
     button.textContent = "← بازگشت به فهرست";
 
