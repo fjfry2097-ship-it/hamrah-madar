@@ -973,7 +973,7 @@ function readMonthNotes() {
       if (Array.isArray(parsed)) memories = parsed.filter(item => {
         if (!item || typeof item.date !== "string" || typeof item.text !== "string") return false;
         const due = librarySafeGet("hamrah-madar-pregnancy-due-date");
-        if (!due || !/^\\d{4}-\\d{2}-\\d{2}$/.test(due) || !/^\\d{4}-\\d{2}-\\d{2}$/.test(item.date)) return false;
+        if (!due || !/^\d{4}-\d{2}-\d{2}$/.test(due) || !/^\d{4}-\d{2}-\d{2}$/.test(item.date)) return false;
         const dueParts = due.split("-").map(Number);
         const dateParts = item.date.split("-").map(Number);
         const dueDay = Date.UTC(dueParts[0], dueParts[1]-1, dueParts[2]) / 86400000;
