@@ -587,6 +587,7 @@ function languageSafeRemove(key) {
     "راهنمای رشد جنین": "Your baby’s development guide",
     "برای این دعا فایل صوتیِ بررسی‌شده به برنامه متصل نشده است": "No verified audio file is linked for this supplication.",
     "ای صاحب شکوه و بزرگواری، ای زنده و پاینده، ای زنده‌ای که جز تو معبودی نیست.": "O Possessor of majesty and honor, O Ever-Living, O Sustainer, there is no deity but You.",
+
   };
 
   const reverse = Object.fromEntries(
