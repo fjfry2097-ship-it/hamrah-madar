@@ -489,8 +489,9 @@ function languageSafeRemove(key) {
         : ["placeholder", "aria-label", "title"];
       attributes.forEach(attribute => {
         const value = element.getAttribute(attribute);
-        if (value && dictionary[value]) {
-          element.setAttribute(attribute, dictionary[value]);
+        const translated = value ? translateValue(value) : null;
+        if (translated) {
+          element.setAttribute(attribute, translated);
         }
       });
     });
