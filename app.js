@@ -377,10 +377,11 @@ let days = Number.isFinite(storedDays) ? Math.min(40, Math.max(0, storedDays)) :
 let recordedDates = [];
 try {
   const parsedDates = JSON.parse(appSafeGet(datesKey) || "[]");
-  if (Array.isArray(parsedDates)) recordedDates = parsedDates.filter(value => typeof value === "string");
+  if (Array.isArray(parsedDates)) recordedDates = [...new Set(parsedDates.filter(value => typeof value === "string" && /^\d{4}-\d{2}-\d{2}$/.test(value)))];
 } catch (_) {
   recordedDates = [];
 }
+days = Math.max(days, Math.min(40, recordedDates.length));
 
 const count = $("count");
 const bar = $("progressBar");
