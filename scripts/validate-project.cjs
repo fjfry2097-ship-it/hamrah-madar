@@ -219,6 +219,19 @@ if (!catalogIds.length || missingCatalogData.length) {
   fail("Prayer/ziyarat catalog entries are missing matching data: " + missingCatalogData.join(", "));
 }
 
+const bottomNavMatch = index.match(/<nav class="bottom-nav"[\\s\\S]*?<\\/nav>/);
+const bottomNav = bottomNavMatch?.[0] || "";
+const bottomNavTargets = [...bottomNav.matchAll(/href="#([^"]+)"/g)].map(match => match[1]);
+if (bottomNavTargets.join(",") !== "top,quran,duas,months,motherDiary") {
+  fail("Bottom navigation must link to home, Quran, prayers, months, and diary in the approved order");
+}
+for (const target of bottomNavTargets) {
+  if (!new RegExp('id="' + target + '"').test(index)) fail("Bottom navigation target is missing: " + target);
+}
+for (const label of ["خانه", "دعاها", "ماه‌ها", "دفترچه"]) {
+  if (!language.includes('"' + label + '"')) fail("Bottom navigation label is missing an English translation: " + label);
+}
+
 const diaryDraftKey = "hamrah-madar-mother-diary-draft";
 const diaryAutosaveChecks = [
   [app.includes(diaryDraftKey), "Diary draft storage key"],
