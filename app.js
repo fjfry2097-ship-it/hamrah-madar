@@ -478,6 +478,11 @@ if (resetDays) resetDays.addEventListener("click", () => {
   renderDays();
 });
 
+// هنگام جابه‌جایی بین بخش‌های برنامه، درخواست پخش معلق بی‌اعتبار شود.
+document.addEventListener("hamrah:sectionchange", () => {
+  playbackRequestId++;
+});
+
 // راه‌اندازی اولیه
 // -------------------------
 
@@ -487,6 +492,7 @@ renderDays();
 // اگر برنامه هنگام نیمه‌شب باز مانده باشد، وضعیت ثبت روز تازه شود.
 document.addEventListener("visibilitychange", () => {
   if (document.hidden) {
+    playbackRequestId++;
     if (audio && !audio.paused) {
       audio.pause();
       showStatus("قرائت متوقف شد.");
@@ -499,6 +505,7 @@ document.addEventListener("visibilitychange", () => {
 // در خروج صفحه یا رفتن به صفحه‌ای دیگر، پخش قرآن حتی در صورت اجرا نشدن
 // رویداد visibilitychange نیز متوقف می‌شود.
 window.addEventListener("pagehide", () => {
+  playbackRequestId++;
   if (audio && !audio.paused) audio.pause();
 });
 window.addEventListener("focus", renderDays);
