@@ -40,6 +40,7 @@ if (!html.includes("beforeinstallprompt") || !html.includes('installButton.id = 
   fail("Native PWA installation prompt is missing");
 }
 if (!app.includes('arabicText.lang = "ar"')) fail("Quran verses are missing Arabic language metadata");
+if (!language.includes("translateElement(document.head)")) fail("Document title and metadata are not translated");
 if (!library.includes("function filterItems(query)") || !language.includes("window.translateAppText")) {
   fail("Bilingual library search is not connected");
 }
