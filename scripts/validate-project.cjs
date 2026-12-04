@@ -36,11 +36,8 @@ if (scriptPositions.some(position => position < 0) || !scriptPositions.every((po
 if (!html.includes('id="retrySurah"') || !app.includes("retrySurah.addEventListener")) {
   fail("Quran retry control is not connected");
 }
-if (!html.includes("beforeinstallprompt") || !html.includes('id="installApp"')) {
-  // The install button is created dynamically; the event listener is the required hook.
-  if (!html.includes("beforeinstallprompt") || !html.includes('installButton.type = "button"')) {
-    fail("Native PWA installation prompt is missing");
-  }
+if (!html.includes("beforeinstallprompt") || !html.includes('installButton.id = "installApp"')) {
+  fail("Native PWA installation prompt is missing");
 }
 if (!app.includes('arabicText.lang = "ar"')) fail("Quran verses are missing Arabic language metadata");
 if (!library.includes("function filterItems(query)") || !language.includes("window.translateAppText")) {
