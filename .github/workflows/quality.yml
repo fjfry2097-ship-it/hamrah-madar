@@ -53,3 +53,7 @@ jobs:
 
       - name: Run project consistency tests
         run: node scripts/validate-project.cjs
+
+      - name: Check external prayer sources and audio links
+        continue-on-error: true
+        run: node scripts/check-external-media.cjs
