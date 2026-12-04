@@ -31,7 +31,7 @@ if (!mobileCss.includes("min-height: 44px") || !mobileCss.includes("font-size: 1
     !mobileCss.includes("env(safe-area-inset-top)") || !mobileCss.includes("env(safe-area-inset-bottom)")) {
   fail("Mobile touch targets, input sizing, or safe-area spacing are missing");
 }
-if (!sw.includes('hamrah-madar-v156')) fail("Service worker cache version was not refreshed for mobile changes");
+if (!sw.includes('hamrah-madar-v157')) fail("Service worker cache version was not refreshed for mobile changes");
 if (!mobileCss.includes("--green: #79b83f") || !mobileCss.includes("--deep: #315b27") ||
     !mobileCss.includes("--pale: #e8f3df") || !mobileCss.includes(".hero")) {
   fail("The approved grassy-green palette must remain consistent across the app");
@@ -124,6 +124,7 @@ if (!library.includes("function filterItems(query)") || !language.includes("wind
 for (const label of ["نصب همراه مادر", "تلاش دوباره برای دریافت سوره", "ناوبری اصلی همراه مادر"]) {
   if (!language.includes(JSON.stringify(label))) fail("Missing translation for: " + label);
 }
+if (!language.includes('"یک سوره را انتخاب کنید": "Select a surah"')) fail("Dynamic surah selection prompt is missing its English translation");
 
 const surahStart = library.indexOf("const surahs = [");
 const surahEnd = library.indexOf("];", surahStart);
