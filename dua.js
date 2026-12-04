@@ -321,5 +321,9 @@ document.addEventListener("visibilitychange", () => {
   }
 });
 
+// توقف پخش دعا هنگام ترک صفحه، حتی اگر visibilitychange اجرا نشود.
+window.addEventListener("pagehide", () => {
+  if (!duaAudio.paused) duaAudio.pause();
+});
 
 showDua();
