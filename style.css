@@ -1794,3 +1794,62 @@ body.english-ui #noorShield { direction: ltr; }
   .ayah-jump-row { flex-direction: column; }
 }
 body.english-ui .ayah-jump-controls { text-align: left; }
+
+/* نشانک‌های آیات قرآن */
+.ayah-bookmark-tools {
+  margin: 16px 0;
+  padding: 14px;
+  border: 1px solid #d0e3c2;
+  border-radius: 16px;
+  background: linear-gradient(145deg, #fbfff6, #edf6e6);
+}
+#saveAyahBookmark {
+  min-height: 44px;
+  padding: 10px 15px;
+  border: 1px solid #c5dfa9;
+  border-radius: 12px;
+  background: #e4f1d8;
+  color: #426d2d;
+  font: inherit;
+  font-weight: 700;
+}
+#bookmarkStatus, .bookmark-empty {
+  color: #607966;
+  font-size: 13px;
+  line-height: 1.8;
+}
+.ayah-bookmark-list { display: grid; gap: 8px; margin-top: 10px; }
+.ayah-bookmark-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  border: 1px solid #d6e6cb;
+  border-radius: 12px;
+  background: #fffef9;
+}
+.bookmark-open {
+  flex: 1;
+  min-width: 0;
+  padding: 7px;
+  border: 0;
+  background: transparent;
+  color: #426d2d;
+  text-align: start;
+  font: inherit;
+  font-weight: 600;
+}
+.bookmark-remove {
+  min-height: 38px;
+  padding: 6px 10px;
+  border: 1px solid #ead3cf;
+  border-radius: 9px;
+  background: #fff8f6;
+  color: #9a5147;
+  font: inherit;
+}
+#saveAyahBookmark:focus-visible, .bookmark-open:focus-visible, .bookmark-remove:focus-visible {
+  outline: 3px solid #8dbb5c;
+  outline-offset: 2px;
+}
+body.english-ui .ayah-bookmark-tools { text-align: left; }
