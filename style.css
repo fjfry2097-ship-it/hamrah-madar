@@ -1502,3 +1502,72 @@ body .library-screen .calm-start {
 .library-bottom button[aria-current="page"] {
   background: #8eaf91 !important;
 }
+
+/* کارت‌های ماه‌به‌ماه بارداری */
+.month-intro, .month-source {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.9;
+}
+.month-source { margin-top: 16px; }
+.month-source a {
+  color: var(--deep);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.month-list {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.month-card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #d0e3d2;
+  border-radius: 17px;
+  background: linear-gradient(145deg, #fffef9, #edf5eb);
+  box-shadow: 0 4px 12px #547b5c10;
+}
+.month-card summary {
+  display: grid;
+  grid-template-columns: 30px 1fr;
+  align-items: center;
+  gap: 3px 9px;
+  padding: 13px;
+  color: #376f50;
+  cursor: pointer;
+  list-style: none;
+}
+.month-card summary::-webkit-details-marker { display: none; }
+.month-number {
+  grid-row: span 2;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #dceede;
+  color: #376f50;
+  font-weight: 700;
+}
+.month-title { font-weight: 700; font-size: 15px; }
+.month-weeks { color: #687e6d; font-size: 12px; }
+.month-card summary::after {
+  content: "+";
+  grid-column: 2;
+  justify-self: end;
+  color: #6f9d7b;
+  font-size: 18px;
+  line-height: 1;
+}
+.month-card[open] summary::after { content: "−"; }
+.month-card p {
+  margin: 0;
+  padding: 0 13px 14px;
+  color: #405b48;
+  font-size: 13px;
+  line-height: 1.9;
+}
+body.english-ui .month-card summary { text-align: left; }
+@media (max-width: 420px) {
+  .month-list { grid-template-columns: 1fr; }
+}
