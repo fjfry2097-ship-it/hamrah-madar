@@ -893,6 +893,23 @@ if (resetDays) resetDays.addEventListener("click", () => {
 // هنگام جابه‌جایی بین بخش‌های برنامه، درخواست پخش معلق بی‌اعتبار شود.
 document.addEventListener("hamrah:sectionchange", () => {
   playbackRequestId++;
+  if (audio && !audio.paused) {
+    audio.pause();
+    showStatus("قرائت متوقف شد.");
+  }
+});
+
+// پیوندهای داخلی، تغییر بخش را به هر دو پخش‌کننده اعلام می‌کنند.
+document.addEventListener("click", event => {
+  const link = event.target instanceof Element
+    ? event.target.closest('a[href^="#"]')
+    : null;
+  if (!link) return;
+  const targetId = link.getAttribute("href").slice(1);
+  if (!targetId || !document.getElementById(targetId)) return;
+  document.dispatchEvent(new CustomEvent("hamrah:sectionchange", {
+    detail: { targetId }
+  }));
 });
 
 // راه‌اندازی اولیه

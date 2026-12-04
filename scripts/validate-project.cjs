@@ -31,7 +31,7 @@ if (!mobileCss.includes("min-height: 44px") || !mobileCss.includes("font-size: 1
     !mobileCss.includes("env(safe-area-inset-top)") || !mobileCss.includes("env(safe-area-inset-bottom)")) {
   fail("Mobile touch targets, input sizing, or safe-area spacing are missing");
 }
-if (!sw.includes('hamrah-madar-v163')) fail("Service worker cache version was not refreshed for mobile changes");
+if (!sw.includes('hamrah-madar-v164')) fail("Service worker cache version was not refreshed for mobile changes");
 if (!mobileCss.includes("--green: #79b83f") || !mobileCss.includes("--deep: #315b27") ||
     !mobileCss.includes("--pale: #e8f3df") || !mobileCss.includes(".hero")) {
   fail("The approved grassy-green palette must remain consistent across the app");
@@ -44,6 +44,13 @@ if (!library.includes('aria-label="ماه‌های بارداری"') || !library
   fail("The new bottom navigation actions must retain accessible labels");
 }
 if (!app.includes('if (document.hidden)') || !app.includes('audio.pause();')) fail("Quran audio must pause when the app is backgrounded");
+if (!/document\.addEventListener\("hamrah:sectionchange",[\s\S]*?audio\.pause\(\);[\s\S]*?\}\);/.test(app) ||
+    !/document\.addEventListener\("click",[\s\S]*?dispatchEvent\(new CustomEvent\("hamrah:sectionchange"/.test(app)) {
+  fail("Internal section navigation must stop Quran audio");
+}
+if (!/document\.addEventListener\("hamrah:sectionchange",[\s\S]*?duaAudio\.pause\(\);[\s\S]*?\}\);/.test(dua)) {
+  fail("Internal section navigation must stop dua audio");
+}
 if (!dua.includes('document.addEventListener("visibilitychange"') || !dua.includes("duaAudio.pause();")) fail("Dua recitation must pause when the app is backgrounded");
 if (!app.includes('window.addEventListener("pagehide"') || !dua.includes('window.addEventListener("pagehide"')) {
   fail("Quran and dua audio must stop when the page is left");

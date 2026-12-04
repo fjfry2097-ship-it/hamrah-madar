@@ -182,6 +182,10 @@ let duaPlaybackRequestId = 0;
 // تغییر بخش برنامه، تلاش‌های پخش معلق دعای قبلی را بی‌اعتبار می‌کند.
 document.addEventListener("hamrah:sectionchange", () => {
   duaPlaybackRequestId++;
+  if (!duaAudio.paused) {
+    duaAudio.pause();
+    duaStatus.textContent = "با تغییر بخش، قرائت دعا متوقف شد.";
+  }
 });
 
 function showDua() {
