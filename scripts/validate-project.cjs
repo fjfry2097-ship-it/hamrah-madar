@@ -53,6 +53,7 @@ if (!html.includes("beforeinstallprompt") || !html.includes('installButton.id = 
 }
 if (!app.includes('arabicText.lang = "ar"')) fail("Quran verses are missing Arabic language metadata");
 if (!language.includes("translateElement(document.head)")) fail("Document title and metadata are not translated");
+if (!app.includes("window.translateAppText(\"شمارنده چله از ابتدا شروع شود؟\")")) fail("The 40-day reset confirmation is not bilingual");
 if (!library.includes("function filterItems(query)") || !language.includes("window.translateAppText")) {
   fail("Bilingual library search is not connected");
 }
