@@ -36,6 +36,11 @@ if (!dua.includes('document.addEventListener("visibilitychange"') || !dua.includ
 if (!app.includes('window.addEventListener("pagehide"') || !dua.includes('window.addEventListener("pagehide"')) {
   fail("Quran and dua audio must stop when the page is left");
 }
+if (!library.includes('section.querySelectorAll(".library-generated-back")') ||
+    !library.includes('button.className = "library-back library-generated-back"') ||
+    !library.includes('id="clearHeartNote"')) {
+  fail("Adding a navigation back button must not remove the clear-note action");
+}
 if (!dua.includes("function isCurrentDuaAudio()") ||
     !dua.includes("duaAudio.currentSrc === new URL(item.audio, document.baseURI).href") ||
     !dua.includes('error?.name === "AbortError"')) {
