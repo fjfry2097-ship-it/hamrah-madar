@@ -61,7 +61,7 @@ const duaItems = {
   },
   ahd: {
     title: "دعای عهد",
-    audio: "",
+    audio: "https://ansarclip.ir/wp-content/uploads/2022/02/Doaye-Ahd.mp3",
     arabic: "اللّٰهُمَّ رَبَّ النُّورِ الْعَظِيمِ وَرَبَّ الْكُرْسِيِّ الرَّفِيعِ وَرَبَّ الْبَحْرِ الْمَسْجُورِ",
     translation: "خدایا، ای پروردگار نور بزرگ، کرسی بلند و دریای سرشار...",
     source: "https://shaheedmudassir.com/fa/library/ahd"
@@ -82,7 +82,7 @@ const duaItems = {
   },
   sahifa7: {
     title: "دعای هفتم صحیفه سجادیه",
-    audio: "",
+    audio: "https://meysammotiee.ir/files/other/doa/Doa7Sahifeh-Arabi.mp3",
     arabic: "يَا مَنْ تُحَلُّ بِهِ عُقَدُ الْمَكَارِهِ، وَيَا مَنْ يَفْثَأُ بِهِ حَدُّ الشَّدَائِدِ، وَيَا مَنْ يُلْتَمَسُ مِنْهُ الْمَخْرَجُ إِلَى رَوْحِ الْفَرَجِ.",
     translation: "ای آن‌که گره دشواری‌ها به دست تو گشوده می‌شود، و تندی سختی‌ها به لطف تو فرو می‌نشیند، و راه رهایی و آسایش از سوی تو جسته می‌شود.",
     source: "https://theshia.org/fa/library/books/sahifa-sajjadiyya/"
