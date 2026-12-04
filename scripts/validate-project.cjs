@@ -31,7 +31,7 @@ if (!mobileCss.includes("min-height: 44px") || !mobileCss.includes("font-size: 1
     !mobileCss.includes("env(safe-area-inset-top)") || !mobileCss.includes("env(safe-area-inset-bottom)")) {
   fail("Mobile touch targets, input sizing, or safe-area spacing are missing");
 }
-if (!sw.includes('hamrah-madar-v162')) fail("Service worker cache version was not refreshed for mobile changes");
+if (!sw.includes('hamrah-madar-v163')) fail("Service worker cache version was not refreshed for mobile changes");
 if (!mobileCss.includes("--green: #79b83f") || !mobileCss.includes("--deep: #315b27") ||
     !mobileCss.includes("--pale: #e8f3df") || !mobileCss.includes(".hero")) {
   fail("The approved grassy-green palette must remain consistent across the app");
@@ -219,17 +219,17 @@ if (!catalogIds.length || missingCatalogData.length) {
   fail("Prayer/ziyarat catalog entries are missing matching data: " + missingCatalogData.join(", "));
 }
 
-const bottomNavStart = index.indexOf('<nav class="bottom-nav"');
-const bottomNavEnd = index.indexOf("</nav>", bottomNavStart);
+const bottomNavStart = html.indexOf('<nav class="bottom-nav"');
+const bottomNavEnd = html.indexOf("</nav>", bottomNavStart);
 const bottomNav = bottomNavStart >= 0 && bottomNavEnd >= 0
-  ? index.slice(bottomNavStart, bottomNavEnd + 6)
+  ? html.slice(bottomNavStart, bottomNavEnd + 6)
   : "";
 const bottomNavTargets = [...bottomNav.matchAll(/href="#([^"]+)"/g)].map(match => match[1]);
 if (bottomNavTargets.join(",") !== "top,quran,duas,months,motherDiary") {
   fail("Bottom navigation must link to home, Quran, prayers, months, and diary in the approved order");
 }
 for (const target of bottomNavTargets) {
-  if (!new RegExp('id="' + target + '"').test(index)) fail("Bottom navigation target is missing: " + target);
+  if (!new RegExp('id="' + target + '"').test(html)) fail("Bottom navigation target is missing: " + target);
 }
 for (const label of ["خانه", "دعاها", "ماه‌ها", "دفترچه"]) {
   if (!language.includes('"' + label + '"')) fail("Bottom navigation label is missing an English translation: " + label);
