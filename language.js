@@ -350,6 +350,7 @@ function languageSafeRemove(key) {
     "همراهی صوتی دعا": "Listen to the prayer",
     "هر وقت دلت خواست، می‌توانی به قرائت گوش بسپاری.": "Whenever your heart wishes, you can listen to the recitation.",
     "مطالعه متن کامل دعا": "Read the complete prayer",
+    "مطالعه متن کامل دعا یا زیارت": "Read the complete prayer or ziyarat",
     "متن و قرائت اینجا فرصتی برای انس و خلوت با خداست؛ هر زمان که خواستی از آن بهره ببر.": "The text and recitation are here for a quiet moment with God, whenever you wish.",
     "برای مطالعه متن کامل، پیوند متن دعا در دسترس توست.": "The link to the complete prayer is here for you.",
     "فایل‌های صوتی از پیوندهای بیرونی دریافت می‌شوند؛ ممکن است دسترسی آن‌ها به اینترنت و فعال بودن منبع وابسته باشد.": "Audio files are loaded from external links; availability may depend on your internet connection and whether the source is online.",
