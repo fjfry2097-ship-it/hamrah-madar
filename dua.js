@@ -48,8 +48,8 @@ const duaItems = {
   alyasin: {
     title: "زیارت آل‌یاسین",
     audio: "https://tehranloh.ir/wp-content/uploads/2024/03/%D8%B2%DB%8C%D8%A7%D8%B1%D8%AA-%D8%A2%D9%84-%DB%8C%D8%B3-%D8%B9%D9%84%DB%8C-%D9%81%D8%A7%D9%86%DB%8C-.mp3",
-    arabic: "سَلَامٌ عَلَىٰ آلْ يَاسِينَ",
-    translation: "سلام بر آل‌یاسین.",
+    arabic: "سَلامٌ عَلَى آلِ يس",
+    translation: "سلام بر خاندان یس.",
     source: "https://shaheedmudassir.com/fa/library/alyasin"
   },
   jamiakabira: {
