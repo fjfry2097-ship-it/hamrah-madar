@@ -152,6 +152,49 @@ const monthGuideBlock = monthGuideStart >= 0 && monthGuideEnd >= 0
 const monthGuideCount = [...monthGuideBlock.matchAll(/^\s*\["ماه /gm)].length;
 if (monthGuideCount !== 9) fail("Pregnancy guidance must contain all nine months");
 
+const expectedMonthRanges = [
+  "هفته‌های ۱ تا ۴", "هفته‌های ۵ تا ۸", "هفته‌های ۹ تا ۱۳",
+  "هفته‌های ۱۴ تا ۱۷", "هفته‌های ۱۸ تا ۲۲", "هفته‌های ۲۳ تا ۲۷",
+  "هفته‌های ۲۸ تا ۳۱", "هفته‌های ۳۲ تا ۳۵", "هفته‌های ۳۶ تا ۴۰"
+];
+for (const range of expectedMonthRanges) {
+  if (!monthGuideBlock.includes(JSON.stringify(range))) {
+    fail("Pregnancy month guide is missing or has changed an expected week range: " + range);
+  }
+}
+const monthEntriesStart = library.indexOf("const monthEntries = [");
+const monthEntriesEnd = library.indexOf("];", monthEntriesStart);
+const monthEntriesBlock = monthEntriesStart >= 0 && monthEntriesEnd >= 0
+  ? library.slice(monthEntriesStart, monthEntriesEnd)
+  : "";
+const monthCareStart = library.indexOf("const pregnancyMonthCare = [");
+const monthCareEnd = library.indexOf("];", monthCareStart);
+const monthCareBlock = monthCareStart >= 0 && monthCareEnd >= 0
+  ? library.slice(monthCareStart, monthCareEnd)
+  : "";
+for (const [label, block] of [
+  ["growth guide", monthGuideBlock],
+  ["mother diary prompts", monthEntriesBlock],
+  ["care reminders", monthCareBlock]
+]) {
+  const phrases = [...block.matchAll(/"((?:[^"\\]|\\.)*)"/g)]
+    .map(match => { try { return JSON.parse('"' + match[1] + '"'); } catch { return match[1]; } })
+    .filter(value => /[\\u0600-\\u06FF]/.test(value));
+  for (const phrase of phrases) {
+    if (!language.includes(JSON.stringify(phrase) + ":")) {
+      fail("Pregnancy " + label + " is missing an English translation: " + phrase);
+    }
+  }
+}
+if (!library.includes("https://www.nhsinform.scot/ready-steady-baby/pregnancy/your-baby-s-development/how-your-baby-develops-week-to-week/")) {
+  fail("Pregnancy growth guide must retain its NHS Inform source link");
+}
+if (!monthCareBlock.includes("حرکت جنین را تا زمان زایمان بشناس") ||
+    !monthCareBlock.includes("بی‌درنگ با واحد مامایی یا زایشگاه تماس بگیر")) {
+  fail("Pregnancy care reminders must preserve the urgent reduced-fetal-movement advice");
+}
+
+
 const birthPrepStart = library.indexOf("const birthPrepItems = [");
 const birthPrepEnd = library.indexOf("];", birthPrepStart);
 const birthPrepBlock = birthPrepStart >= 0 && birthPrepEnd >= 0
