@@ -1081,7 +1081,7 @@ function readMonthNotes() {
       copyStatus.setAttribute("role", "status");
       copyStatus.setAttribute("aria-live", "polite");
       copy.addEventListener("click", async () => {
-        const content = prayer.title + "\\n" + prayer.reference + "\\n" + prayer.arabic + "\\n" + prayer.meaning;
+        const content = heading.textContent + "\\n" + reference.textContent + "\\n" + arabic.textContent + "\\n" + meaning.textContent;
         try {
           if (!navigator.clipboard || !navigator.clipboard.writeText) {
             throw new Error("Clipboard unavailable");
