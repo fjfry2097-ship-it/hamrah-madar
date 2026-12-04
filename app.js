@@ -932,6 +932,11 @@ window.addEventListener("focus", renderDays);
   const countLabel = $("diaryCount");
   const saveButton = $("diarySave");
   const cancelButton = $("diaryCancel");
+  const dueDateInput = $("pregnancyDueDate");
+  const pregnancyProgress = $("pregnancyProgress");
+  const monthGrid = $("pregnancyMonthGrid");
+  const monthFilter = $("diaryMonthFilter");
+  const dueDateKey = "hamrah-madar-pregnancy-due-date";
   if (!form || !dateInput || !textInput || !entriesBox) return;
 
   let entries = [];
@@ -942,6 +947,39 @@ window.addEventListener("focus", renderDays);
     const now = new Date();
     return `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,"0")}-${String(now.getDate()).padStart(2,"0")}`;
   };
+  const dateDays = value => {
+    if (!value || !/^\\d{4}-\\d{2}-\\d{2}$/.test(value)) return NaN;
+    const parts = value.split("-").map(Number);
+    return Math.floor(Date.UTC(parts[0], parts[1]-1, parts[2]) / 86400000);
+  };
+  const getPregnancyInfo = value => {
+    const due = dueDateInput?.value || appSafeGet(dueDateKey) || "";
+    const dueDays = dateDays(due);
+    const entryDays = dateDays(value);
+    if (!Number.isFinite(dueDays) || !Number.isFinite(entryDays)) return null;
+    const gestationalDays = entryDays - (dueDays - 280);
+    if (gestationalDays < 0 || gestationalDays > 280) return null;
+    return {
+      days: gestationalDays,
+      week: Math.floor(gestationalDays / 7) + 1,
+      day: gestationalDays % 7,
+      month: Math.min(9, Math.floor(gestationalDays / (280 / 9)) + 1)
+    };
+  };
+  function renderPregnancyProgress() {
+    if (!pregnancyProgress) return;
+    const info = getPregnancyInfo(today());
+    pregnancyProgress.textContent = info
+      ? tr(`اکنون حدود هفته ${info.week} و ${info.day} روز بارداری هستی؛ ماه ${info.month}.`,
+          `Estimated: week ${info.week}, day ${info.day} of pregnancy; month ${info.month}.`)
+      : tr("برای نمایش هفته و ماه بارداری، تاریخ تقریبی زایمان را وارد کن.",
+          "Enter your estimated due date to see your approximate pregnancy week and month.");
+    if (monthGrid) monthGrid.querySelectorAll("[data-pregnancy-month]").forEach(button => {
+      const active = !!info && Number(button.dataset.pregnancyMonth) === info.month;
+      button.classList.toggle("current", active);
+      button.setAttribute("aria-current", active ? "date" : "false");
+    });
+  }
 
   try {
     const saved = JSON.parse(appSafeGet(diaryKey) || "[]");
@@ -971,8 +1009,15 @@ window.addEventListener("focus", renderDays);
 
   function renderEntries() {
     entriesBox.replaceChildren();
-    const sorted = [...entries].sort((a,b) => b.date.localeCompare(a.date) || Number(b.id)-Number(a.id));
-    if (countLabel) countLabel.textContent = tr(`${entries.length} خاطره`, `${entries.length} memories`);
+    const allSorted = [...entries].sort((a,b) => b.date.localeCompare(a.date) || Number(b.id)-Number(a.id));
+    const filterValue = monthFilter?.value || "all";
+    const sorted = allSorted.filter(entry => {
+      const info = getPregnancyInfo(entry.date);
+      if (filterValue === "all") return true;
+      if (filterValue === "none") return !info;
+      return !!info && String(info.month) === filterValue;
+    });
+    if (countLabel) countLabel.textContent = tr(`${sorted.length} از ${entries.length} خاطره`, `${sorted.length} of ${entries.length} memories`);
     if (!sorted.length) {
       const empty = document.createElement("p");
       empty.className = "diary-empty";
@@ -992,6 +1037,13 @@ window.addEventListener("focus", renderDays);
       const parsed = new Date(entry.date + "T12:00:00");
       date.textContent = Number.isNaN(parsed.getTime()) ? entry.date : parsed.toLocaleDateString(isEnglish() ? "en-US" : "fa-IR");
       heading.append(title, date);
+      const info = getPregnancyInfo(entry.date);
+      const monthTag = document.createElement("span");
+      monthTag.className = "diary-month-tag";
+      monthTag.textContent = info
+        ? tr(`ماه ${info.month} بارداری`, `Pregnancy month ${info.month}`)
+        : tr("ماه بارداری مشخص نیست", "Pregnancy month not set");
+      heading.appendChild(monthTag);
       const body = document.createElement("p");
       body.className = "diary-entry-text";
       body.textContent = entry.text;
@@ -1053,9 +1105,26 @@ window.addEventListener("focus", renderDays);
   });
 
   dateInput.value = today();
+  if (dueDateInput) {
+    dueDateInput.value = appSafeGet(dueDateKey) || "";
+    dueDateInput.addEventListener("change", () => {
+      appSafeSet(dueDateKey, dueDateInput.value);
+      renderPregnancyProgress();
+      renderEntries();
+    });
+  }
+  if (monthFilter) monthFilter.addEventListener("change", renderEntries);
+  if (monthGrid) monthGrid.addEventListener("click", event => {
+    const button = event.target.closest("[data-pregnancy-month]");
+    if (!button || !monthFilter) return;
+    monthFilter.value = button.dataset.pregnancyMonth;
+    renderEntries();
+    $("motherDiary")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  renderPregnancyProgress();
   renderEntries();
-  document.addEventListener("languagechange", renderEntries);
-  const diaryLanguageObserver = new MutationObserver(() => renderEntries());
+  document.addEventListener("languagechange", () => { renderPregnancyProgress(); renderEntries(); });
+  const diaryLanguageObserver = new MutationObserver(() => { renderPregnancyProgress(); renderEntries(); });
   diaryLanguageObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
 })();
  
