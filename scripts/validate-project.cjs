@@ -42,6 +42,9 @@ if (!html.includes("Loading Quran verses and streaming audio requires an interne
     !html.includes("دریافت آیات و پخش صوت به اینترنت نیاز دارد")) {
   fail("Offline guidance must explain which features require internet in both languages");
 }
+if (!language.includes("حالت آفلاین: بخش‌های ذخیره‌شده برنامه در دسترس‌اند؛ دریافت آیات و پخش صوت به اینترنت نیاز دارد.")) {
+  fail("Offline status guidance is missing its English translation");
+}
 if (!mobileCss.includes(".connection-status") || !mobileCss.includes(".connection-status[hidden]")) {
   fail("Offline connection status styling is missing");
 }
