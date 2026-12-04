@@ -1965,3 +1965,62 @@ body.english-ui .ayah-bookmark-tools { text-align: left; }
   outline-offset: 2px;
 }
 body.english-ui .diary-entry-heading, body.english-ui .diary-entries-heading { text-align: left; }
+
+
+/* تقویم بارداری و پیوند ماه‌ها با دفترچه خاطرات */
+.pregnancy-date-panel {
+  display: grid;
+  gap: 9px;
+  max-width: 520px;
+  padding: 16px;
+  border: 1px solid #d8e8cf;
+  border-radius: 16px;
+  background: #fbfef8;
+}
+.pregnancy-date-panel input, #diaryMonthFilter {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 44px;
+  padding: 9px 12px;
+  border: 1px solid #cfe0c5;
+  border-radius: 10px;
+  background: #fff;
+  color: #294532;
+  font: inherit;
+}
+.pregnancy-month-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+  gap: 9px;
+  margin: 14px 0;
+}
+.pregnancy-month-grid button {
+  min-height: 52px;
+  padding: 9px;
+  border: 1px solid #d4e5cb;
+  border-radius: 13px;
+  background: linear-gradient(145deg, #fff, #edf6e8);
+  color: #416b3e;
+  font: inherit;
+  font-weight: 600;
+}
+.pregnancy-month-grid button.current {
+  border: 2px solid #76a94d;
+  background: #e4f1d8;
+  box-shadow: 0 3px 12px rgba(89,133,61,.12);
+}
+.diary-month-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: #edf5e6;
+  color: #527b3e;
+  font-size: 12px;
+}
+#diaryMonthFilter { margin: 4px 0 12px; }
+.pregnancy-calendar button:focus-visible, #diaryMonthFilter:focus-visible,
+.pregnancy-date-panel input:focus-visible {
+  outline: 3px solid #8dbb5c;
+  outline-offset: 2px;
+}
