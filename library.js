@@ -877,6 +877,8 @@ function readMonthNotes() {
         hideAll();
         quran.classList.remove("library-hidden");
         surahSelect.dispatchEvent(new Event("change", { bubbles: true }));
+        // بازگشت از مطالعه سوره به همان فهرست موضوعی ماه‌های بارداری
+        addBackButton(quran, () => openCategory("pregnancyQuran"));
         window.scrollTo(0, 0);
       });
       container.appendChild(button);
@@ -1163,7 +1165,7 @@ function readMonthNotes() {
       updatePhase();
       phaseTimer = window.setInterval(updatePhase, 4000);
     });
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   }
 
   // صفحه فهرست
@@ -1172,7 +1174,7 @@ function readMonthNotes() {
     list.classList.remove("library-hidden");
 
     list.innerHTML = `
-      <button class="library-back" id="listBack">
+      <button type="button" class="library-back" id="listBack" aria-label="بازگشت به خانه">
         ← بازگشت
       </button>
 
@@ -1262,7 +1264,11 @@ function readMonthNotes() {
       });
 
       if (!filtered.length) {
-        container.textContent = "موردی در این فهرست وجود ندارد.";
+        const emptyMessage = document.createElement("p");
+        emptyMessage.setAttribute("role", "status");
+        emptyMessage.setAttribute("aria-live", "polite");
+        emptyMessage.textContent = "موردی در این فهرست وجود ندارد.";
+        container.appendChild(emptyMessage);
       }
     }
 
@@ -1334,7 +1340,7 @@ function readMonthNotes() {
       duas.focus({ preventScroll: true });
     }
 
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   }
 
   // دکمه‌های پایین صفحه
