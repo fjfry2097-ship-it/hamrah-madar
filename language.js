@@ -443,7 +443,6 @@ function languageSafeRemove(key) {
     "راهنمای رشد جنین، NHS Inform": "How your baby develops week to week, NHS Inform",
     "آشنایی آرام با رشد جنین و ثبت خاطره‌های این مسیر": "A gentle introduction to your baby’s development and a space to save memories along the way",
     "راهنمای رشد جنین": "Your baby’s development guide",
-    "دفتر همراهی ماه‌به‌ماه": "Your month-by-month journal",
   };
 
   const reverse = Object.fromEntries(
