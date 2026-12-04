@@ -30,6 +30,7 @@ function readMonthNotes() {
   const duas = document.getElementById("duas");
   const cheleh = document.getElementById("cheleh");
   const months = document.getElementById("months");
+  const motherDiary = document.getElementById("motherDiary");
   const calm = document.createElement("section");
   const pregnancyQuran = document.createElement("section");
   const noorShield = document.createElement("section");
@@ -386,11 +387,15 @@ function readMonthNotes() {
       background: #edf4ef;
       color: #315342;
       border-radius: 22px;
-      padding: 9px 13px;
+      padding: 8px 4px;
       font-family: inherit;
-      font-size: 12px;
+      font-size: 11px;
+      flex: 1;
+      min-width: 0;
       cursor: pointer;
     }
+
+    .library-bottom button span { display: block; font-size: 17px; line-height: 1.2; margin-bottom: 2px; }
 
     .library-bottom button[aria-current="page"] {
       background: #315342;
@@ -669,6 +674,8 @@ function readMonthNotes() {
     <button type="button" id="libraryHomeBtn" aria-label="رفتن به خانه"><span aria-hidden="true">⌂</span> خانه</button>
     <button type="button" id="libraryQuranBtn" aria-label="رفتن به فهرست قرآن"><span aria-hidden="true">۞</span> قرآن</button>
     <button type="button" id="libraryDuaBtn" aria-label="رفتن به فهرست دعاها"><span aria-hidden="true">❀</span> دعاها</button>
+    <button type="button" id="libraryMonthsBtn" aria-label="ماه‌های بارداری"><span aria-hidden="true">♡</span> ماه‌ها</button>
+    <button type="button" id="libraryDiaryBtn" aria-label="دفترچه مادرانه"><span aria-hidden="true">✎</span> دفترچه</button>
   `;
 
   document.body.appendChild(bottom);
@@ -691,7 +698,7 @@ function readMonthNotes() {
     if (quranAudio && !quranAudio.paused) quranAudio.pause();
     if (duaAudio && !duaAudio.paused) duaAudio.pause();
 
-    [home, list, quran, duas, cheleh, months, calm, pregnancyQuran, heartNotes, motherWhispers, motherPrayer, noorShield, birthPrep].forEach(section => {
+    [home, list, quran, duas, cheleh, months, motherDiary, calm, pregnancyQuran, heartNotes, motherWhispers, motherPrayer, noorShield, birthPrep].forEach(section => {
       if (section) {
         section.classList.add("library-hidden");
       }
@@ -700,7 +707,7 @@ function readMonthNotes() {
 
   // صفحه اصلی دسته‌بندی
   function setBottomActive(activeId) {
-    ["libraryHomeBtn", "libraryQuranBtn", "libraryDuaBtn"].forEach(id => {
+    ["libraryHomeBtn", "libraryQuranBtn", "libraryDuaBtn", "libraryMonthsBtn", "libraryDiaryBtn"].forEach(id => {
       const button = document.getElementById(id);
       if (!button) return;
       if (id === activeId) button.setAttribute("aria-current", "page");
@@ -1711,6 +1718,22 @@ function readMonthNotes() {
 
   document.getElementById("libraryDuaBtn")
     .addEventListener("click", () => openCategory("duas"));
+
+  document.getElementById("libraryMonthsBtn")
+    .addEventListener("click", () => openCategory("months"));
+
+  document.getElementById("libraryDiaryBtn")
+    .addEventListener("click", () => {
+      hideAll();
+      setBottomActive("libraryDiaryBtn");
+      if (motherDiary) {
+        motherDiary.classList.remove("library-hidden");
+        addBackButton(motherDiary, showHome);
+        motherDiary.setAttribute("tabindex", "-1");
+        motherDiary.focus({ preventScroll: true });
+      }
+      window.scrollTo(0, 0);
+    });
 
   // شروع برنامه
   showHome();
