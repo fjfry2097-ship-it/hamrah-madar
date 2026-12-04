@@ -85,7 +85,7 @@ const duaItems = {
     audio: "",
     arabic: "يَا مَنْ تُحَلُّ بِهِ عُقَدُ الْمَكَارِهِ، وَيَا مَنْ يَفْثَأُ بِهِ حَدُّ الشَّدَائِدِ، وَيَا مَنْ يُلْتَمَسُ مِنْهُ الْمَخْرَجُ إِلَى رَوْحِ الْفَرَجِ.",
     translation: "ای آن‌که گره دشواری‌ها به دست تو گشوده می‌شود، و تندی سختی‌ها به لطف تو فرو می‌نشیند، و راه رهایی و آسایش از سوی تو جسته می‌شود.",
-    source: "https://shaheedmudassir.com/fa/library/sahifa"
+    source: "https://theshia.org/fa/library/books/sahifa-sajjadiyya/"
   },
   mashlul: {
     title: "دعای مشلول",
