@@ -172,7 +172,11 @@ const retryDuaAudio = document.getElementById("retryDuaAudio");
 const copyDuaText = document.getElementById("copyDuaText");
 
 
+let duaPlaybackRequestId = 0;
+
 function showDua() {
+  // هر انتخاب تازه، تلاش‌های پخش قبلی را بی‌اعتبار می‌کند.
+  duaPlaybackRequestId++;
   const item = duaItems[duaSelect.value];
   if (!item) return;
   duaSafeSet(duaStorageKey, duaSelect.value);
@@ -243,8 +247,10 @@ ${item.translation}`;
 
 
 retryDuaAudio.addEventListener("click", async () => {
-  const item = duaItems[duaSelect.value];
+  const selectedId = duaSelect.value;
+  const item = duaItems[selectedId];
   if (!item || !item.audio) return;
+  const requestId = ++duaPlaybackRequestId;
   retryDuaAudio.hidden = true;
   duaStatus.textContent = "دوباره در حال دریافت فایل صوتی...";
   duaAudio.pause();
@@ -253,17 +259,19 @@ retryDuaAudio.addEventListener("click", async () => {
   try {
     await duaAudio.play();
   } catch (error) {
+    // تغییر دعا در حین تلاش نباید وضعیت دعای تازه را خراب کند.
+    if (requestId !== duaPlaybackRequestId || duaSelect.value !== selectedId || error?.name === "AbortError") return;
     retryDuaAudio.hidden = false;
     duaStatus.textContent = "پخش خودکار انجام نشد؛ پس از آماده‌شدن فایل، دکمه پخش را بزن.";
   }
 });
 
 duaAudio.addEventListener("error", () => {
-  if (!duaAudio.currentSrc && !duaAudio.src) return;
+  const item = duaItems[duaSelect.value];
+  if (!item?.audio || !duaAudio.src || !duaAudio.currentSrc) return;
   retryDuaAudio.hidden = false;
   duaStatus.textContent = "دریافت این فایل صوتی موفق نبود؛ می‌توانی دوباره تلاش کنی یا متن دعا را از پیوند منبع بخوانی.";
 });
-
 duaAudio.addEventListener("loadstart", () => {
   if (duaItems[duaSelect.value]?.audio) {
     duaStatus.textContent = "در حال آماده‌سازی پیوند صوتی...";
