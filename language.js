@@ -490,6 +490,16 @@ function languageSafeRemove(key) {
     });
   }
 
+  function formatLocalizedNumbers() {
+    const locale = language === "en" ? "en-US" : "fa-IR";
+    document.querySelectorAll("[data-number-value]").forEach(element => {
+      const value = Number(element.dataset.numberValue);
+      if (Number.isFinite(value)) {
+        element.textContent = new Intl.NumberFormat(locale).format(value);
+      }
+    });
+  }
+
   function applyLanguage() {
     translating = true;
     document.documentElement.lang = language;
@@ -499,6 +509,7 @@ function languageSafeRemove(key) {
     translateElement(document.body);
     const toggle = document.getElementById("languageToggle");
     if (toggle) toggle.textContent = language === "en" ? "فارسی" : "English";
+    formatLocalizedNumbers();
     translating = false;
   }
 
