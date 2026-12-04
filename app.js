@@ -460,7 +460,7 @@ if (markDay) markDay.addEventListener("click", () => {
   renderDays();
 });
 if (resetDays) resetDays.addEventListener("click", () => {
-  if (!selectedCheleh || !confirm("پیشرفت این چله از ابتدا شروع شود؟")) return;
+  if (!selectedCheleh || !confirm(window.translateAppText ? window.translateAppText("پیشرفت این چله از ابتدا شروع شود؟") : "پیشرفت این چله از ابتدا شروع شود؟")) return;
   const prefix = `hamrah-madar-cheleh-${selectedCheleh}`;
   if (!appSafeSet(prefix + "-dates","[]") || !appSafeSet(prefix + "-days","0")) {
     if (chelehStatus) chelehStatus.textContent = "بازنشانی ذخیره نشد؛ فضای ذخیره‌سازی مرورگر را بررسی کن.";
