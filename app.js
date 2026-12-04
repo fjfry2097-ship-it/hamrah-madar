@@ -363,6 +363,60 @@ async function loadSurah() {
   }
 }
 
+// رفتن مستقیم به آیه با شماره؛ بدون شروع خودکار پخش
+const ayahJumpInput = $("ayahJumpInput");
+const ayahJumpButton = $("ayahJumpButton");
+const ayahJumpStatus = $("ayahJumpStatus");
+
+function normalizeAyahNumber(value) {
+  return String(value || "")
+    .replace(/[۰-۹]/g, digit => "۰۱۲۳۴۵۶۷۸۹".indexOf(digit))
+    .replace(/[٠-٩]/g, digit => "٠١٢٣٤٥٦٧٨٩".indexOf(digit))
+    .trim();
+}
+
+function jumpToAyah() {
+  const raw = normalizeAyahNumber(ayahJumpInput?.value);
+  const number = Number(raw);
+
+  if (!raw || !Number.isInteger(number) || number < 1) {
+    if (ayahJumpStatus) ayahJumpStatus.textContent = "شماره آیه معتبر وارد کن.";
+    ayahJumpInput?.focus();
+    return;
+  }
+  if (loading) {
+    if (ayahJumpStatus) ayahJumpStatus.textContent = "لطفاً تا پایان بارگذاری سوره صبر کن.";
+    return;
+  }
+  if (!ayahs.length) {
+    if (ayahJumpStatus) ayahJumpStatus.textContent = "ابتدا سوره را بارگذاری کن.";
+    return;
+  }
+  if (number > ayahs.length) {
+    if (ayahJumpStatus) ayahJumpStatus.textContent = `این سوره فقط ${ayahs.length} آیه دارد.`;
+    ayahJumpInput?.focus();
+    return;
+  }
+
+  currentIndex = number - 1;
+  highlightAyah();
+  if (ayahJumpStatus) {
+    const locale = document.documentElement.lang === "en" ? "en-US" : "fa-IR";
+    ayahJumpStatus.textContent = `آیه ${new Intl.NumberFormat(locale).format(number)} انتخاب شد؛ برای شنیدن آن دکمه پخش را بزن.`;
+  }
+  updatePlaybackControls();
+}
+
+if (ayahJumpButton) ayahJumpButton.addEventListener("click", jumpToAyah);
+if (ayahJumpInput) {
+  ayahJumpInput.addEventListener("keydown", event => {
+    if (event.key === "Enter") {
+      event.preventDefault();
+      jumpToAyah();
+    }
+  });
+}
+
 // -------------------------
 // نمایش آیه جاری
 // -------------------------
