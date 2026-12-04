@@ -45,6 +45,7 @@
   <a href="#duas">دعاها و زیارت‌ها</a>
   <a href="#cheleh">چله</a>
   <a href="#months">ماه‌های بارداری</a>
+  <a href="#motherDiary">دفترچه مادرانه</a>
 </nav>
 
 <main id="main-content">
@@ -171,6 +172,30 @@
       <div>ماه هشتم</div>
       <div>ماه نهم</div>
     </div>
+  </section>
+
+  <!-- دفترچه لحظه‌های مادرانه -->
+  <section id="motherDiary" class="section mother-diary">
+    <h2>دفترچه لحظه‌های مادرانه</h2>
+    <p>لحظه‌ها، امیدها و احساساتت را برای خودت ثبت کن؛ این دفترچه فقط روی همین دستگاه نگهداری می‌شود.</p>
+    <form id="diaryForm" class="diary-form">
+      <label for="diaryDate">تاریخ</label>
+      <input id="diaryDate" type="date" required>
+      <label for="diaryTitle">عنوان خاطره (اختیاری)</label>
+      <input id="diaryTitle" type="text" maxlength="80" placeholder="مثلاً اولین حرکت کوچولوی من">
+      <label for="diaryText">امروز دلت می‌خواهد چه چیزی را به یادگار بنویسی؟</label>
+      <textarea id="diaryText" rows="5" maxlength="3000" required placeholder="هرچه در دلت هست، با آرامش بنویس..."></textarea>
+      <div class="diary-actions">
+        <button id="diarySave" type="submit">ذخیره خاطره</button>
+        <button id="diaryCancel" type="button" hidden>لغو ویرایش</button>
+      </div>
+      <p id="diaryStatus" class="muted" role="status" aria-live="polite"></p>
+    </form>
+    <div class="diary-entries-heading">
+      <h3>خاطره‌های من</h3>
+      <span id="diaryCount" class="muted"></span>
+    </div>
+    <div id="diaryEntries" class="diary-entries" aria-live="polite"></div>
   </section>
 
 </main>
