@@ -1342,7 +1342,8 @@ function readMonthNotes() {
     currentSearchQuery = "";
     setBottomActive(
       category === "quran" ? "libraryQuranBtn" :
-      category === "duas" ? "libraryDuaBtn" : null
+      category === "duas" ? "libraryDuaBtn" :
+      category === "months" ? "libraryMonthsBtn" : null
     );
 
     if (category === "heartNotes") {
