@@ -33,6 +33,9 @@ function readMonthNotes() {
   const calm = document.createElement("section");
   const pregnancyQuran = document.createElement("section");
   const noorShield = document.createElement("section");
+  const birthPrep = document.createElement("section");
+  birthPrep.id = "birthPrep";
+  birthPrep.className = "library-screen section library-hidden";
   noorShield.id = "noorShield";
   noorShield.className = "library-screen section library-hidden";
   const heartNotes = document.createElement("section");
@@ -59,6 +62,7 @@ function readMonthNotes() {
   main.appendChild(heartNotes);
   main.appendChild(motherWhispers);
   main.appendChild(motherPrayer);
+  main.appendChild(birthPrep);
 
   // فهرست سوره‌ها
   const surahs = [
@@ -687,7 +691,7 @@ function readMonthNotes() {
     if (quranAudio && !quranAudio.paused) quranAudio.pause();
     if (duaAudio && !duaAudio.paused) duaAudio.pause();
 
-    [home, list, quran, duas, cheleh, months, calm, pregnancyQuran, heartNotes, motherWhispers, motherPrayer, noorShield].forEach(section => {
+    [home, list, quran, duas, cheleh, months, calm, pregnancyQuran, heartNotes, motherWhispers, motherPrayer, noorShield, birthPrep].forEach(section => {
       if (section) {
         section.classList.add("library-hidden");
       }
@@ -796,6 +800,12 @@ function readMonthNotes() {
           <span class="symbol">♡</span>
           <strong>ماه‌های بارداری</strong>
           <small>همراهی در ماه‌های بارداری</small>
+        </button>
+
+        <button class="library-card" data-category="birthPrep">
+          <span class="symbol">✿</span>
+          <strong>آمادگی برای زایمان</strong>
+          <small>چک‌لیست آرام، خواسته‌ها و برنامه روز تولد</small>
         </button>
 
       </div>
@@ -1029,6 +1039,88 @@ function readMonthNotes() {
     const [title, description, prompt] = monthEntries[index];
     openMonthNote(index, description, prompt);
   });
+
+  const birthPrepItems = [
+    ["گفت‌وگو با پزشک یا ماما درباره محل و شیوه مراقبت هنگام زایمان"],
+    ["نوشتن شماره تماس زایشگاه، ماما یا واحد مامایی"],
+    ["هماهنگی رفت‌وآمد و مسیر جایگزین برای رسیدن به مرکز درمانی"],
+    ["انتخاب همراه مورد اعتماد و گفت‌وگو درباره حمایت موردنیاز"],
+    ["آماده‌کردن مدارک، پرونده بارداری و نتایج آزمایش‌ها"],
+    ["آماده‌کردن وسایل موردنیاز مادر و نوزاد طبق راهنمای زایشگاه"],
+    ["پرسیدن درباره تماس پوست‌به‌پوست و شروع تغذیه نوزاد، در صورت امکان"],
+    ["هماهنگی کمک و استراحت مادر در روزهای پس از تولد"]
+  ];
+
+  function renderBirthPrep() {
+    const key = "hamrah-madar-birth-prep";
+    let saved = {};
+    try {
+      const raw = librarySafeGet(key);
+      const parsed = raw ? JSON.parse(raw) : {};
+      if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) saved = parsed;
+    } catch (_) { saved = {}; }
+
+    birthPrep.innerHTML = `
+      <button class="library-back" id="birthPrepBack" type="button">← بازگشت به فهرست</button>
+      <div class="library-heading">
+        <h2>آمادگی برای زایمان</h2>
+        <p>قرار نیست همه‌چیز بی‌نقص باشد؛ قدم‌های کوچک و هماهنگی با تیم مراقبت کافی است.</p>
+      </div>
+      <div class="birth-prep-progress" id="birthPrepProgress" role="status" aria-live="polite"></div>
+      <div class="month-detail-panel">
+        <h3>چک‌لیست روزهای پیش رو</h3>
+        <p>هر مورد را هر زمان آماده شد علامت بزن. وضعیت روی همین دستگاه ذخیره می‌شود.</p>
+        <div id="birthPrepChecklist" class="birth-prep-checklist"></div>
+      </div>
+      <div class="month-detail-panel">
+        <h3>خواسته‌ها و ترجیحات من</h3>
+        <p>می‌توانی خواسته‌هایت درباره همراه، آرامش، ارتباط و مراقبت پس از تولد را برای گفت‌وگو با تیم درمان بنویسی.</p>
+        <label for="birthPrepNote">یادداشت شخصی من</label>
+        <textarea id="birthPrepNote" rows="6" maxlength="4000" placeholder="دوست دارم تیم مراقبت چه چیزهایی درباره من بداند؟"></textarea>
+        <p id="birthPrepSaveStatus" role="status" aria-live="polite"></p>
+      </div>
+      <div class="month-detail-panel">
+        <h3>یادآوری مهم</h3>
+        <p>این چک‌لیست جایگزین راهنمایی پزشکی نیست. اگر حرکت جنین کمتر یا متفاوت از الگوی معمول شد، خونریزی، خروج مایع یا نشانه نگران‌کننده دیگری داشتی، منتظر تکمیل چک‌لیست نمان و فوراً با زایشگاه یا خدمات فوریت‌های پزشکی محل زندگی‌ات تماس بگیر.</p>
+      </div>
+    `;
+    birthPrep.querySelector("#birthPrepBack").addEventListener("click", showHome);
+    const checklist = birthPrep.querySelector("#birthPrepChecklist");
+    const progress = birthPrep.querySelector("#birthPrepProgress");
+    const updateProgress = () => {
+      const count = birthPrepItems.filter((_, index) => !!saved.checked?.[index]).length;
+      progress.textContent = ` ${count} از ${birthPrepItems.length} مورد آماده شده است.`;
+    };
+    birthPrepItems.forEach(([label], index) => {
+      const row = document.createElement("label");
+      row.className = "birth-prep-item";
+      const checkbox = document.createElement("input");
+      checkbox.type = "checkbox";
+      checkbox.checked = !!saved.checked?.[index];
+      const text = document.createElement("span");
+      text.textContent = label;
+      checkbox.addEventListener("change", () => {
+        saved.checked = saved.checked && typeof saved.checked === "object" ? saved.checked : {};
+        saved.checked[index] = checkbox.checked;
+        librarySafeSet(key, JSON.stringify(saved));
+        updateProgress();
+      });
+      row.append(checkbox, text);
+      checklist.appendChild(row);
+    });
+    const note = birthPrep.querySelector("#birthPrepNote");
+    note.value = typeof saved.note === "string" ? saved.note : "";
+    note.addEventListener("input", () => {
+      saved.note = note.value;
+      const ok = librarySafeSet(key, JSON.stringify(saved));
+      birthPrep.querySelector("#birthPrepSaveStatus").textContent = ok
+        ? "یادداشتت در همین دستگاه ذخیره شد."
+        : "ذخیره‌سازی در دسترس نیست؛ نوشته‌ات را پیش از بستن صفحه کپی کن.";
+    });
+    updateProgress();
+    const heading = birthPrep.querySelector("h2");
+    if (heading) { heading.setAttribute("tabindex", "-1"); heading.focus({ preventScroll: true }); }
+  }
 
   // پیشنهادهای موضوعی تلاوت در هر ماه؛ نه دستور عبادی یا ادعای اثر پزشکی
   const pregnancySurahPlan = [
@@ -1270,6 +1362,14 @@ function readMonthNotes() {
       hideAll();
       pregnancyQuran.classList.remove("library-hidden");
       renderPregnancyQuran();
+      window.scrollTo(0, 0);
+      return;
+    }
+
+    if (category === "birthPrep") {
+      hideAll();
+      birthPrep.classList.remove("library-hidden");
+      renderBirthPrep();
       window.scrollTo(0, 0);
       return;
     }
