@@ -54,6 +54,7 @@ function languageSafeRemove(key) {
     "دعاها": "Supplications",
     "زیارت‌ها": "Ziyarat",
     "چله": "40-day practice",
+    "پیشرفت این چله از ابتدا شروع شود؟": "Restart this 40-day practice?",
     "ماه‌های بارداری": "Pregnancy months",
     "۞ قرآن و سوره‌ها": "۞ Quran and Surahs",
     "انتخاب سوره": "Choose a Surah",
