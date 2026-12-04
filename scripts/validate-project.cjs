@@ -31,7 +31,7 @@ if (!mobileCss.includes("min-height: 44px") || !mobileCss.includes("font-size: 1
     !mobileCss.includes("env(safe-area-inset-top)") || !mobileCss.includes("env(safe-area-inset-bottom)")) {
   fail("Mobile touch targets, input sizing, or safe-area spacing are missing");
 }
-if (!sw.includes('hamrah-madar-v160')) fail("Service worker cache version was not refreshed for mobile changes");
+if (!sw.includes('hamrah-madar-v161')) fail("Service worker cache version was not refreshed for mobile changes");
 if (!mobileCss.includes("--green: #79b83f") || !mobileCss.includes("--deep: #315b27") ||
     !mobileCss.includes("--pale: #e8f3df") || !mobileCss.includes(".hero")) {
   fail("The approved grassy-green palette must remain consistent across the app");
@@ -137,12 +137,30 @@ if (surahIds.length !== 114 || !surahIds.every((id, index) => id === index + 1))
   fail("The Quran catalog must contain exactly 114 sequential surahs");
 }
 
+const monthGuideStart = library.indexOf("const pregnancyMonthGuide = [");
+const monthGuideEnd = library.indexOf("];", monthGuideStart);
+const monthGuideBlock = monthGuideStart >= 0 && monthGuideEnd >= 0
+  ? library.slice(monthGuideStart, monthGuideEnd)
+  : "";
+const monthGuideCount = [...monthGuideBlock.matchAll(/^\s*\["ماه /gm)].length;
+if (monthGuideCount !== 9) fail("Pregnancy guidance must contain all nine months");
+
+const birthPrepStart = library.indexOf("const birthPrepItems = [");
+const birthPrepEnd = library.indexOf("];", birthPrepStart);
+const birthPrepBlock = birthPrepStart >= 0 && birthPrepEnd >= 0
+  ? library.slice(birthPrepStart, birthPrepEnd)
+  : "";
+const birthPrepCount = [...birthPrepBlock.matchAll(/^\s*\["/gm)].length;
+if (birthPrepCount !== 8) fail("Birth preparation checklist must contain exactly eight steps");
+
 const duaStart = dua.indexOf("const duaItems = {");
 const duaEnd = dua.indexOf("\n};", duaStart);
 const duaBlock = duaStart >= 0 && duaEnd >= 0 ? dua.slice(duaStart, duaEnd) : "";
 const duaIds = [...duaBlock.matchAll(/^  ([a-zA-Z0-9_]+): \{/gm)].map(match => match[1]);
 const optionIds = [...dua.matchAll(/<option value="([^"]+)"/g)].map(match => match[1]);
 if (!duaIds.length || !unique(duaIds)) fail("Prayer data keys are missing or duplicated");
+if (duaIds.length !== 13) fail("The approved prayer and ziyarat library must contain thirteen entries");
+if (/جوشن|Jawshan|Joshan/i.test(duaBlock)) fail("Jawshan Kabir must not be included in the prayer library");
 if (!unique(optionIds)) fail("Prayer selector contains duplicate options");
 const unmatchedOptions = optionIds.filter(id => !duaIds.includes(id));
 const unmatchedData = duaIds.filter(id => !optionIds.includes(id));
