@@ -266,42 +266,52 @@ retryDuaAudio.addEventListener("click", async () => {
   }
 });
 
-duaAudio.addEventListener("error", () => {
+// رویدادهای رسانه فقط وقتی روی رابط اثر می‌گذارند که متعلق به فایل انتخاب‌شده باشند.
+function isCurrentDuaAudio() {
   const item = duaItems[duaSelect.value];
-  if (!item?.audio || !duaAudio.src || !duaAudio.currentSrc) return;
+  if (!item?.audio || !duaAudio.currentSrc) return false;
+  try {
+    return duaAudio.currentSrc === new URL(item.audio, document.baseURI).href;
+  } catch (_) {
+    return duaAudio.currentSrc === item.audio;
+  }
+}
+
+duaAudio.addEventListener("error", () => {
+  if (!isCurrentDuaAudio()) return;
   retryDuaAudio.hidden = false;
   duaStatus.textContent = "دریافت این فایل صوتی موفق نبود؛ می‌توانی دوباره تلاش کنی یا متن دعا را از پیوند منبع بخوانی.";
 });
 duaAudio.addEventListener("loadstart", () => {
-  if (duaItems[duaSelect.value]?.audio) {
+  if (isCurrentDuaAudio()) {
     duaStatus.textContent = "در حال آماده‌سازی پیوند صوتی...";
   }
 });
 
 duaAudio.addEventListener("canplay", () => {
-  if (duaItems[duaSelect.value]?.audio) {
-    retryDuaAudio.hidden = true;
-    duaStatus.textContent = "قرائت آماده است؛ هر زمان خواستی پخش کن.";
-  }
+  if (!isCurrentDuaAudio()) return;
+  retryDuaAudio.hidden = true;
+  duaStatus.textContent = "قرائت آماده است؛ هر زمان خواستی پخش کن.";
 });
 
 duaAudio.addEventListener("playing", () => {
+  if (!isCurrentDuaAudio()) return;
   retryDuaAudio.hidden = true;
   duaStatus.textContent = "در حال پخش قرائت دلنشین دعا...";
 });
 
 duaAudio.addEventListener("waiting", () => {
-  duaStatus.textContent = "در حال دریافت فایل صوتی...";
+  if (isCurrentDuaAudio()) duaStatus.textContent = "در حال دریافت فایل صوتی...";
 });
 
 duaAudio.addEventListener("pause", () => {
-  if (!duaAudio.ended && duaAudio.currentTime > 0) {
+  if (isCurrentDuaAudio() && !duaAudio.ended && duaAudio.currentTime > 0) {
     duaStatus.textContent = "هر زمان خواستی، می‌توانی دوباره ادامه بدهی.";
   }
 });
 
 duaAudio.addEventListener("ended", () => {
-  duaStatus.textContent = "امیدواریم این لحظه، آرامش‌بخش دلت بوده باشد.";
+  if (isCurrentDuaAudio()) duaStatus.textContent = "امیدواریم این لحظه، آرامش‌بخش دلت بوده باشد.";
 });
 
 document.addEventListener("visibilitychange", () => {
