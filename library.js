@@ -674,6 +674,9 @@ function readMonthNotes() {
   function hideAll() {
     if (stopCalmSession) stopCalmSession();
 
+    // درخواست‌های پخش معلق را پیش از توقف صوت بی‌اعتبار کن.
+    document.dispatchEvent(new Event("hamrah:sectionchange"));
+
     // هنگام جابه‌جایی بین بخش‌ها، صوت پنهان در پس‌زمینه ادامه پیدا نکند.
     const quranAudio = document.getElementById("quranAudio");
     const duaAudio = document.getElementById("duaAudio");
