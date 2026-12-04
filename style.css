@@ -2079,3 +2079,46 @@ body.english-ui .diary-entry-heading, body.english-ui .diary-entries-heading { t
   outline: 3px solid #8dbb5c;
   outline-offset: 2px;
 }
+
+
+/* چک‌لیست آمادگی برای زایمان */
+.birth-prep-progress {
+  margin: 12px 0;
+  padding: 12px 15px;
+  border-radius: 13px;
+  background: #e8f3df;
+  color: #426d3d;
+  font-weight: 700;
+  text-align: center;
+}
+.birth-prep-checklist {
+  display: grid;
+  gap: 10px;
+  margin-top: 12px;
+}
+.birth-prep-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 12px;
+  border: 1px solid #e0ead9;
+  border-radius: 12px;
+  background: #fff;
+  line-height: 1.9;
+  cursor: pointer;
+}
+.birth-prep-item input {
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  margin-top: 4px;
+  accent-color: #6f9e4d;
+}
+.birth-prep-item:has(input:checked) {
+  background: #f0f7e9;
+  border-color: #a9c994;
+}
+.birth-prep-item:focus-within {
+  outline: 3px solid #8dbb5c;
+  outline-offset: 2px;
+}
