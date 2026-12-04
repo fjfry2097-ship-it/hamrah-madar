@@ -1737,3 +1737,60 @@ body.english-ui #noorShield { direction: ltr; }
   outline: 3px solid #8dbb5c;
   outline-offset: 2px;
 }
+
+
+/* رفتن مستقیم به آیه؛ کنترل‌های واضح و مناسب موبایل */
+.ayah-jump-controls {
+  margin: 16px 0;
+  padding: 14px;
+  border: 1px solid #d0e3c2;
+  border-radius: 15px;
+  background: linear-gradient(145deg, #fbfff6, #edf6e6);
+}
+.ayah-jump-controls label {
+  display: block;
+  margin-bottom: 8px;
+  color: #426d2d;
+  font-weight: 700;
+}
+.ayah-jump-row {
+  display: flex;
+  gap: 9px;
+  align-items: stretch;
+}
+.ayah-jump-row input {
+  flex: 1;
+  min-width: 0;
+  min-height: 46px;
+  padding: 9px 12px;
+  border: 1px solid #c5dfa9;
+  border-radius: 11px;
+  background: #fff;
+  color: #294532;
+  font: inherit;
+}
+.ayah-jump-row button {
+  min-height: 46px;
+  padding: 9px 15px;
+  border: 1px solid #c5dfa9;
+  border-radius: 11px;
+  background: linear-gradient(135deg, #79b83f, #5f9f32);
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+}
+.ayah-jump-row input:focus-visible,
+.ayah-jump-row button:focus-visible {
+  outline: 3px solid #8dbb5c;
+  outline-offset: 2px;
+}
+.ayah-jump-status {
+  margin: 8px 0 0;
+  color: #607966;
+  font-size: 13px;
+  line-height: 1.8;
+}
+@media (max-width: 360px) {
+  .ayah-jump-row { flex-direction: column; }
+}
+body.english-ui .ayah-jump-controls { text-align: left; }
