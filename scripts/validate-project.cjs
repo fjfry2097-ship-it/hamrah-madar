@@ -222,13 +222,13 @@ if (!catalogIds.length || missingCatalogData.length) {
 const diaryDraftKey = "hamrah-madar-mother-diary-draft";
 const diaryAutosaveChecks = [
   [app.includes(diaryDraftKey), "Diary draft storage key"],
-  [/function saveDiaryDraft\\s*\\(/.test(app), "Diary draft autosave function"],
-  [/function clearDiaryDraft\\s*\\(/.test(app), "Diary draft clear function"],
-  [/appSafeSet\\(diaryDraftKey, JSON\\.stringify\\(draft\\)\\)/.test(app), "Diary draft persistence"],
-  [/JSON\\.parse\\(appSafeGet\\(diaryDraftKey\\)/.test(app), "Diary draft restoration"],
-  [/addEventListener\\(\\"input\\", saveDiaryDraft\\)/.test(app), "Diary input autosave"],
-  [/addEventListener\\(\\"change\\", saveDiaryDraft\\)/.test(app), "Diary change autosave"],
-  [/appSafeRemove\\(diaryDraftKey\\)/.test(app), "Diary draft cleanup"]
+  [/function saveDiaryDraft\s*\(/.test(app), "Diary draft autosave function"],
+  [/function clearDiaryDraft\s*\(/.test(app), "Diary draft clear function"],
+  [/appSafeSet\(diaryDraftKey, JSON\.stringify\(draft\)\)/.test(app), "Diary draft persistence"],
+  [/JSON\.parse\(appSafeGet\(diaryDraftKey\)/.test(app), "Diary draft restoration"],
+  [/addEventListener\("input", saveDiaryDraft\)/.test(app), "Diary input autosave"],
+  [/addEventListener\("change", saveDiaryDraft\)/.test(app), "Diary change autosave"],
+  [/appSafeRemove\(diaryDraftKey\)/.test(app), "Diary draft cleanup"]
 ];
 for (const [passed, description] of diaryAutosaveChecks) {
   if (!passed) fail("Mother diary autosave check failed: " + description);
