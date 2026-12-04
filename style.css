@@ -2,13 +2,13 @@
 @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
 
 :root {
-  --green: #39765a;
-  --deep: #204d38;
-  --pale: #e4f1e8;
-  --cream: #f0f7f1;
-  --ink: #24372c;
-  --muted: #617568;
-  --line: #d6e7da;
+  --green: #79b83f;
+  --deep: #315b27;
+  --pale: #e8f3df;
+  --cream: #f7faf3;
+  --ink: #2d3d29;
+  --muted: #63765b;
+  --line: #dce9d2;
 }
 
 * {
