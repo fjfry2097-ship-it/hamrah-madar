@@ -117,8 +117,13 @@ async function loadSurah() {
       verseNumber.setAttribute("aria-hidden", "true");
       verseNumber.textContent = new Intl.NumberFormat("fa-IR").format(ayah.numberInSurah);
 
+      const arabicText = document.createElement("span");
+      arabicText.lang = "ar";
+      arabicText.dir = "rtl";
+      arabicText.textContent = ayah.text + " ";
+
       verse.append(
-        document.createTextNode(ayah.text + " "),
+        arabicText,
         verseNumber,
         document.createTextNode(" ۞ ")
       );
