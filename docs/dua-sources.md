@@ -8,7 +8,7 @@
 |---|---|---|
 | دعای کمیل | https://shaheedmudassir.com/fa/library/kumayl | https://mp3.duas.org/mohd_naqvi/kumayl_new.mp3 |
 | دعای توسل | https://shaheedmudassir.com/fa/library/tawassul | https://mp3.duas.org/mohd_naqvi/tawwasul.mp3 |
-| دعای ندبه | https://shaheedmudassir.com/fa/library/nudba | https://mp3.duas.org/mohd_naqvi/nudba.mp3 |
+| دعای ندبه | https://familymag.ir/articles/3781/doa-nodbe | https://mp3.duas.org/mohd_naqvi/nudba.mp3 |
 | زیارت عاشورا | https://shaheedmudassir.com/fa/library/ashura | https://eheyat.com/wp-content/uploads/2023/07/Ali-Fani-Ziyarate-Ashura-320.mp3 |
 | زیارت امین‌الله | https://shaheedmudassir.com/fa/library/aminullah | https://files.olgoirani.com/Files/Content/1398/5/1029/amin-allah.mp3 |
 | زیارت آل‌یاسین | https://shaheedmudassir.com/fa/library/alyasin | https://tehranloh.ir/wp-content/uploads/2024/03/%D8%B2%DB%8C%D8%A7%D8%B1%D8%AA-%D8%A2%D9%84-%DB%8C%D8%B3-%D8%B9%D9%84%DB%8C-%D9%81%D8%A7%D9%86%DB%8C-.mp3 |
