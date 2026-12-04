@@ -434,6 +434,12 @@ function languageSafeRemove(key) {
     return null;
   }
 
+  // دسترسی جست‌وجوی کتابخانه به معادل فارسی و انگلیسی عنوان‌ها
+  window.translateAppText = (value, targetLanguage = language) => {
+    const dictionary = targetLanguage === "en" ? translations : reverse;
+    return dictionary[value] || value;
+  };
+
   function translateTextNode(node) {
     const original = node.nodeValue;
     const trimmed = original.trim();
