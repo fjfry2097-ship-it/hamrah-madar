@@ -108,7 +108,18 @@ async function loadSurah() {
       verse.setAttribute("role", "button");
       verse.setAttribute("tabindex", "0");
       verse.setAttribute("aria-label", `پخش آیه ${ayah.numberInSurah}`);
-      verse.textContent = ayah.text + " ۞ ";
+      verse.setAttribute("aria-pressed", "false");
+
+      const verseNumber = document.createElement("span");
+      verseNumber.className = "ayah-number";
+      verseNumber.setAttribute("aria-hidden", "true");
+      verseNumber.textContent = new Intl.NumberFormat("fa-IR").format(ayah.numberInSurah);
+
+      verse.append(
+        document.createTextNode(ayah.text + " "),
+        verseNumber,
+        document.createTextNode(" ۞ ")
+      );
 
       surahText.appendChild(verse);
     });
@@ -134,6 +145,7 @@ async function loadSurah() {
 function highlightAyah() {
   document.querySelectorAll(".ayah").forEach((item) => {
     item.classList.remove("active");
+    item.setAttribute("aria-pressed", "false");
   });
 
   const current = surahText?.querySelector(
@@ -142,6 +154,7 @@ function highlightAyah() {
 
   if (current) {
     current.classList.add("active");
+    current.setAttribute("aria-pressed", "true");
     current.scrollIntoView({
       behavior: "smooth",
       block: "center"
