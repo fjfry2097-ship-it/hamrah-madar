@@ -38,6 +38,10 @@ if (!deployWorkflow.includes("path: '_site'") || deployWorkflow.includes("path: 
   fail("Pages workflow must publish only the staged public site directory");
 }
 
+if (!html.includes('id="chelehStatus"') || !app.includes("const storageAvailable =") ||
+    !app.includes("datesSaved && appSafeSet(key")) {
+  fail("The 40-day tracker must report and safely handle storage failures");
+}
 if (!html.includes('id="retrySurah"') || !app.includes("retrySurah.addEventListener")) {
   fail("Quran retry control is not connected");
 }
