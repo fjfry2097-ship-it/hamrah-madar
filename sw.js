@@ -1,4 +1,4 @@
-const CACHE = "hamrah-madar-v69";
+const CACHE = "hamrah-madar-v70";
 
 const ASSETS = [
   "./",
@@ -46,7 +46,10 @@ self.addEventListener("fetch", (event) => {
       .then((response) => {
         if (response.ok) {
           const copy = response.clone();
-          caches.open(CACHE).then((cache) => cache.put(request, copy));
+          // نوشتن کش بخشی از عمر همین رویداد است تا مرورگر آن را نیمه‌کاره رها نکند.
+          event.waitUntil(
+            caches.open(CACHE).then((cache) => cache.put(request, copy))
+          );
         }
         return response;
       })
