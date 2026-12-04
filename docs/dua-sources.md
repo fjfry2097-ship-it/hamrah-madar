@@ -10,15 +10,15 @@
 | دعای توسل | https://shaheedmudassir.com/fa/library/tawassul | بحارالانوار؛ متن عربی کامل در صفحه |
 | دعای ندبه | https://shaheedmudassir.com/fa/library/nudba | مصباح الزائر ابن طاووس؛ المزار الکبیر ابن مشهدی |
 | زیارت وارث | https://shaheedmudassir.com/fa/library/warith | مصباح المتهجد شیخ طوسی؛ کامل الزیارات ابن قولویه |
-| زیارت عاشورا | https://shaheedmudassir.com/fa/library/ashura | پیوند متن کامل در برنامه |
-| دعای عهد | https://shaheedmudassir.com/fa/library/ahd | پیوند متن کامل در برنامه |
+| زیارت عاشورا | https://shaheedmudassir.com/fa/library/ashura | کامل الزیارات ابن قولویه؛ مصباح المتهجد شیخ طوسی؛ متن عربی کامل در صفحه |
+| دعای عهد | https://shaheedmudassir.com/fa/library/ahd | المزار الکبیر ابن مشهدی؛ مصباح الزائر ابن طاووس؛ متن عربی کامل در صفحه |
 | دعای فرج (الهی عظم البلاء) | https://fa.al-shia.org/دعای-فرج/ | متن آغازین در برنامه؛ منبع، متن کامل و مأخذهای آن را معرفی می‌کند |
 | دعای سلامتی امام زمان (اللهم کن لولیک) | https://islamquest.net/fa/archive/fa48356/tmpl/component/printme/1 | متن مشهور دعا و بررسی اختلاف نسخه‌ها و مأخذها |
 | زیارت امین‌الله | https://shaheedmudassir.com/fa/library/aminullah | کامل الزیارات ابن قولویه؛ مصباح المتهجد شیخ طوسی؛ متن عربی کامل در صفحه |
 | زیارت آل‌یاسین | https://shaheedmudassir.com/fa/library/alyasin | الاحتجاج طبرسی؛ المزار الکبیر ابن مشهدی؛ مصباح الزائر ابن طاووس؛ متن عربی کامل در صفحه |
 | زیارت جامعه کبیره | https://shaheedmudassir.com/fa/library/jamia | من لا یحضره الفقیه شیخ صدوق؛ تهذیب الاحکام شیخ طوسی؛ متن عربی کامل در صفحه |
 | دعای هفتم صحیفه سجادیه | https://shaheedmudassir.com/fa/library/sahifa | صحیفه سجادیه؛ دعای هفتم در فهرست ۵۴ دعا؛ متن و ترجمه فارسی در صفحه |
-| دعای مشلول | https://najaf.click/fa/mafatih/mf_6f3fdaaa45509c360988 | متن عربی و ترجمه فارسی؛ متن کامل در پیوند منبع |
+| دعای مشلول | https://najaf.click/fa/mafatih/mf_6f3fdaaa45509c360988 | معرفی دعاء الشاب المأخوذ بذنبه؛ منابع منسوب به کفعمی و مهج الدعوات؛ متن عربی کامل در صفحه |
 
 ## وضعیت پیاده‌سازی
 
