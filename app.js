@@ -386,7 +386,13 @@ const chelehItems = {
   tawhid: "چله سوره توحید",
   shokr: "چله شکرگزاری",
   salam: "چله ذکر یا سلام",
-  dua: "چله دعا برای مادر و فرزند"
+  dua: "چله دعا برای مادر و فرزند",
+  komayl: "چله دعای کمیل",
+  nudba: "چله دعای ندبه",
+  ashura: "چله زیارت عاشورا",
+  tawassul: "چله دعای توسل",
+  jamiakabira: "چله زیارت جامعه کبیره",
+  samat: "چله دعای سمات"
 };
 const selectedKey = "hamrah-madar-selected-cheleh";
 let selectedCheleh = appSafeGet(selectedKey) || "";
