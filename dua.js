@@ -87,13 +87,6 @@ const duaItems = {
     translation: "ای آن‌که گره دشواری‌ها به دست تو گشوده می‌شود، و تندی سختی‌ها به لطف تو فرو می‌نشیند، و راه رهایی و آسایش از سوی تو جسته می‌شود.",
     source: "https://theshia.org/fa/library/books/sahifa-sajjadiyya/"
   },
-  jawshan: {
-    title: "دعای جوشن کبیر",
-    audio: "",
-    arabic: "بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ\nاللّٰهُمَّ إِنِّى أَسْأَلُكَ بِاسْمِكَ يَا اللّٰهُ، يَا رَحْمٰنُ، يَا رَحِيمُ، يَا كَرِيمُ، يَامُقِيمُ، يَا عَظِيمُ، يَا قَدِيمُ، يَا عَلِيمُ، يَا حَلِيمُ، يَا حَكِيمُ",
-    translation: "به نام خداوند بخشنده مهربان. خدایا، از تو می‌خواهم به نامت: ای خدا، ای بخشنده، ای مهربان، ای بزرگوار، ای پایدار، ای بزرگ، ای دیرینه، ای دانا، ای بردبار و ای حکیم.",
-    source: "https://sartitrha.ir/doa/jowshan-kabir"
-  },
   mashlul: {
     title: "دعای مشلول",
     audio: "https://setare.com/files/fa/news/1399/3/12/362379_633.mp3",
@@ -125,7 +118,6 @@ section.innerHTML = `
       <option value="salamati">دعای سلامتی امام زمان (اللهم کن لولیک)</option>
       <option value="sahifa7">دعای هفتم صحیفه سجادیه</option>
       <option value="mashlul">دعای مشلول</option>
-      <option value="jawshan">دعای جوشن کبیر</option>
     </optgroup>
     <optgroup label="زیارت‌ها">
       <option value="waritha">زیارت وارث</option>
