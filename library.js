@@ -924,17 +924,85 @@ function readMonthNotes() {
     });
   }
 
+  const pregnancyMonthCare = [
+    "برای شروع مراقبت‌های بارداری و مرور داروها، مکمل‌ها و بیماری‌های زمینه‌ای با پزشک یا ماما هماهنگ کن.",
+    "پرسش‌ها و نگرانی‌هایت را یادداشت کن و درباره برنامه ویزیت‌ها و آزمایش‌های لازم از مراقب سلامت راهنمایی بگیر.",
+    "در ویزیت‌ها درباره نتیجه بررسی‌ها و مراقبت‌های مناسب ادامه بارداری سؤال کن؛ دارو را خودسرانه شروع یا قطع نکن.",
+    "به خواب، تغذیه متنوع و حمایت عاطفی توجه کن و هر تغییر نگران‌کننده را با مراقب سلامت در میان بگذار.",
+    "اگر حرکت‌های جنین را احساس می‌کنی، به الگوی معمول آن توجه کن و پرسش‌هایت را در ویزیت مطرح کن.",
+    "برنامه مراقبت و آزمایش‌های توصیه‌شده را با پزشک یا ماما مرور کن و تغییرات جسمی را یادداشت کن.",
+    "درباره برنامه زایمان، محل مراجعه و فرد همراه مورد اعتمادت با تیم مراقبت گفت‌وگو کن.",
+    "وسایل و پشتیبانی موردنیاز پس از تولد را متناسب با شرایط خانواده آرام‌آرام آماده کن.",
+    "حرکت جنین را تا زمان زایمان بشناس؛ اگر کاهش یا تغییر محسوس دارد، بی‌درنگ با واحد مامایی یا زایشگاه تماس بگیر."
+  ];
+
   function openMonthNote(index, description, prompt) {
     const [title] = monthEntries[index];
+    const [guideTitle, weeks, growth] = pregnancyMonthGuide[index];
     const saved = readMonthNotes();
     months.innerHTML = `
       <button class="library-back" id="monthBack" type="button">← بازگشت به ماه‌ها</button>
       <div class="library-heading"><h2>${title}</h2><p>${description}</p></div>
-      <label for="monthNote">${prompt}</label>
-      <textarea id="monthNote" rows="7" maxlength="3000" placeholder="اینجا برای خودت و فرزندت بنویس..."></textarea>
-      <button class="calm-start" id="saveMonthNote" type="button">ذخیره یادداشت</button>
-      <p id="monthSaveStatus" role="status" aria-live="polite"></p>
+      <div class="month-detail-panel">
+        <h3>رشد جنین در این ماه</h3>
+        <p class="month-weeks">${weeks}</p>
+        <p>${growth}</p>
+      </div>
+      <div class="month-detail-panel">
+        <h3>یادآوری‌های مراقبتی</h3>
+        <p>${pregnancyMonthCare[index]}</p>
+        <p class="month-disclaimer">این یادآوری‌ها عمومی‌اند و جایگزین برنامه مراقبتی فردی نیستند؛ توصیه پزشک یا مامای خودت را در اولویت قرار بده.</p>
+      </div>
+      <div class="month-detail-panel">
+        <h3>خاطره‌های ثبت‌شده در این ماه</h3>
+        <div id="monthDiaryMemories" class="month-diary-memories"></div>
+      </div>
+      <div class="month-detail-panel">
+        <h3>دفتر دل مادر</h3>
+        <label for="monthNote">${prompt}</label>
+        <textarea id="monthNote" rows="7" maxlength="3000" placeholder="اینجا برای خودت و فرزندت بنویس..."></textarea>
+        <button class="calm-start" id="saveMonthNote" type="button">ذخیره یادداشت</button>
+        <p id="monthSaveStatus" role="status" aria-live="polite"></p>
+      </div>
     `;
+    const memoriesBox = months.querySelector("#monthDiaryMemories");
+    let memories = [];
+    try {
+      const raw = librarySafeGet("hamrah-madar-mother-diary");
+      const parsed = raw ? JSON.parse(raw) : [];
+      if (Array.isArray(parsed)) memories = parsed.filter(item => {
+        if (!item || typeof item.date !== "string" || typeof item.text !== "string") return false;
+        const due = librarySafeGet("hamrah-madar-pregnancy-due-date");
+        if (!due || !/^\\d{4}-\\d{2}-\\d{2}$/.test(due) || !/^\\d{4}-\\d{2}-\\d{2}$/.test(item.date)) return false;
+        const dueParts = due.split("-").map(Number);
+        const dateParts = item.date.split("-").map(Number);
+        const dueDay = Date.UTC(dueParts[0], dueParts[1]-1, dueParts[2]) / 86400000;
+        const entryDay = Date.UTC(dateParts[0], dateParts[1]-1, dateParts[2]) / 86400000;
+        const gestationalDays = entryDay - (dueDay - 280);
+        if (gestationalDays < 0 || gestationalDays > 280) return false;
+        const entryMonth = Math.min(9, Math.floor(gestationalDays / (280 / 9)) + 1);
+        return entryMonth === index + 1;
+      });
+    } catch (_) { memories = []; }
+    if (!memories.length) {
+      const empty = document.createElement("p");
+      empty.textContent = "هنوز خاطره‌ای با تاریخ این ماه پیوند نخورده است. با ثبت تاریخ تقریبی زایمان در تقویم، خاطره‌ها به ماه مربوط وصل می‌شوند.";
+      memoriesBox.appendChild(empty);
+    } else {
+      memories.sort((a,b) => a.date.localeCompare(b.date)).forEach(memory => {
+        const card = document.createElement("article");
+        card.className = "month-memory-card";
+        const heading = document.createElement("strong");
+        heading.textContent = memory.title || "یک خاطره مادرانه";
+        const date = document.createElement("time");
+        date.dateTime = memory.date;
+        date.textContent = memory.date;
+        const body = document.createElement("p");
+        body.textContent = memory.text;
+        card.append(heading, date, body);
+        memoriesBox.appendChild(card);
+      });
+    }
     months.querySelector("#monthNote").value = saved[index] || "";
     months.querySelector("#monthBack").addEventListener("click", renderMonths);
     const noteField = months.querySelector("#monthNote");
@@ -949,7 +1017,18 @@ function readMonthNotes() {
     };
     noteField.addEventListener("input", saveNote);
     months.querySelector("#saveMonthNote").addEventListener("click", saveNote);
+    const heading = months.querySelector("h2");
+    if (heading) { heading.setAttribute("tabindex", "-1"); heading.focus({ preventScroll: true }); }
+    window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   }
+
+  window.addEventListener("hamrah-open-pregnancy-month", event => {
+    const index = Number(event.detail?.month) - 1;
+    if (!Number.isInteger(index) || index < 0 || index >= monthEntries.length) return;
+    openCategory("months");
+    const [title, description, prompt] = monthEntries[index];
+    openMonthNote(index, description, prompt);
+  });
 
   // پیشنهادهای موضوعی تلاوت در هر ماه؛ نه دستور عبادی یا ادعای اثر پزشکی
   const pregnancySurahPlan = [
