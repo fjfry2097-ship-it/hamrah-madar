@@ -500,6 +500,12 @@ document.addEventListener("visibilitychange", () => {
   }
   renderDays();
 });
+
+// در خروج صفحه یا رفتن به صفحه‌ای دیگر، پخش قرآن حتی در صورت اجرا نشدن
+// رویداد visibilitychange نیز متوقف می‌شود.
+window.addEventListener("pagehide", () => {
+  if (audio && !audio.paused) audio.pause();
+});
 window.addEventListener("focus", renderDays);
 
 loadSurah();
