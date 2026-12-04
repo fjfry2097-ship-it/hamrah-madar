@@ -176,7 +176,10 @@ async function loadSurah() {
       showStatus("دریافت سوره ناموفق بود؛ اتصال اینترنت را بررسی کن.");
     }
   } finally {
-    if (requestId === loadRequestId) loading = false;
+    if (requestId === loadRequestId) {
+      loading = false;
+      updatePlaybackControls();
+    }
   }
 }
 
