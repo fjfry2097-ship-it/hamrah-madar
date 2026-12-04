@@ -2337,3 +2337,7 @@ select, input, textarea { accent-color: var(--green); }
   background: #f2f8ed;
   box-shadow: 0 0 0 2px #dcebcf, 0 4px 12px rgba(49, 91, 39, .09);
 }
+
+
+/* حفظ بندبندی متن کامل دعاها در نمایش عربی و ترجمه */
+#duaArabic, #duaTranslation { white-space: pre-line; }
