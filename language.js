@@ -147,7 +147,7 @@ function languageSafeRemove(key) {
     "فهرست سوره‌ها": "Surah list",
     "دعاهای کاربردی": "Selected supplications",
     "متن قرآن و قرائت قاریان": "Quran text and recitations",
-    "متن و قرائت دعاها": "Supplication text and recitations",
+    "متن دعاها و صوت موارد دارای پیوند": "Prayer texts and audio where links are available",
     "فهرست زیارت‌ها": "Ziyarat list",
     "متن و قرائت زیارت‌ها": "Ziyarat text and recitations",
     "دعاهای صوتی": "Audio supplications",
