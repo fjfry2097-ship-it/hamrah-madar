@@ -163,6 +163,7 @@
     // دکمه نصب فقط در مرورگرهایی نمایش داده می‌شود که نصب مستقیم را پشتیبانی کنند.
     let deferredInstallPrompt = null;
     const installButton = document.createElement("button");
+    installButton.id = "installApp";
     installButton.type = "button";
     installButton.className = "hero-action hero-action-secondary";
     installButton.textContent = "نصب همراه مادر";
