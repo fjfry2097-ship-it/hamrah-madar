@@ -337,10 +337,8 @@ async function loadSurah() {
       const targetIndex = target.ayah - 1;
       const targetElement = surahText.querySelector(`[data-index="${targetIndex}"]`);
       if (targetElement) {
-        window.setTimeout(() => targetElement.scrollIntoView({
-          behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
-          block: "center"
-        }), 80);
+        currentIndex = targetIndex;
+        highlightAyah();
       }
       window.hamrahTargetAyah = null;
     }
@@ -422,6 +420,103 @@ if (ayahJumpInput) {
     }
   });
 }
+
+// نشانک‌های آیات؛ ذخیره محلی روی همین دستگاه
+const ayahBookmarksKey = "hamrah-madar-quran-bookmarks";
+const saveAyahBookmarkButton = $("saveAyahBookmark");
+const ayahBookmarksList = $("ayahBookmarks");
+const bookmarkStatus = $("bookmarkStatus");
+let ayahBookmarks = [];
+
+function readAyahBookmarks() {
+  try {
+    const saved = JSON.parse(appSafeGet(ayahBookmarksKey) || "[]");
+    ayahBookmarks = Array.isArray(saved) ? saved.filter(item =>
+      item && /^\\d+$/.test(String(item.surah)) &&
+      Number.isInteger(Number(item.ayah)) && Number(item.ayah) > 0
+    ) : [];
+  } catch (_) {
+    ayahBookmarks = [];
+  }
+}
+
+function renderAyahBookmarks() {
+  if (!ayahBookmarksList) return;
+  ayahBookmarksList.replaceChildren();
+  if (!ayahBookmarks.length) {
+    const empty = document.createElement("p");
+    empty.className = "bookmark-empty";
+    empty.textContent = "هنوز آیه‌ای ذخیره نکرده‌ای.";
+    ayahBookmarksList.appendChild(empty);
+    return;
+  }
+
+  ayahBookmarks.forEach(item => {
+    const card = document.createElement("div");
+    card.className = "ayah-bookmark-item";
+    const open = document.createElement("button");
+    open.type = "button";
+    open.className = "bookmark-open";
+    open.textContent = `${item.name}؛ آیه ${item.ayah}`;
+    open.addEventListener("click", () => {
+      if (!surahSelect) return;
+      surahSelect.value = String(item.surah);
+      if (surahSelect.value !== String(item.surah)) return;
+      window.hamrahTargetAyah = { surah: String(item.surah), ayah: Number(item.ayah) };
+      loadSurah();
+      $("quran")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "bookmark-remove";
+    remove.textContent = "حذف";
+    remove.setAttribute("aria-label", `حذف نشانک ${item.name} آیه ${item.ayah}`);
+    remove.addEventListener("click", () => {
+      ayahBookmarks = ayahBookmarks.filter(saved =>
+        !(String(saved.surah) === String(item.surah) && Number(saved.ayah) === Number(item.ayah))
+      );
+      persistAyahBookmarks("نشانک حذف شد.");
+    });
+    card.append(open, remove);
+    ayahBookmarksList.appendChild(card);
+  });
+}
+
+function persistAyahBookmarks(message) {
+  if (!appSafeSet(ayahBookmarksKey, JSON.stringify(ayahBookmarks))) {
+    if (bookmarkStatus) bookmarkStatus.textContent = "ذخیره‌سازی در این مرورگر در دسترس نیست.";
+    return false;
+  }
+  if (bookmarkStatus) bookmarkStatus.textContent = message;
+  renderAyahBookmarks();
+  return true;
+}
+
+if (saveAyahBookmarkButton) {
+  saveAyahBookmarkButton.addEventListener("click", () => {
+    if (!ayahs.length || loading) {
+      if (bookmarkStatus) bookmarkStatus.textContent = "ابتدا یک سوره را بارگذاری و آیه‌ای را انتخاب کن.";
+      return;
+    }
+    const ayah = ayahs[currentIndex];
+    const surahId = String(surahSelect?.value || "");
+    const surahName = quranSurahCatalog.find(([id]) => id === surahId)?.[1] || `سوره ${surahId}`;
+    if (ayahBookmarks.some(item => String(item.surah) === surahId && Number(item.ayah) === Number(ayah.numberInSurah))) {
+      if (bookmarkStatus) bookmarkStatus.textContent = "این آیه قبلاً ذخیره شده است.";
+      return;
+    }
+    ayahBookmarks.unshift({
+      surah: surahId,
+      name: surahName,
+      ayah: Number(ayah.numberInSurah),
+      text: ayah.text
+    });
+    persistAyahBookmarks("آیه به نشانک‌ها اضافه شد.");
+  });
+}
+
+readAyahBookmarks();
+renderAyahBookmarks();
 
 // -------------------------
 // نمایش آیه جاری
