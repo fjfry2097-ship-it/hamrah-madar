@@ -13,6 +13,7 @@ function unique(values) {
 }
 
 const html = read("index.html");
+const css = read("style.css");
 const app = read("app.js");
 const dua = read("dua.js");
 const duaSourcesDoc = read("docs/dua-sources.md");
