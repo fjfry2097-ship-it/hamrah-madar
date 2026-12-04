@@ -1591,3 +1591,18 @@ body.english-ui .month-card summary { text-align: left; }
 .cheleh-choice small { color:#607966; font-size:13px; line-height:1.8; }
 .cheleh-choice.active { border:2px solid #5b9871; background:#e2f0e4; box-shadow:0 4px 14px rgba(55,111,80,.12); }
 #chelehCounter[hidden] { display:none !important; }
+
+
+/* سبز علفی تازه و روشن برای نوار بالای برنامه */
+.hero {
+  background:
+    radial-gradient(circle at 14% 18%, #ffffff38 0 2px, transparent 3px),
+    radial-gradient(circle at 86% 68%, #ffffff30 0 3px, transparent 4px),
+    linear-gradient(145deg, #5f9f32 0%, #79b83f 52%, #a1cf62 100%);
+  box-shadow: 0 10px 26px #5f9f3226;
+  border-bottom: 1px solid #c8dfa9;
+}
+.hero .logo { color: #5f9635; }
+.hero h1 { color: #fffef4; }
+.hero-invocation, .hero .hero-subtitle, .hero-promise, .hero .hero-footnote { color: #fbfff4; }
+.hero .hero-footnote, .install-hint { color: #f0f9e5; }
