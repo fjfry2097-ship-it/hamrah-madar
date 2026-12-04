@@ -183,7 +183,7 @@ function showDua() {
     duaAudio.src = item.audio;
     duaAudio.load();
     duaAudio.hidden = false;
-    retryDuaAudio.hidden = false;
+    retryDuaAudio.hidden = true;
   } else {
     duaAudio.pause();
     duaAudio.removeAttribute("src");
@@ -245,6 +245,7 @@ ${item.translation}`;
 retryDuaAudio.addEventListener("click", async () => {
   const item = duaItems[duaSelect.value];
   if (!item || !item.audio) return;
+  retryDuaAudio.hidden = true;
   duaStatus.textContent = "دوباره در حال دریافت فایل صوتی...";
   duaAudio.pause();
   duaAudio.src = item.audio;
@@ -252,12 +253,14 @@ retryDuaAudio.addEventListener("click", async () => {
   try {
     await duaAudio.play();
   } catch (error) {
+    retryDuaAudio.hidden = false;
     duaStatus.textContent = "پخش خودکار انجام نشد؛ پس از آماده‌شدن فایل، دکمه پخش را بزن.";
   }
 });
 
 duaAudio.addEventListener("error", () => {
   if (!duaAudio.currentSrc && !duaAudio.src) return;
+  retryDuaAudio.hidden = false;
   duaStatus.textContent = "دریافت این فایل صوتی موفق نبود؛ می‌توانی دوباره تلاش کنی یا متن دعا را از پیوند منبع بخوانی.";
 });
 
@@ -269,11 +272,13 @@ duaAudio.addEventListener("loadstart", () => {
 
 duaAudio.addEventListener("canplay", () => {
   if (duaItems[duaSelect.value]?.audio) {
+    retryDuaAudio.hidden = true;
     duaStatus.textContent = "قرائت آماده است؛ هر زمان خواستی پخش کن.";
   }
 });
 
 duaAudio.addEventListener("playing", () => {
+  retryDuaAudio.hidden = true;
   duaStatus.textContent = "در حال پخش قرائت دلنشین دعا...";
 });
 
