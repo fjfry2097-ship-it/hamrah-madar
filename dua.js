@@ -109,19 +109,23 @@ section.innerHTML = `
 
   <label for="duaSelect">دعایی را که دلت می‌خواهد همراهت باشد انتخاب کن</label>
   <select id="duaSelect">
-    <option value="kumayl">دعای کمیل</option>
-    <option value="tawassul">دعای توسل</option>
-    <option value="nudba">دعای ندبه</option>
-    <option value="waritha">زیارت وارث</option>
-    <option value="ahd">دعای عهد</option>
-    <option value="faraj">دعای فرج (الهی عظم البلاء)</option>
-    <option value="salamati">دعای سلامتی امام زمان (اللهم کن لولیک)</option>
-    <option value="sahifa7">دعای هفتم صحیفه سجادیه</option>
-    <option value="mashlul">دعای مشلول</option>
-    <option value="ashura">زیارت عاشورا</option>
-    <option value="aminullah">زیارت امین‌الله</option>
-    <option value="alyasin">زیارت آل‌یاسین</option>
-    <option value="jamiakabira">زیارت جامعه کبیره</option>
+    <optgroup label="دعاها">
+      <option value="kumayl">دعای کمیل</option>
+      <option value="tawassul">دعای توسل</option>
+      <option value="nudba">دعای ندبه</option>
+      <option value="ahd">دعای عهد</option>
+      <option value="faraj">دعای فرج (الهی عظم البلاء)</option>
+      <option value="salamati">دعای سلامتی امام زمان (اللهم کن لولیک)</option>
+      <option value="sahifa7">دعای هفتم صحیفه سجادیه</option>
+      <option value="mashlul">دعای مشلول</option>
+    </optgroup>
+    <optgroup label="زیارت‌ها">
+      <option value="waritha">زیارت وارث</option>
+      <option value="ashura">زیارت عاشورا</option>
+      <option value="aminullah">زیارت امین‌الله</option>
+      <option value="alyasin">زیارت آل‌یاسین</option>
+      <option value="jamiakabira">زیارت جامعه کبیره</option>
+    </optgroup>
   </select>
 
   <h3 id="duaTitle" class="dua-title"></h3>
