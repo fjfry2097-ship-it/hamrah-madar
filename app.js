@@ -920,4 +920,141 @@ window.addEventListener("pagehide", () => {
 });
 window.addEventListener("focus", renderDays);
 
+// دفترچه شخصی مادرانه؛ یادداشت‌ها فقط در حافظه محلی همین دستگاه ذخیره می‌شوند.
+(() => {
+  const diaryKey = "hamrah-madar-mother-diary";
+  const form = $("diaryForm");
+  const dateInput = $("diaryDate");
+  const titleInput = $("diaryTitle");
+  const textInput = $("diaryText");
+  const entriesBox = $("diaryEntries");
+  const status = $("diaryStatus");
+  const countLabel = $("diaryCount");
+  const saveButton = $("diarySave");
+  const cancelButton = $("diaryCancel");
+  if (!form || !dateInput || !textInput || !entriesBox) return;
+
+  let entries = [];
+  let editingId = null;
+  const isEnglish = () => document.documentElement.lang === "en";
+  const tr = (fa, en) => isEnglish() ? en : fa;
+  const today = () => {
+    const now = new Date();
+    return `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,"0")}-${String(now.getDate()).padStart(2,"0")}`;
+  };
+
+  try {
+    const saved = JSON.parse(appSafeGet(diaryKey) || "[]");
+    entries = Array.isArray(saved) ? saved.filter(item =>
+      item && Number.isFinite(Number(item.id)) &&
+      typeof item.date === "string" && typeof item.text === "string"
+    ) : [];
+  } catch (_) { entries = []; }
+
+  function saveEntries(message) {
+    if (!appSafeSet(diaryKey, JSON.stringify(entries))) {
+      if (status) status.textContent = tr("ذخیره‌سازی در این مرورگر در دسترس نیست.", "Saving is unavailable in this browser.");
+      return false;
+    }
+    if (status) status.textContent = message;
+    renderEntries();
+    return true;
+  }
+
+  function resetForm() {
+    editingId = null;
+    form.reset();
+    dateInput.value = today();
+    if (saveButton) saveButton.textContent = tr("ذخیره خاطره", "Save memory");
+    if (cancelButton) cancelButton.hidden = true;
+  }
+
+  function renderEntries() {
+    entriesBox.replaceChildren();
+    const sorted = [...entries].sort((a,b) => b.date.localeCompare(a.date) || Number(b.id)-Number(a.id));
+    if (countLabel) countLabel.textContent = tr(`${entries.length} خاطره`, `${entries.length} memories`);
+    if (!sorted.length) {
+      const empty = document.createElement("p");
+      empty.className = "diary-empty";
+      empty.textContent = tr("هنوز خاطره‌ای ثبت نکرده‌ای. هر وقت دلت خواست، اولین یادگاری‌ات را بنویس.", "No memories yet. Whenever you feel ready, write your first keepsake.");
+      entriesBox.appendChild(empty);
+      return;
+    }
+    sorted.forEach(entry => {
+      const card = document.createElement("article");
+      card.className = "diary-entry";
+      const heading = document.createElement("div");
+      heading.className = "diary-entry-heading";
+      const title = document.createElement("h4");
+      title.textContent = entry.title || tr("یک لحظه از روزهای من", "A moment from my days");
+      const date = document.createElement("time");
+      date.dateTime = entry.date;
+      const parsed = new Date(entry.date + "T12:00:00");
+      date.textContent = Number.isNaN(parsed.getTime()) ? entry.date : parsed.toLocaleDateString(isEnglish() ? "en-US" : "fa-IR");
+      heading.append(title, date);
+      const body = document.createElement("p");
+      body.className = "diary-entry-text";
+      body.textContent = entry.text;
+      const actions = document.createElement("div");
+      actions.className = "diary-entry-actions";
+      const edit = document.createElement("button");
+      edit.type = "button";
+      edit.textContent = tr("ویرایش", "Edit");
+      edit.addEventListener("click", () => {
+        editingId = Number(entry.id);
+        dateInput.value = entry.date;
+        titleInput.value = entry.title || "";
+        textInput.value = entry.text;
+        saveButton.textContent = tr("ذخیره تغییرات", "Save changes");
+        cancelButton.hidden = false;
+        form.scrollIntoView({ behavior: "smooth", block: "center" });
+        textInput.focus();
+      });
+      const remove = document.createElement("button");
+      remove.type = "button";
+      remove.className = "diary-delete";
+      remove.textContent = tr("حذف", "Delete");
+      remove.addEventListener("click", () => {
+        if (!window.confirm(tr("این خاطره حذف شود؟", "Delete this memory?"))) return;
+        const previous = entries;
+        entries = entries.filter(item => Number(item.id) !== Number(entry.id));
+        if (saveEntries(tr("خاطره حذف شد.", "Memory deleted.")) && editingId === Number(entry.id)) resetForm();
+        else if (!entriesBox.childElementCount) entries = previous;
+      });
+      actions.append(edit, remove);
+      card.append(heading, body, actions);
+      entriesBox.appendChild(card);
+    });
+  }
+
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    const textValue = textInput.value.trim();
+    if (!dateInput.value || !textValue) {
+      if (status) status.textContent = tr("لطفاً تاریخ و متن خاطره را وارد کن.", "Please enter a date and memory.");
+      return;
+    }
+    if (editingId !== null) {
+      const target = entries.find(item => Number(item.id) === editingId);
+      if (!target) { resetForm(); return; }
+      target.date = dateInput.value;
+      target.title = titleInput.value.trim();
+      target.text = textValue;
+      if (saveEntries(tr("خاطره ویرایش و ذخیره شد.", "Memory updated and saved."))) resetForm();
+      return;
+    }
+    entries.push({ id: Date.now(), date: dateInput.value, title: titleInput.value.trim(), text: textValue });
+    if (saveEntries(tr("خاطره‌ات با موفقیت ذخیره شد.", "Your memory was saved."))) resetForm();
+  });
+
+  if (cancelButton) cancelButton.addEventListener("click", () => {
+    resetForm();
+    if (status) status.textContent = tr("ویرایش لغو شد.", "Editing cancelled.");
+  });
+
+  dateInput.value = today();
+  renderEntries();
+  document.addEventListener("languagechange", renderEntries);
+})();
+ 
 loadSurah();
