@@ -1575,3 +1575,10 @@ body.english-ui .month-card summary { text-align: left; }
 @media (max-width: 420px) {
   .month-guide-list { grid-template-columns: 1fr; }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .calm-breath.breathing-active {
+    animation: none !important;
+    transform: none !important;
+  }
+}
