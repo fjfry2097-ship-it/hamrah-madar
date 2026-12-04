@@ -1483,3 +1483,22 @@ body .library-screen .calm-dhikr {
 #cheleh .progress div { background: linear-gradient(90deg, #9bc6a0, #5c936d); }
 .tile b, .tile span, .main-nav a, .bottom-nav a,
 .library-bottom button { color: #376f50; }
+
+/* اصلاح نهایی: حذف سبز تیره از سطوح اصلی و دکمه‌ها */
+.hero {
+  background: linear-gradient(145deg, #83ad8d 0%, #a8c9a7 55%, #c4d9b8 100%) !important;
+  box-shadow: 0 8px 22px #547b5c18 !important;
+}
+.hero-action-primary,
+.hero-action,
+#duas .calm-start, #quran .player-controls button,
+#cheleh button, #quran #retrySurah,
+body .library-screen .library-back,
+body .library-screen .mother-prayer-copy,
+body .library-screen .calm-start {
+  background: linear-gradient(135deg, #91b99a, #6f9d7b) !important;
+  border-color: #c9dec9 !important;
+}
+.library-bottom button[aria-current="page"] {
+  background: #8eaf91 !important;
+}
