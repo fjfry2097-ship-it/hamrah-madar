@@ -33,6 +33,23 @@ if (scriptPositions.some(position => position < 0) || !scriptPositions.every((po
   fail("Core scripts are missing or loaded in the wrong order");
 }
 
+if (!html.includes('id="retrySurah"') || !app.includes("retrySurah.addEventListener")) {
+  fail("Quran retry control is not connected");
+}
+if (!html.includes("beforeinstallprompt") || !html.includes('id="installApp"')) {
+  // The install button is created dynamically; the event listener is the required hook.
+  if (!html.includes("beforeinstallprompt") || !html.includes('installButton.type = "button"')) {
+    fail("Native PWA installation prompt is missing");
+  }
+}
+if (!app.includes('arabicText.lang = "ar"')) fail("Quran verses are missing Arabic language metadata");
+if (!library.includes("function filterItems(query)") || !language.includes("window.translateAppText")) {
+  fail("Bilingual library search is not connected");
+}
+for (const label of ["نصب همراه مادر", "تلاش دوباره برای دریافت سوره", "ناوبری اصلی همراه مادر"]) {
+  if (!language.includes(JSON.stringify(label))) fail("Missing translation for: " + label);
+}
+
 const surahStart = library.indexOf("const surahs = [");
 const surahEnd = library.indexOf("];", surahStart);
 const surahBlock = surahStart >= 0 && surahEnd >= 0 ? library.slice(surahStart, surahEnd) : "";
