@@ -33,6 +33,11 @@ if (!mobileCss.includes("min-height: 44px") || !mobileCss.includes("font-size: 1
 if (!sw.includes('hamrah-madar-v104')) fail("Service worker cache version was not refreshed for mobile changes");
 if (!app.includes('if (document.hidden)') || !app.includes('audio.pause();')) fail("Quran audio must pause when the app is backgrounded");
 if (!dua.includes('document.addEventListener("visibilitychange"') || !dua.includes("duaAudio.pause();")) fail("Dua recitation must pause when the app is backgrounded");
+if (!dua.includes("function isCurrentDuaAudio()") ||
+    !dua.includes("duaAudio.currentSrc === new URL(item.audio, document.baseURI).href") ||
+    !dua.includes('error?.name === "AbortError"')) {
+  fail("Dua audio events must ignore stale sources and aborted playback requests");
+}
 if (!html.includes('id="connectionStatus"') || !html.includes('addEventListener("offline", updateConnectionStatus)') ||
     !html.includes('addEventListener("online", updateConnectionStatus)') ||
     !html.includes("navigator.onLine")) {
