@@ -42,6 +42,21 @@ let playbackRequestId = 0;
 
 function showStatus(message) {
   if (status) status.textContent = message;
+  updatePlaybackControls();
+}
+
+// وضعیت دکمه‌ها همیشه با وضعیت واقعی صوت و آیات هماهنگ می‌ماند.
+function updatePlaybackControls() {
+  if (playButton) {
+    const hasAudio = audio && audio.hasAttribute("src");
+    const isPlaying = audio && !audio.paused;
+    playButton.textContent = isPlaying ? "توقف قرائت" : (hasAudio ? "ادامه قرائت" : "پخش قرآن");
+    playButton.setAttribute("aria-label", isPlaying ? "توقف قرائت قرآن" : (hasAudio ? "ادامه قرائت قرآن" : "پخش قرائت قرآن"));
+    playButton.setAttribute("aria-pressed", isPlaying ? "true" : "false");
+    playButton.disabled = loading || !ayahs.length && !surahSelect?.value;
+  }
+  if (previousButton) previousButton.disabled = loading || !ayahs.length || currentIndex <= 0;
+  if (nextButton) nextButton.disabled = loading || !ayahs.length || currentIndex >= ayahs.length - 1;
 }
 
 function setupReciters() {
@@ -506,6 +521,7 @@ document.addEventListener("hamrah:sectionchange", () => {
 // -------------------------
 
 setupReciters();
+updatePlaybackControls();
 renderDays();
 
 // اگر برنامه هنگام نیمه‌شب باز مانده باشد، وضعیت ثبت روز تازه شود.
