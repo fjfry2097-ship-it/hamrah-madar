@@ -49,7 +49,8 @@ self.addEventListener("fetch", (event) => {
         // پاسخ پس از ثبت موفق در کش برگردانده می‌شود تا ذخیره‌سازی نیمه‌کاره نماند.
         return caches.open(CACHE)
           .then((cache) => cache.put(request, copy))
-          .then(() => response);
+          .then(() => response)
+          .catch(() => response);
       })
       .catch(() => caches.match(request).then((cached) =>
         cached || (request.mode === "navigate" ? caches.match("./index.html") : undefined)
