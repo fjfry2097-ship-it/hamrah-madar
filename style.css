@@ -1682,3 +1682,14 @@ body.english-ui .month-card summary { text-align: left; }
 .noor-verse:focus-visible { outline: 3px solid #8dbb5c; outline-offset: 3px; }
 .noor-note { color: #718067; font-size: .88rem; line-height: 1.9; }
 body.english-ui #noorShield { direction: ltr; }
+
+
+/* دسترس‌پذیری و تمرکز روشن در متن قرآن */
+.ayah:focus-visible {
+  outline: 2px solid #82a95e;
+  outline-offset: 3px;
+  border-radius: 9px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ayah { transition: none; }
+}
