@@ -23,6 +23,7 @@ const deployWorkflow = read(".github/workflows/static.yml");
 
 const htmlIds = [...html.matchAll(/\bid=["']([^"']+)["']/g)].map(match => match[1]);
 if (!unique(htmlIds)) fail("Duplicate id attributes in index.html");
+if (!html.includes('<nav class="main-nav" aria-label="ناوبری اصلی همراه مادر">')) fail("Main navigation is missing its accessible label");
 
 const appIds = [...app.matchAll(/\$\(["']([^"']+)["']\)/g)].map(match => match[1]);
 const missingAppIds = [...new Set(appIds.filter(id => !htmlIds.includes(id)))];
