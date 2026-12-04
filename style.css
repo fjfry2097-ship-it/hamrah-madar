@@ -2205,3 +2205,45 @@ body.english-ui .diary-entry-heading, body.english-ui .diary-entries-heading { t
   border-color: #d7edc1 !important;
   color: #315b27 !important;
 }
+
+
+/* پرداخت نهایی هماهنگی رنگ در اجزای پرتکرار برنامه */
+:root {
+  --green: #79b83f;
+  --deep: #315b27;
+  --pale: #e8f3df;
+  --cream: #f7faf3;
+  --ink: #2d3d29;
+  --muted: #63765b;
+  --line: #dce9d2;
+}
+.top { background: #fbfef8; border-color: var(--line); }
+.top h1, .section h2, .panel h2, .dua-title { color: var(--deep); }
+.brand-mark, .control, .player-controls button,
+#markDay, #resetDays, .main-nav a {
+  background: var(--pale);
+  color: var(--deep);
+}
+.tile, .panel, .section, .diary-entry, .month-detail-panel {
+  border-color: var(--line);
+}
+.tile span, .counter strong { color: var(--green); }
+.play, .primary, #playQuran, #markDay {
+  background: var(--green);
+  color: #fff;
+}
+.bottom-nav, .library-bottom { border-color: var(--line); }
+.bottom-nav a, .library-bottom button { color: var(--deep); }
+.bottom-nav a[aria-current="page"],
+.library-bottom button[aria-current="page"] {
+  color: #4f842c;
+  font-weight: 700;
+}
+select, input, textarea { accent-color: var(--green); }
+:focus-visible {
+  outline-color: #79b83f;
+}
+@media (prefers-color-scheme: dark) {
+  /* برنامه عمداً با پالت روشن و آرام طراحی شده است؛ از رنگ‌بندی ناخواسته سیستم جلوگیری می‌شود. */
+  :root { color-scheme: light; }
+}
