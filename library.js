@@ -687,7 +687,7 @@ function readMonthNotes() {
     if (quranAudio && !quranAudio.paused) quranAudio.pause();
     if (duaAudio && !duaAudio.paused) duaAudio.pause();
 
-    [home, list, quran, duas, cheleh, months, calm, pregnancyQuran, heartNotes, motherWhispers, motherPrayer].forEach(section => {
+    [home, list, quran, duas, cheleh, months, calm, pregnancyQuran, heartNotes, motherWhispers, motherPrayer, noorShield].forEach(section => {
       if (section) {
         section.classList.add("library-hidden");
       }
@@ -1249,7 +1249,7 @@ function readMonthNotes() {
       </div>
       <p class="noor-intro">هر بخش را که دوست داری انتخاب کن. متن و قرائت از بخش قرآن برنامه باز می‌شود.</p>
       <div class="noor-verse-list">
-        <button type="button" class="noor-verse" data-surah="2">
+        <button type="button" class="noor-verse" data-surah="2" data-ayah="255">
           <strong>آیت‌الکرسی</strong>
           <span>سوره بقره، آیه ۲۵۵</span>
           <small>پس از بازشدن سوره بقره، به آیه ۲۵۵ برو.</small>
@@ -1274,6 +1274,8 @@ function readMonthNotes() {
       button.addEventListener("click", () => {
         const id = button.dataset.surah;
         const title = surahs.find(item => item[0] === id)?.[1] || "قرآن";
+        const targetAyah = Number(button.dataset.ayah || 0);
+        if (targetAyah > 0) window.hamrahTargetAyah = { surah: id, ayah: targetAyah };
         openReader({ id, title, type: "quran" });
       });
     });
