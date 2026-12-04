@@ -5,8 +5,8 @@
   "dir": "rtl",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#fbfaf6",
-  "theme_color": "#557b68",
+  "background_color": "#edf7ef",
+  "theme_color": "#245c40",
   "description": "همراهی آرام در دوران بارداری با قرآن، دعا، زیارت، تنفس آرام و یادداشت‌های مادرانه.",
   "icons": [
     {
