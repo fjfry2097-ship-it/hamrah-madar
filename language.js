@@ -483,6 +483,7 @@ function languageSafeRemove(key) {
     document.documentElement.lang = language;
     document.documentElement.dir = language === "en" ? "ltr" : "rtl";
     document.body.classList.toggle("english-ui", language === "en");
+    translateElement(document.head);
     translateElement(document.body);
     const toggle = document.getElementById("languageToggle");
     if (toggle) toggle.textContent = language === "en" ? "فارسی" : "English";
