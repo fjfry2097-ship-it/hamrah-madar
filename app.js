@@ -135,6 +135,21 @@ async function loadSurah() {
     });
 
     if (retrySurah) retrySurah.hidden = true;
+
+    // در صورت ورود از مجموعه آیات، پس از بارگذاری به آیه درخواستی برو.
+    const target = window.hamrahTargetAyah;
+    if (target && target.surah === surahNumber) {
+      const targetIndex = target.ayah - 1;
+      const targetElement = surahText.querySelector(`[data-index="${targetIndex}"]`);
+      if (targetElement) {
+        window.setTimeout(() => targetElement.scrollIntoView({
+          behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+          block: "center"
+        }), 80);
+      }
+      window.hamrahTargetAyah = null;
+    }
+
     showStatus(
       `سوره بارگذاری شد؛ ${ayahs.length} آیه`
     );
