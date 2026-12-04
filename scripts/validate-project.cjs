@@ -53,7 +53,7 @@ if (unmatchedOptions.length || unmatchedData.length) {
   fail("Prayer data and selector do not match; missing data: " + unmatchedOptions.join(", ") + "; missing options: " + unmatchedData.join(", "));
 }
 for (const id of duaIds) {
-  const match = duaBlock.match(new RegExp("  " + id + ": \\{([\\s\\S]*?)\\n  \\},"));
+  const match = duaBlock.match(new RegExp("  " + id + ": \\{([\\s\\S]*?)\\n  \\},?"));
   const body = match?.[1] || "";
   for (const field of ["title", "audio", "arabic", "translation", "source"]) {
     if (!new RegExp("\\b" + field + ":").test(body)) fail("Prayer " + id + " is missing field " + field);
