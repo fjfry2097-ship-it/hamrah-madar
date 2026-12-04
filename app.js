@@ -448,7 +448,10 @@ if (markDay) {
 
 if (resetDays) {
   resetDays.addEventListener("click", () => {
-    if (confirm("شمارنده چله از ابتدا شروع شود؟")) {
+    const confirmText = window.translateAppText
+      ? window.translateAppText("شمارنده چله از ابتدا شروع شود؟")
+      : "شمارنده چله از ابتدا شروع شود؟";
+    if (confirm(confirmText)) {
       const datesSaved = appSafeSet(datesKey, "[]");
       const daysSaved = datesSaved && appSafeSet(key, "0");
       if (!daysSaved) {
