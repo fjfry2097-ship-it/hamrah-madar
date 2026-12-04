@@ -601,7 +601,7 @@ function languageSafeRemove(key) {
   const reverse = Object.fromEntries(
     Object.entries(translations).map(([fa, en]) => [en, fa])
   );
-  let language = languageSafeGet("hamrah-madar-language") || "fa";
+  let language = languageSafeGet("hamrah-madar-language") === "en" ? "en" : "fa";
   let translating = false;
 
 
@@ -683,32 +683,51 @@ function languageSafeRemove(key) {
     });
   }
 
+  function setLanguage(nextLanguage) {
+    language = nextLanguage === "en" ? "en" : "fa";
+    languageSafeSet("hamrah-madar-language", language);
+    applyLanguage();
+  }
+
+  window.setHamrahLanguage = setLanguage;
+
   function applyLanguage() {
     translating = true;
-    document.documentElement.lang = language;
-    document.documentElement.dir = language === "en" ? "ltr" : "rtl";
-    document.body.classList.toggle("english-ui", language === "en");
-    translateElement(document.head);
-    translateElement(document.body);
-    const toggle = document.getElementById("languageToggle");
-    if (toggle) toggle.textContent = language === "en" ? "فارسی" : "English";
-    formatLocalizedNumbers();
-    translating = false;
+    try {
+      document.documentElement.lang = language;
+      document.documentElement.dir = language === "en" ? "ltr" : "rtl";
+      document.body.classList.toggle("english-ui", language === "en");
+      translateElement(document.head);
+      translateElement(document.body);
+      const toggle = document.getElementById("languageToggle");
+      if (toggle) {
+        toggle.textContent = language === "en" ? "فارسی" : "English";
+        toggle.setAttribute("aria-label", language === "en" ? "Switch language to Persian" : "Switch language to English");
+        toggle.setAttribute("aria-pressed", language === "en" ? "true" : "false");
+      }
+      formatLocalizedNumbers();
+      document.dispatchEvent(new CustomEvent("languagechange", { detail: { language } }));
+    } finally {
+      translating = false;
+    }
   }
 
   function installToggle() {
-    if (document.getElementById("languageToggle")) return;
-    const button = document.createElement("button");
-    button.id = "languageToggle";
-    button.type = "button";
-    button.className = "language-toggle";
-    button.addEventListener("click", () => {
-      language = language === "fa" ? "en" : "fa";
-      languageSafeSet("hamrah-madar-language", language);
-      applyLanguage();
-    });
-    const hero = document.querySelector(".hero");
-    (hero || document.body).appendChild(button);
+    let button = document.getElementById("languageToggle");
+    if (!button) {
+      button = document.createElement("button");
+      button.id = "languageToggle";
+      button.type = "button";
+      button.className = "language-toggle";
+      const hero = document.querySelector(".hero");
+      (hero || document.body).appendChild(button);
+    }
+    if (button.dataset.languageToggleReady !== "true") {
+      button.addEventListener("click", () => {
+        setLanguage(language === "fa" ? "en" : "fa");
+      });
+      button.dataset.languageToggleReady = "true";
+    }
     applyLanguage();
   }
 

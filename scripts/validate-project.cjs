@@ -25,6 +25,16 @@ const deployWorkflow = read(".github/workflows/static.yml");
 const htmlIds = [...html.matchAll(/\bid=["']([^"']+)["']/g)].map(match => match[1]);
 if (!unique(htmlIds)) fail("Duplicate id attributes in index.html");
 if (!html.includes('<nav class="main-nav" aria-label="ناوبری اصلی همراه مادر">')) fail("Main navigation is missing its accessible label");
+if (!html.includes('id="languageToggle"') || !language.includes('window.setHamrahLanguage = setLanguage') ||
+    !language.includes('button.dataset.languageToggleReady !== "true"') ||
+    !language.includes('document.dispatchEvent(new CustomEvent("languagechange"')) {
+  fail("The bilingual language switch must be present, initialized once, and notify app sections");
+}
+if (!language.includes('languageSafeGet("hamrah-madar-language") === "en" ? "en" : "fa"') ||
+    !language.includes('document.documentElement.lang = language') ||
+    !language.includes('document.documentElement.dir = language === "en" ? "ltr" : "rtl"')) {
+  fail("The selected language must load consistently and update document language and direction");
+}
 if (!html.includes('name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"')) fail("Mobile viewport must support safe-area insets");
 const mobileCss = read("style.css");
 if (!mobileCss.includes("min-height: 44px") || !mobileCss.includes("font-size: 16px") ||
