@@ -395,6 +395,7 @@ function languageSafeRemove(key) {
     "پخش قرائت قرآن": "Play Quran recitation",
     "نصب همراه مادر": "Install Mother's Companion",
     "تلاش دوباره برای دریافت سوره": "Retry loading the surah",
+    "ناوبری اصلی همراه مادر": "Mother's Companion main navigation",
     "خدایا، از تو درخواست می‌کنم به رحمتت که همه چیز را فراگرفته است.": "O Allah, I ask You by Your mercy, which encompasses all things.",
     "خدایا، از تو درخواست می‌کنم و به‌سوی تو روی می‌آورم به‌وسیله پیامبرت، پیامبر رحمت.": "O Allah, I ask You and turn to You through Your Prophet, the Prophet of mercy.",
     "ستایش مخصوص خداوند، پروردگار جهانیان است و درود خدا بر سرور ما محمد.": "Praise belongs to Allah, Lord of the worlds, and may Allah bless our master Muhammad.",
