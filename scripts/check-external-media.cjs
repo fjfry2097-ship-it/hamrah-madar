@@ -19,24 +19,31 @@ if (!sources.length || !audio.length) {
 }
 
 async function probe(url, method, headers = {}) {
-  try {
-    const response = await fetch(url, {
-      method,
-      headers,
-      redirect: "follow",
-      signal: AbortSignal.timeout(15000)
-    });
-    const result = {
-      ok: response.ok,
-      status: response.status,
-      type: (response.headers.get("content-type") || "").split(";")[0].toLowerCase(),
-      finalUrl: response.url
-    };
-    if (response.body) await response.body.cancel().catch(() => {});
-    return result;
-  } catch (error) {
-    return { ok: false, error: error.name + ": " + error.message };
+  let lastError;
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    try {
+      const response = await fetch(url, {
+        method,
+        headers,
+        redirect: "follow",
+        signal: AbortSignal.timeout(30000)
+      });
+      const result = {
+        ok: response.ok,
+        status: response.status,
+        type: (response.headers.get("content-type") || "").split(";")[0].toLowerCase(),
+        finalUrl: response.url,
+        attempts: attempt
+      };
+      if (response.body) await response.body.cancel().catch(() => {});
+      if (result.ok || response.status < 500) return result;
+      lastError = { ok: false, status: response.status, type: result.type, attempts: attempt };
+    } catch (error) {
+      lastError = { ok: false, error: error.name + ": " + error.message, attempts: attempt };
+    }
+    if (attempt < 3) await new Promise(resolve => setTimeout(resolve, attempt * 1500));
   }
+  return lastError || { ok: false, error: "Unknown request failure" };
 }
 
 async function check(item, kind) {
