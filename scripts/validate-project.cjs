@@ -179,8 +179,8 @@ const duaCategoryIds = [...duaCategory.matchAll(/id:\s*"([a-zA-Z0-9_]+)"/g)].map
 const ziyaratCategoryIds = [...ziyaratCategory.matchAll(/id:\s*"([a-zA-Z0-9_]+)"/g)].map(match => match[1]);
 const missingCatalogData = catalogIds.filter(id => !duaIds.includes(id));
 if (!unique(catalogIds)) fail("Prayer/ziyarat catalog contains duplicate entries");
-if (catalogIds.length !== 13 || duaCategoryIds.length !== 8 || ziyaratCategoryIds.length !== 5) {
-  fail("Prayer/ziyarat catalog must contain 8 duas and 5 ziyarat entries");
+if (catalogIds.length !== 14 || duaCategoryIds.length !== 9 || ziyaratCategoryIds.length !== 5) {
+  fail("Prayer/ziyarat catalog must contain 9 duas and 5 ziyarat entries");
 }
 if (!catalogIds.length || missingCatalogData.length) {
   fail("Prayer/ziyarat catalog entries are missing matching data: " + missingCatalogData.join(", "));
@@ -222,7 +222,7 @@ if (!process.exitCode) {
   console.log("- HTML IDs and app.js selectors");
   console.log("- Core script loading order");
   console.log("- All 114 Quran surahs");
-  console.log("- All 13 prayer/ziyarat catalog entries and source/audio URL formats");
+  console.log("- All 14 prayer/ziyarat catalog entries and source/audio URL formats");
   console.log("- Unique translation keys");
   console.log("- Service worker asset files");
 }
