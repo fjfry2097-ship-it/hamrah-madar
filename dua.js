@@ -40,21 +40,21 @@ const duaItems = {
   },
   aminullah: {
     title: "زیارت امین‌الله",
-    audio: "",
+    audio: "https://files.olgoirani.com/Files/Content/1398/5/1029/amin-allah.mp3",
     arabic: "السَّلَامُ عَلَيْكَ يَا أَمِينَ اللَّهِ فِي أَرْضِهِ وَحُجَّتَهُ عَلَى عِبَادِهِ",
     translation: "سلام بر تو، ای امین خدا در زمین او و حجت او بر بندگانش.",
     source: "https://shaheedmudassir.com/fa/library/aminullah"
   },
   alyasin: {
     title: "زیارت آل‌یاسین",
-    audio: "",
+    audio: "https://tehranloh.ir/wp-content/uploads/2024/03/%D8%B2%DB%8C%D8%A7%D8%B1%D8%AA-%D8%A2%D9%84-%DB%8C%D8%B3-%D8%B9%D9%84%DB%8C-%D9%81%D8%A7%D9%86%DB%8C-.mp3",
     arabic: "سَلَامٌ عَلَىٰ آلْ يَاسِينَ",
     translation: "سلام بر آل‌یاسین.",
     source: "https://shaheedmudassir.com/fa/library/alyasin"
   },
   jamiakabira: {
     title: "زیارت جامعه کبیره",
-    audio: "",
+    audio: "https://setare.com/files/1403/12/08/%D8%AF%D8%A7%D9%86%D9%84%D9%88%D8%AF%D8%B2%DB%8C%D8%A7%D8%B1%D8%AA%D8%AC%D8%A7%D9%85%D8%B9%D9%87%DA%A9%D8%A8%DB%8C%D8%B1%D9%87%D8%A8%D8%A7%D8%B5%D8%AF%D8%A7%DB%8C%D8%B9%D9%84%DB%8C%D9%81%D8%A7%D9%86%DB%8C.mp3",
     arabic: "السَّلَامُ عَلَيْكُمْ يَا أَهْلَ بَيْتِ النُّبُوَّةِ وَمَوْضِعَ الرِّسَالَةِ",
     translation: "سلام بر شما ای خاندان نبوت و جایگاه رسالت.",
     source: "https://shaheedmudassir.com/fa/library/jamia"
@@ -78,7 +78,7 @@ const duaItems = {
     audio: "",
     arabic: "اللّٰهُمَّ كُنْ لِوَلِيِّكَ الْحُجَّةِ بْنِ الْحَسَنِ صَلَوَاتُكَ عَلَيْهِ وَعَلَى آبَائِهِ، فِي هَذِهِ السَّاعَةِ وَفِي كُلِّ سَاعَةٍ، وَلِيًّا وَحَافِظًا وَقَائِدًا وَنَاصِرًا وَدَلِيلًا وَعَيْنًا، حَتَّى تُسْكِنَهُ أَرْضَكَ طَوْعًا وَتُمَتِّعَهُ فِيهَا طَوِيلًا.",
     translation: "خدایا، برای ولیّ خود، حجت بن الحسن، که درودت بر او و پدرانش باد، در این ساعت و هر ساعت سرپرست و نگهبان و پیشوا و یاور و راهنما و دیده‌بان باش، تا او را با خشنودی در زمینت جای دهی و زمانی طولانی بهره‌مندش سازی.",
-    source: "https://shiastudies.com/fa/%D8%A8%D8%B1%D8%B1%D8%B3%D9%8A-%D8%B3%D9%86%D8%AF%D9%8A-%D8%AF%D8%B9%D8%A7%D9%8A-%D8%B3%D9%84%D8%A7%D9%85%D8%AA-%D8%A7%D9%85%D8%A7%D9%85-%D8%B2%D9%85%D8%A7%D9%86-%D8%B9%D9%84%DB%8C%D9%87-%D8%A7%D9%84/"
+    source: "https://islamquest.net/fa/archive/fa48356"
   },
   sahifa7: {
     title: "دعای هفتم صحیفه سجادیه",
