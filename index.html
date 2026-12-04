@@ -81,6 +81,15 @@
       <option value="112">سوره توحید</option>
     </select>
 
+    <div class="ayah-jump-controls">
+      <label for="ayahJumpInput">رفتن مستقیم به آیه</label>
+      <div class="ayah-jump-row">
+        <input id="ayahJumpInput" type="number" inputmode="numeric" min="1" step="1" placeholder="شماره آیه" aria-label="شماره آیه موردنظر">
+        <button id="ayahJumpButton" type="button">رفتن به آیه</button>
+      </div>
+      <p id="ayahJumpStatus" class="ayah-jump-status" role="status" aria-live="polite">پس از بارگذاری سوره، شماره آیه را وارد کن.</p>
+    </div>
+
     <label for="reciterSelect">انتخاب قاری</label>
 
     <select id="reciterSelect">
