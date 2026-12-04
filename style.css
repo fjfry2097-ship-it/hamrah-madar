@@ -2150,3 +2150,32 @@ body.english-ui .diary-entry-heading, body.english-ui .diary-entries-heading { t
 @media (prefers-reduced-motion: reduce) {
   .month-card { transition: none; }
 }
+
+
+/* رنگ سبز علفیِ تأییدشده برای جلد صفحه اصلی */
+.hero {
+  background:
+    radial-gradient(ellipse at 50% 0%, #c9e99f 0%, transparent 62%),
+    linear-gradient(145deg, #91cf58 0%, #79b83f 54%, #a8d875 100%);
+  color: #24451f;
+}
+.hero .logo {
+  background: #f7ffef;
+  border-color: #d7edc1;
+  color: #5f9634;
+}
+.hero h1 { color: #315b27; }
+.hero .hero-subtitle { color: #426b35; }
+.hero-invocation, .hero-promise { color: #365b2d; }
+.hero-divider { color: #527d3d; }
+.hero-divider::before, .hero-divider::after { background: #d2e8b8; }
+.hero .hero-footnote { color: #426b35; }
+.hero-action-primary {
+  background: #315f29;
+  color: #fff;
+}
+.hero-action-secondary {
+  background: #f7ffef;
+  border-color: #d7edc1;
+  color: #315b27;
+}
