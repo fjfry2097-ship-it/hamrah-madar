@@ -351,10 +351,47 @@ footer {
 }
 
 .ayah {
-  display: inline;
-  padding: 3px 5px;
-  border-radius: 9px;
+  display: block;
+  padding: 12px 10px;
+  margin: 0 0 12px;
+  border-radius: 12px;
   transition: background .3s ease;
+  text-align: right;
+}
+
+.ayah-translation {
+  display: block;
+  font-family: system-ui, sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 2;
+  margin-top: 7px;
+  padding: 8px 10px;
+  border-radius: 9px;
+  text-align: start;
+  white-space: normal;
+}
+
+.ayah-translation-fa {
+  direction: rtl;
+  background: #f3f7ef;
+}
+
+.ayah-translation-en {
+  direction: ltr;
+  background: #f2f5f8;
+}
+
+.english-ui .ayah-translation-fa { display: none; }
+body:not(.english-ui) .ayah-translation-en { display: none; }
+
+.quran-translation-source {
+  font-family: system-ui, sans-serif;
+  font-size: 12px;
+  line-height: 1.8;
+  color: #647568;
+  text-align: center;
+  padding: 8px;
 }
 
 .ayah.active {

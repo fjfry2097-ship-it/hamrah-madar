@@ -286,11 +286,11 @@ async function loadSurah() {
 
   try {
     const response = await fetch(
-      `https://api.alquran.cloud/v1/surah/${surahNumber}`
+      `https://api.alquran.cloud/v1/surah/${surahNumber}/editions/quran-uthmani,fa.makarem,en.sahih`
     );
 
     if (!response.ok) {
-      throw new Error("خطا در دریافت متن سوره");
+      throw new Error("خطا در دریافت متن و ترجمه سوره");
     }
 
     const result = await response.json();
@@ -298,11 +298,26 @@ async function loadSurah() {
     // اگر هنگام دریافت، سوره دیگری انتخاب شده باشد، پاسخ قدیمی نادیده گرفته می‌شود.
     if (requestId !== loadRequestId || surahSelect.value !== surahNumber) return;
 
-    if (result.code !== 200 || !result.data?.ayahs) {
-      throw new Error("متن سوره دریافت نشد");
+    if (result.code !== 200 || !Array.isArray(result.data) || result.data.length < 3 ||
+        !result.data[0]?.ayahs || !result.data[1]?.ayahs || !result.data[2]?.ayahs) {
+      throw new Error("متن یا ترجمه سوره دریافت نشد");
     }
 
-    ayahs = result.data.ayahs;
+    const arabicEdition = result.data[0];
+    const persianEdition = result.data[1];
+    const englishEdition = result.data[2];
+    if (arabicEdition.ayahs.length !== persianEdition.ayahs.length ||
+        arabicEdition.ayahs.length !== englishEdition.ayahs.length) {
+      throw new Error("تعداد آیات در متن و ترجمه‌ها یکسان نیست");
+    }
+    ayahs = arabicEdition.ayahs;
+
+    const translationNote = document.createElement("p");
+    translationNote.className = "quran-translation-source";
+    translationNote.textContent = document.documentElement.lang === "en"
+      ? "Translations: Persian — Naser Makarem Shirazi; English — Saheeh International. Translations are interpretations of the meaning, not the Arabic Quran text."
+      : "ترجمه فارسی: ناصر مکارم شیرازی؛ ترجمه انگلیسی: صحیح اینترنشنال. ترجمه، برگردان معنای آیات است و متن عربی قرآن نیست.";
+    surahText.appendChild(translationNote);
 
     ayahs.forEach((ayah, index) => {
       const verse = document.createElement("span");
@@ -324,10 +339,24 @@ async function loadSurah() {
       arabicText.dir = "rtl";
       arabicText.textContent = ayah.text + " ";
 
+      const persianTranslation = document.createElement("span");
+      persianTranslation.className = "ayah-translation ayah-translation-fa";
+      persianTranslation.lang = "fa";
+      persianTranslation.dir = "rtl";
+      persianTranslation.textContent = persianEdition.ayahs[index].text;
+
+      const englishTranslation = document.createElement("span");
+      englishTranslation.className = "ayah-translation ayah-translation-en";
+      englishTranslation.lang = "en";
+      englishTranslation.dir = "ltr";
+      englishTranslation.textContent = englishEdition.ayahs[index].text;
+
       verse.append(
         arabicText,
         verseNumber,
-        document.createTextNode(" ۞ ")
+        document.createTextNode(" ۞ "),
+        persianTranslation,
+        englishTranslation
       );
 
       surahText.appendChild(verse);

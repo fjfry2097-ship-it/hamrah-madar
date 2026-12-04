@@ -129,6 +129,20 @@ if (!html.includes("beforeinstallprompt") || !html.includes('installButton.id = 
   fail("Native PWA installation prompt is missing");
 }
 if (!app.includes('arabicText.lang = "ar"')) fail("Quran verses are missing Arabic language metadata");
+if (!app.includes("quran-uthmani,fa.makarem,en.sahih") ||
+    !app.includes("persianEdition.ayahs[index].text") ||
+    !app.includes("englishEdition.ayahs[index].text") ||
+    !app.includes('persianTranslation.lang = "fa"') ||
+    !app.includes('englishTranslation.lang = "en"') ||
+    !css.includes(".english-ui .ayah-translation-fa { display: none; }") ||
+    !css.includes("body:not(.english-ui) .ayah-translation-en { display: none; }")) {
+  fail("Every Quran ayah must display a correctly sourced Persian or English translation matching the selected app language");
+}
+if (!app.includes("Translations: Persian — Naser Makarem Shirazi; English — Saheeh International") ||
+    !app.includes("ترجمه فارسی: ناصر مکارم شیرازی")) {
+  fail("Quran translation credits must identify the translators");
+}
+
 if (!language.includes("translateElement(document.head)")) fail("Document title and metadata are not translated");
 if (!language.includes("formatLocalizedNumbers()") || !app.includes("dataset.numberValue") || !library.includes("dataset.numberValue")) {
   fail("Dynamic Quran, library, and 40-day numbers must follow the selected language locale");
