@@ -394,6 +394,30 @@ function languageSafeRemove(key) {
     "نوشته‌ات روی همین دستگاه نگهداری شد.": "Your writing has been saved on this device.",
     "این خلوت، فقط برای دل توست. هر زمان خواستی بنویس و هر زمان نخواستی، فقط در آرامش بمان. نوشته‌ها روی همین دستگاه ذخیره می‌شوند.": "This quiet space is just for your heart. Write whenever you wish, or simply rest in peace. Your words are saved on this device.",
     "در حال دریافت آیات سوره...": "Loading surah verses...",
+    "دعاها و زیارت‌ها": "Prayers and Ziyarat",
+    "لحظه‌ای برای نجوا با خدا؛ با هر دعا، دلت را به مهربانی او بسپار.": "A moment to whisper to God; entrust your heart to His mercy with each prayer.",
+    "دعایی را که دلت می‌خواهد همراهت باشد انتخاب کن": "Choose the prayer you would like to keep close",
+    "گزیده آغازین دعا یا زیارت": "Opening excerpt of the prayer or ziyarat",
+    "همراهی صوتی دعا": "Prayer audio",
+    "پخش صوت دعا یا زیارت": "Play prayer or ziyarat audio",
+    "برای شنیدن قرائت، دکمه پخش را بزن.": "Press play to listen to the recitation.",
+    "برای این مورد هنوز فایل صوتیِ بررسی‌شده به برنامه متصل نشده است؛ متن کامل از پیوند منبع در دسترس است.": "No verified audio is connected for this item yet; the full text is available through the source link.",
+    "برای مطالعه متن کامل دعا یا زیارت، پیوند منبع را باز کن.": "Open the source link to read the full prayer or ziyarat.",
+    "متن عربی و ترجمه کپی شد.": "Arabic text and translation copied.",
+    "دوباره در حال دریافت فایل صوتی...": "Retrying audio download...",
+    "پخش خودکار انجام نشد؛ پس از آماده‌شدن فایل، دکمه پخش را بزن.": "Automatic playback did not start; press play when the file is ready.",
+    "دریافت این فایل صوتی موفق نبود؛ می‌توانی دوباره تلاش کنی یا متن دعا را از پیوند منبع بخوانی.": "This audio file could not be loaded. You can retry or read the prayer from the source link.",
+    "در حال آماده‌سازی پیوند صوتی...": "Preparing the audio link...",
+    "قرائت آماده است؛ هر زمان خواستی پخش کن.": "The recitation is ready; press play whenever you like.",
+    "در حال دریافت فایل صوتی...": "Loading audio...",
+    "هر زمان خواستی، می‌توانی دوباره ادامه بدهی.": "You can resume whenever you wish.",
+    "امیدواریم این لحظه، آرامش‌بخش دلت بوده باشد.": "May this moment have brought peace to your heart.",
+    "کپی متن عربی و ترجمه": "Copy Arabic text and translation",
+    "تلاش دوباره برای دریافت و پخش صوت": "Retry loading and playing audio",
+    "متن کامل دعا یا زیارت": "Full prayer or ziyarat text",
+    "بخش عربی، آغاز دعا یا زیارت را نمایش می‌دهد.": "The Arabic section displays the opening of the prayer or ziyarat.",
+    "فایل‌های صوتی از پیوندهای بیرونی دریافت می‌شوند؛ ممکن است دسترسی آن‌ها به اینترنت و فعال بودن منبع وابسته باشد.": "Audio files are loaded from external links; availability depends on your internet connection and the source.",
+    "متن کامل دعا در پیوند منبع": "The full prayer text is available at the source link",
   };
 
   const reverse = Object.fromEntries(
@@ -446,11 +470,14 @@ function languageSafeRemove(key) {
       translateTextNode(option.firstChild || document.createTextNode(""));
     });
 
-    root.querySelectorAll?.("[placeholder]").forEach(element => {
-      const dictionary = language === "en" ? translations : reverse;
-      if (dictionary[element.placeholder]) {
-        element.placeholder = dictionary[element.placeholder];
-      }
+    const dictionary = language === "en" ? translations : reverse;
+    root.querySelectorAll?.("[placeholder], [aria-label], [title]").forEach(element => {
+      ["placeholder", "aria-label", "title"].forEach(attribute => {
+        const value = element.getAttribute(attribute);
+        if (value && dictionary[value]) {
+          element.setAttribute(attribute, dictionary[value]);
+        }
+      });
     });
   }
 
