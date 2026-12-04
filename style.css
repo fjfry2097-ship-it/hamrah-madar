@@ -650,3 +650,8 @@ body.english-ui .arabic { direction: rtl; }
   background: var(--pale);
   font-weight: 700;
 }
+
+
+/* دسترسی سریع صفحه‌کلید به محتوای اصلی */
+.skip-link { position:absolute; top:8px; right:8px; z-index:1000; padding:10px 16px; border-radius:10px; background:var(--deep); color:#fff; text-decoration:none; transform:translateY(-160%); }
+.skip-link:focus { transform:translateY(0); outline:3px solid #d5b66b; outline-offset:3px; }
