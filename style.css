@@ -2024,3 +2024,58 @@ body.english-ui .diary-entry-heading, body.english-ui .diary-entries-heading { t
   outline: 3px solid #8dbb5c;
   outline-offset: 2px;
 }
+
+
+/* صفحه اختصاصی هر ماه بارداری */
+.month-detail-panel {
+  margin: 14px 0;
+  padding: 16px;
+  border: 1px solid #dce9d5;
+  border-radius: 16px;
+  background: linear-gradient(145deg, #fff, #f5f9f0);
+}
+.month-detail-panel h3 {
+  margin: 0 0 10px;
+  color: #426d4b;
+}
+.month-detail-panel p { line-height: 2; }
+.month-detail-panel .month-weeks {
+  display: inline-block;
+  margin: 0 0 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #e7f2de;
+  color: #527b3e;
+  font-size: 13px;
+}
+.month-diary-memories {
+  display: grid;
+  gap: 10px;
+}
+.month-memory-card {
+  padding: 12px;
+  border: 1px solid #e1eadb;
+  border-radius: 12px;
+  background: #fff;
+}
+.month-memory-card strong { display: block; color: #426d4b; }
+.month-memory-card time { display: block; margin-top: 4px; color: #718574; font-size: 12px; }
+.month-memory-card p { margin: 8px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.month-detail-panel textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 130px;
+  margin: 10px 0;
+  padding: 12px;
+  border: 1px solid #cfe0c5;
+  border-radius: 12px;
+  background: #fff;
+  color: #294532;
+  font: inherit;
+  line-height: 1.9;
+  resize: vertical;
+}
+.month-detail-panel :focus-visible {
+  outline: 3px solid #8dbb5c;
+  outline-offset: 2px;
+}
