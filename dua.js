@@ -296,4 +296,12 @@ duaAudio.addEventListener("ended", () => {
   duaStatus.textContent = "امیدواریم این لحظه، آرامش‌بخش دلت بوده باشد.";
 });
 
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden && !duaAudio.paused) {
+    duaAudio.pause();
+    duaStatus.textContent = "با خروج از برنامه، قرائت متوقف شد؛ هر زمان خواستی می‌توانی دوباره پخش کنی.";
+  }
+});
+
+
 showDua();
