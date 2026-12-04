@@ -91,6 +91,7 @@ function languageSafeRemove(key) {
     "زمزمه روزانه دعای عهد و تجدید پیمان": "Daily recitation of Dua Ahd and renewal of commitment",
     "پیشرفت این چله از ابتدا شروع شود؟": "Restart this 40-day practice?",
     "ماه‌های بارداری": "Pregnancy months",
+    "بازگشت به ماه‌ها": "Back to pregnancy months",
     "۞ قرآن و سوره‌ها": "۞ Quran and Surahs",
     "انتخاب سوره": "Choose a Surah",
     "انتخاب قاری": "Choose a reciter",
