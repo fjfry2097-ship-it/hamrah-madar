@@ -31,7 +31,7 @@ if (!mobileCss.includes("min-height: 44px") || !mobileCss.includes("font-size: 1
     !mobileCss.includes("env(safe-area-inset-top)") || !mobileCss.includes("env(safe-area-inset-bottom)")) {
   fail("Mobile touch targets, input sizing, or safe-area spacing are missing");
 }
-if (!sw.includes('hamrah-madar-v164')) fail("Service worker cache version was not refreshed for mobile changes");
+if (!sw.includes('hamrah-madar-v165')) fail("Service worker cache version was not refreshed for mobile changes");
 if (!mobileCss.includes("--green: #79b83f") || !mobileCss.includes("--deep: #315b27") ||
     !mobileCss.includes("--pale: #e8f3df") || !mobileCss.includes(".hero")) {
   fail("The approved grassy-green palette must remain consistent across the app");
@@ -187,6 +187,35 @@ for (const id of duaIds) {
   if (audio && !/^https:\/\//.test(audio)) fail("Prayer " + id + " has an invalid audio URL");
   if (!duaSourcesDoc.includes("| " + title + " | " + source + " | " + audio + " |")) {
     fail("Prayer source/audio inventory is missing or out of sync for: " + id);
+  }
+}
+
+const duaUiTranslations = [
+  "دعایی را که دلت می‌خواهد همراهت باشد انتخاب کن",
+  "گزیده آغازین دعا یا زیارت",
+  "همراهی صوتی دعا",
+  "پخش صوت دعا یا زیارت",
+  "کپی متن عربی و ترجمه",
+  "مطالعه متن کامل دعا یا زیارت",
+  "هر وقت دلت خواست، می‌توانی به قرائت گوش بسپاری.",
+  "با تغییر بخش، قرائت دعا متوقف شد.",
+  "برای شنیدن قرائت، دکمه پخش را بزن.",
+  "متن عربی و ترجمه کپی شد.",
+  "کپی خودکار در این مرورگر در دسترس نیست؛ می‌توانی متن را انتخاب کنی.",
+  "دوباره در حال دریافت فایل صوتی...",
+  "پخش خودکار انجام نشد؛ پس از آماده‌شدن فایل، دکمه پخش را بزن.",
+  "دریافت این فایل صوتی موفق نبود؛ می‌توانی دوباره تلاش کنی یا متن دعا را از پیوند منبع بخوانی.",
+  "در حال آماده‌سازی پیوند صوتی...",
+  "قرائت آماده است؛ هر زمان خواستی پخش کن.",
+  "در حال پخش قرائت دلنشین دعا...",
+  "در حال دریافت فایل صوتی...",
+  "هر زمان خواستی، می‌توانی دوباره ادامه بدهی.",
+  "امیدواریم این لحظه، آرامش‌بخش دلت بوده باشد.",
+  "با خروج از برنامه، قرائت متوقف شد؛ هر زمان خواستی می‌توانی دوباره پخش کنی."
+];
+for (const phrase of duaUiTranslations) {
+  if (!language.includes(JSON.stringify(phrase) + ":")) {
+    fail("Prayer and ziyarat interface is missing an English translation: " + phrase);
   }
 }
 

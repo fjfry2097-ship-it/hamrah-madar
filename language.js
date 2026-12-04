@@ -594,7 +594,9 @@ function languageSafeRemove(key) {
     "توقف قرائت قرآن": "Pause Quran recitation",
     "ادامه قرائت قرآن": "Resume Quran recitation",
     "خانه": "Home",
-
+,
+    "با تغییر بخش، قرائت دعا متوقف شد.": "Dua recitation stopped when you changed sections.",
+    "متن و قرائت اینجا فرصتی برای انس با خداست؛ هر زمان که خواستی از آن بهره ببر.": "This text and recitation offer a moment to connect with God; return whenever you wish."
   };
 
   const reverse = Object.fromEntries(
