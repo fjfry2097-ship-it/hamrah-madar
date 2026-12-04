@@ -578,6 +578,66 @@ function readMonthNotes() {
 
   `;
 
+  // پوسته سبز زمردی و کارت‌های روشن هماهنگ با طرح تأییدشده همراه مادر
+  style.textContent += `
+    .library-screen {
+      color: #294d37;
+      border: 1px solid #d6e8d9;
+      border-radius: 26px;
+      background:
+        radial-gradient(circle at 8% 4%, #f8e6e9 0, transparent 26%),
+        radial-gradient(circle at 95% 95%, #e1f1e4 0, transparent 32%),
+        linear-gradient(160deg, #fbfff9 0%, #f3faf2 58%, #eaf5eb 100%);
+      box-shadow: 0 10px 28px #285c3d12;
+    }
+    .library-screen .library-heading { border-color: #dcebdd; }
+    .library-screen .library-heading h2 { color: #245c40; font-size: 23px; }
+    .library-screen .library-heading p { color: #55725f; font-size: 14px; }
+    .library-screen .library-card,
+    .library-screen .library-item {
+      border: 1px solid #d6e8d9;
+      border-radius: 22px;
+      background: linear-gradient(145deg, #fffef7, #f3faef);
+      color: #294f38;
+      box-shadow: 0 6px 18px #285c3d12;
+      min-height: 138px;
+      padding: 18px 12px;
+    }
+    .library-screen .library-card .symbol { color: #43845c; font-size: 34px; }
+    .library-screen .library-card strong { font-size: 16px; }
+    .library-screen .library-card small { color: #5f7966; font-size: 13px; }
+    .library-screen .library-item { min-height: 64px; }
+    .library-screen .library-back,
+    .library-screen .mother-prayer-copy {
+      background: #e4f2e6;
+      color: #245c40;
+      border: 1px solid #cfe3d2;
+      font-size: 14px;
+    }
+    .library-bottom {
+      background: #fbfffcf5;
+      border-top: 1px solid #d5e7d8;
+      box-shadow: 0 -7px 22px #285c3d12;
+      backdrop-filter: blur(12px);
+    }
+    .library-bottom button { font-size: 14px; min-height: 48px; }
+    .library-bottom button[aria-current="page"] {
+      background: linear-gradient(135deg, #397b55, #245b3d);
+      color: #fff;
+    }
+    .library-screen input,
+    .library-screen textarea {
+      border-color: #cfe2d3;
+      background: #fbfffb;
+      font-size: 16px;
+    }
+    @media (max-width: 420px) {
+      .library-screen { padding: 16px; border-radius: 22px; }
+      .library-screen .library-card { min-height: 128px; }
+      .library-screen .library-card strong { font-size: 15px; }
+    }
+  `;
+
   document.head.appendChild(style);
 
   // ساخت صفحه‌ها
