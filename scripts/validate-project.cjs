@@ -19,6 +19,7 @@ const library = read("library.js");
 const language = read("language.js");
 const sw = read("sw.js");
 const manifest = JSON.parse(read("manifest.json"));
+const deployWorkflow = read(".github/workflows/static.yml");
 
 const htmlIds = [...html.matchAll(/\bid=["']([^"']+)["']/g)].map(match => match[1]);
 if (!unique(htmlIds)) fail("Duplicate id attributes in index.html");
@@ -31,6 +32,10 @@ const scriptOrder = ["app.js", "dua.js", "library.js", "language.js"];
 const scriptPositions = scriptOrder.map(file => html.indexOf('src="' + file + '"'));
 if (scriptPositions.some(position => position < 0) || !scriptPositions.every((position, i) => i === 0 || position > scriptPositions[i - 1])) {
   fail("Core scripts are missing or loaded in the wrong order");
+}
+
+if (!deployWorkflow.includes("path: '_site'") || deployWorkflow.includes("path: '.'")) {
+  fail("Pages workflow must publish only the staged public site directory");
 }
 
 if (!html.includes('id="retrySurah"') || !app.includes("retrySurah.addEventListener")) {
