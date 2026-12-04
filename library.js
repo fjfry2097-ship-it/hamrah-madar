@@ -612,6 +612,13 @@ function readMonthNotes() {
   // مخفی کردن صفحه‌های دیگر
   function hideAll() {
     if (stopCalmSession) stopCalmSession();
+
+    // هنگام جابه‌جایی بین بخش‌ها، صوت پنهان در پس‌زمینه ادامه پیدا نکند.
+    const quranAudio = document.getElementById("quranAudio");
+    const duaAudio = document.getElementById("duaAudio");
+    if (quranAudio && !quranAudio.paused) quranAudio.pause();
+    if (duaAudio && !duaAudio.paused) duaAudio.pause();
+
     [home, list, quran, duas, cheleh, months, calm, pregnancyQuran, heartNotes, motherWhispers, motherPrayer].forEach(section => {
       if (section) {
         section.classList.add("library-hidden");
