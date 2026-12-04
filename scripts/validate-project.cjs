@@ -30,7 +30,7 @@ if (!mobileCss.includes("min-height: 44px") || !mobileCss.includes("font-size: 1
     !mobileCss.includes("env(safe-area-inset-top)") || !mobileCss.includes("env(safe-area-inset-bottom)")) {
   fail("Mobile touch targets, input sizing, or safe-area spacing are missing");
 }
-if (!sw.includes('hamrah-madar-v101')) fail("Service worker cache version was not refreshed for mobile changes");
+if (!sw.includes('hamrah-madar-v102')) fail("Service worker cache version was not refreshed for mobile changes");
 if (!app.includes('if (document.hidden)') || !app.includes('audio.pause();')) fail("Quran audio must pause when the app is backgrounded");
 if (!dua.includes('document.addEventListener("visibilitychange"') || !dua.includes("duaAudio.pause();")) fail("Dua recitation must pause when the app is backgrounded");
 if (!html.includes('id="connectionStatus"') || !html.includes('addEventListener("offline", updateConnectionStatus)') ||
@@ -130,6 +130,11 @@ for (const id of duaIds) {
 
 const translationKeys = [...language.matchAll(/^\s*"([^"]+)"\s*:/gm)].map(match => match[1]);
 if (!unique(translationKeys)) fail("The translation dictionary contains duplicate keys");
+const prayerTitles = [...duaBlock.matchAll(/title:\s*"([^"]+)"/g)].map(match => match[1]);
+const missingPrayerTitleTranslations = prayerTitles.filter(title => !translationKeys.includes(title));
+if (missingPrayerTitleTranslations.length) {
+  fail("Prayer titles are missing English translations: " + missingPrayerTitleTranslations.join(" | "));
+}
 const missingPrayerTranslations = [...duaBlock.matchAll(/translation:\s*"([^"]*)"/g)]
   .map(match => match[1])
   .filter(value => /[\u0600-\u06FF]/.test(value) && !translationKeys.includes(value));
