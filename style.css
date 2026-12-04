@@ -2302,3 +2302,38 @@ select, input, textarea { accent-color: var(--green); }
   /* برنامه عمداً با پالت روشن و آرام طراحی شده است؛ از رنگ‌بندی ناخواسته سیستم جلوگیری می‌شود. */
   :root { color-scheme: light; }
 }
+
+/* کارت مستقل هر آیه؛ متن عربی در بالا و ترجمه دقیقاً زیر آن */
+.quran-verses .ayah {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  text-align: right;
+  padding: 18px 16px;
+  margin: 0 0 16px;
+  border: 1px solid #dce8d8;
+  border-radius: 16px;
+  background: #fff;
+}
+.quran-verses .ayah-arabic {
+  display: block;
+  direction: rtl;
+  text-align: right;
+  line-height: 2.25;
+  margin-bottom: 8px;
+}
+.quran-verses .ayah-number {
+  display: inline-flex;
+  margin: 0 0 4px;
+}
+.quran-verses .ayah-translation {
+  margin-top: 8px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  line-height: 1.95;
+}
+.quran-verses .ayah.active {
+  border-color: #79b83f;
+  background: #f2f8ed;
+  box-shadow: 0 0 0 2px #dcebcf, 0 4px 12px rgba(49, 91, 39, .09);
+}
