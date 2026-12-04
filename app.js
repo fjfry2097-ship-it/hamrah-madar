@@ -1055,6 +1055,8 @@ window.addEventListener("focus", renderDays);
   dateInput.value = today();
   renderEntries();
   document.addEventListener("languagechange", renderEntries);
+  const diaryLanguageObserver = new MutationObserver(() => renderEntries());
+  diaryLanguageObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
 })();
  
 loadSurah();
