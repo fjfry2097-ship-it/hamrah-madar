@@ -34,6 +34,7 @@
       <a class="hero-action hero-action-primary" href="#quran">ورود به دنیای قرآن</a>
       <a class="hero-action hero-action-secondary" href="#duas">نجوای دعا</a>
     </div>
+    <p id="connectionStatus" class="connection-status" role="status" aria-live="polite" hidden></p>
     <p class="hero-footnote">با مهر؛ بی‌شتاب، بی‌اجبار، به انتخاب دل تو</p>
   </div>
 </header>
@@ -197,6 +198,24 @@
       installButton.hidden = true;
       deferredInstallPrompt = null;
     });
+
+    // راهنمای روشن هنگام قطع اینترنت؛ پوسته و فایل‌های محلی از کش در دسترس می‌مانند.
+    const connectionStatus = document.getElementById("connectionStatus");
+    function updateConnectionStatus() {
+      if (!connectionStatus) return;
+      const isEnglish = document.body.classList.contains("english-ui");
+      connectionStatus.hidden = navigator.onLine;
+      connectionStatus.textContent = navigator.onLine ? "" : (isEnglish
+        ? "Offline mode: saved app sections remain available. Loading Quran verses and streaming audio requires an internet connection."
+        : "حالت آفلاین: بخش‌های ذخیره‌شده برنامه در دسترس‌اند؛ دریافت آیات و پخش صوت به اینترنت نیاز دارد.");
+    }
+    window.addEventListener("online", updateConnectionStatus);
+    window.addEventListener("offline", updateConnectionStatus);
+    new MutationObserver(updateConnectionStatus).observe(document.body, {
+      attributes: true,
+      attributeFilter: ["class"]
+    });
+    updateConnectionStatus();
   </script>
 </body>
 </html>
