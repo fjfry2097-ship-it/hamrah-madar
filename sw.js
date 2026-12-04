@@ -44,14 +44,12 @@ self.addEventListener("fetch", (event) => {
   event.respondWith(
     fetch(request)
       .then((response) => {
-        if (response.ok) {
-          const copy = response.clone();
-          // نوشتن کش بخشی از عمر همین رویداد است تا مرورگر آن را نیمه‌کاره رها نکند.
-          event.waitUntil(
-            caches.open(CACHE).then((cache) => cache.put(request, copy))
-          );
-        }
-        return response;
+        if (!response.ok) return response;
+        const copy = response.clone();
+        // پاسخ پس از ثبت موفق در کش برگردانده می‌شود تا ذخیره‌سازی نیمه‌کاره نماند.
+        return caches.open(CACHE)
+          .then((cache) => cache.put(request, copy))
+          .then(() => response);
       })
       .catch(() => caches.match(request).then((cached) =>
         cached || (request.mode === "navigate" ? caches.match("./index.html") : undefined)
