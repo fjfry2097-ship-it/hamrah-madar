@@ -231,7 +231,11 @@ function updatePlaybackControls() {
     const hasAudio = audio && audio.hasAttribute("src");
     const isPlaying = audio && !audio.paused;
     playButton.textContent = isPlaying ? "توقف قرائت" : (hasAudio ? "ادامه قرائت" : "پخش قرآن");
-    playButton.setAttribute("aria-label", isPlaying ? "توقف قرائت قرآن" : (hasAudio ? "ادامه قرائت قرآن" : "پخش قرائت قرآن"));
+    const ariaLabelFa = isPlaying ? "توقف قرائت قرآن" : (hasAudio ? "ادامه قرائت قرآن" : "پخش قرائت قرآن");
+    const ariaLabel = document.documentElement.lang === "en"
+      ? (window.translateAppText?.(ariaLabelFa, "en") || ariaLabelFa)
+      : ariaLabelFa;
+    playButton.setAttribute("aria-label", ariaLabel);
     playButton.setAttribute("aria-pressed", isPlaying ? "true" : "false");
     playButton.disabled = loading || !ayahs.length && !surahSelect?.value;
   }
