@@ -23,6 +23,7 @@ const previousButton = $("previousAyah");
 const nextButton = $("nextAyah");
 const audio = $("quranAudio");
 const status = $("quranStatus");
+const retrySurah = $("retrySurah");
 const surahText = $("surahText");
 
 const reciterStorageKey = "hamrah-madar-reciter";
@@ -73,6 +74,7 @@ async function loadSurah() {
 
   const requestId = ++loadRequestId;
   loading = true;
+  if (retrySurah) retrySurah.hidden = true;
   audio.pause();
   audio.removeAttribute("src");
   ayahs = [];
@@ -124,6 +126,7 @@ async function loadSurah() {
       surahText.appendChild(verse);
     });
 
+    if (retrySurah) retrySurah.hidden = true;
     showStatus(
       `سوره بارگذاری شد؛ ${ayahs.length} آیه`
     );
@@ -131,6 +134,7 @@ async function loadSurah() {
   } catch (error) {
     console.error(error);
     if (requestId === loadRequestId) {
+      if (retrySurah) retrySurah.hidden = false;
       showStatus("دریافت سوره ناموفق بود؛ اتصال اینترنت را بررسی کن.");
     }
   } finally {
@@ -335,6 +339,11 @@ audio.addEventListener("pause", () => {
     showStatus("قرائت متوقف شد.");
   }
 });
+
+// تلاش دوباره پس از خطای دریافت متن سوره
+if (retrySurah) {
+  retrySurah.addEventListener("click", loadSurah);
+}
 
 // تغییر سوره
 if (surahSelect) {
