@@ -961,7 +961,7 @@ window.addEventListener("focus", renderDays);
     if (gestationalDays < 0 || gestationalDays > 280) return null;
     return {
       days: gestationalDays,
-      week: Math.floor(gestationalDays / 7) + 1,
+      week: Math.min(40, Math.floor(gestationalDays / 7) + 1),
       day: gestationalDays % 7,
       month: Math.min(9, Math.floor(gestationalDays / (280 / 9)) + 1)
     };
@@ -1021,7 +1021,9 @@ window.addEventListener("focus", renderDays);
     if (!sorted.length) {
       const empty = document.createElement("p");
       empty.className = "diary-empty";
-      empty.textContent = tr("هنوز خاطره‌ای ثبت نکرده‌ای. هر وقت دلت خواست، اولین یادگاری‌ات را بنویس.", "No memories yet. Whenever you feel ready, write your first keepsake.");
+      empty.textContent = sorted.length === 0 && entries.length > 0
+        ? tr("برای این ماه هنوز خاطره‌ای ثبت نشده است.", "There are no memories for this month yet.")
+        : tr("هنوز خاطره‌ای ثبت نکرده‌ای. هر وقت دلت خواست، اولین یادگاری‌ات را بنویس.", "No memories yet. Whenever you feel ready, write your first keepsake.");
       entriesBox.appendChild(empty);
       return;
     }
