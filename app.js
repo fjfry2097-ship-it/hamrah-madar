@@ -38,6 +38,7 @@ let ayahs = [];
 let currentIndex = 0;
 let loading = false;
 let loadRequestId = 0;
+let playbackRequestId = 0;
 
 function showStatus(message) {
   if (status) status.textContent = message;
@@ -73,6 +74,7 @@ async function loadSurah() {
   if (!surahNumber) return;
 
   const requestId = ++loadRequestId;
+  playbackRequestId++;
   loading = true;
   if (retrySurah) retrySurah.hidden = true;
   audio.pause();
@@ -229,6 +231,7 @@ async function playCurrentAyah() {
 
   const audioUrl =
     `https://cdn.islamic.network/quran/audio/128/${reciter}/${ayah.number}.mp3`;
+  const requestId = ++playbackRequestId;
 
   audio.pause();
   audio.src = audioUrl;
@@ -243,8 +246,9 @@ async function playCurrentAyah() {
   try {
     await audio.play();
   } catch (error) {
+    // رد شدن play قدیمی پس از انتخاب آیه/سوره تازه، خطای واقعی پخش نیست.
+    if (requestId !== playbackRequestId || error?.name === "AbortError") return;
     console.error("Audio playback error:", error);
-
     showStatus(
       "پخش صدا انجام نشد. اینترنت یا دسترسی به فایل صوتی را بررسی کن."
     );
@@ -265,12 +269,18 @@ if (playButton) {
 
     // اگر آیه فقط متوقف شده، از همان نقطه ادامه بده؛ از ابتدا پخش نکن.
     if (audio.hasAttribute("src") && ayahs.length) {
-      if (audio.ended) audio.currentTime = 0;
-
+      // در برخی مرورگرهای موبایل ended/currentTime دیر به‌روزرسانی می‌شود.
+      if (audio.ended || (Number.isFinite(audio.duration) && audio.currentTime >= audio.duration)) {
+        try { audio.currentTime = 0; } catch (_) {}
+      }
+      const requestId = ++playbackRequestId;
       try {
         await audio.play();
-        showStatus(`در حال پخش آیه ${ayahs[currentIndex]?.numberInSurah || ""}...`);
+        if (requestId === playbackRequestId) {
+          showStatus(`در حال پخش آیه ${ayahs[currentIndex]?.numberInSurah || ""}...`);
+        }
       } catch (error) {
+        if (requestId !== playbackRequestId || error?.name === "AbortError") return;
         console.error("Audio resume error:", error);
         showStatus("پخش صدا انجام نشد. اینترنت یا دسترسی به فایل صوتی را بررسی کن.");
       }
@@ -360,6 +370,7 @@ if (surahSelect) {
 if (reciterSelect) {
   reciterSelect.addEventListener("change", () => {
     appSafeSet(reciterStorageKey, reciterSelect.value);
+    playbackRequestId++;
     audio.pause();
     audio.removeAttribute("src");
     showStatus("قاری تغییر کرد؛ برای پخش دوباره دکمه پخش را بزن.");
