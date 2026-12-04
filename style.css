@@ -1119,3 +1119,112 @@ body .library-screen textarea:focus-visible {
   #quran, #duas, #cheleh, #months { padding: 17px; border-radius: 22px; }
   #duas #duaArabic { padding: 20px 12px; }
 }
+
+
+/* تکمیل هویت سبز صفحه خانه و اجزای عمومی برنامه */
+:root {
+  --green: #34764d;
+  --deep: #1f5638;
+  --pale: #e4f2e5;
+  --cream: #f1f8ef;
+  --ink: #294536;
+  --muted: #627969;
+  --line: #d3e6d5;
+}
+body {
+  background:
+    radial-gradient(ellipse at 0% 12%, #f9e9eb 0, transparent 26%),
+    radial-gradient(ellipse at 100% 70%, #e1f0e2 0, transparent 30%),
+    #f1f8ef;
+  color: #294536;
+  font-size: 16px;
+}
+.hero {
+  color: #315d40;
+  background:
+    radial-gradient(ellipse at 12% 18%, #fff 0%, #fffaf3 22%, transparent 52%),
+    radial-gradient(ellipse at 92% 8%, #dcefe0 0%, transparent 38%),
+    linear-gradient(145deg, #e6f3e7 0%, #f8fbf1 52%, #dcefe0 100%);
+  border-bottom: 1px solid #cfe3d2;
+}
+.hero::before, .hero::after { color: #d99ba7; opacity: .28; }
+.hero .logo {
+  color: #34764d;
+  border-color: #cfe3d2;
+  background: #ffffffe8;
+  box-shadow: 0 6px 20px #245c4018;
+}
+.hero h1 { color: #1f5638; }
+.hero .hero-subtitle, .hero-promise { color: #4c6b55; }
+.hero-invocation, .hero-footnote { color: #71856f; }
+.hero-divider::before, .hero-divider::after { background: #c7dcbf; }
+.hero-divider { color: #bd9852; }
+.hero-action-primary {
+  background: linear-gradient(135deg, #43845c, #245c40);
+  box-shadow: 0 5px 14px #245c4022;
+}
+.hero-action-secondary {
+  color: #245c40;
+  border: 1px solid #cfe3d2;
+  background: #fffef8;
+}
+.install-hint { color: #617969; font-size: 12px; line-height: 1.9; }
+.main-nav {
+  background: #fafff8eF;
+  border-color: #d3e6d5;
+  backdrop-filter: blur(12px);
+}
+.main-nav a {
+  background: linear-gradient(145deg, #fffef8, #e7f3e7);
+  border: 1px solid #d5e8d8;
+  color: #245c40;
+  font-size: 14px;
+  padding: 8px 15px;
+}
+.section, .panel, .welcome {
+  border: 1px solid #d5e8d8;
+  border-radius: 24px;
+  background: linear-gradient(145deg, #fffef9, #f1f8ef);
+  box-shadow: 0 7px 22px #285c3d0d;
+}
+.section h2, .panel h2, .welcome h2 { color: #245c40; font-size: 22px; }
+.section p, .panel p { color: #58715f; font-size: 15px; line-height: 2; }
+.tile {
+  border: 1px solid #d5e8d8;
+  border-radius: 22px;
+  background: linear-gradient(145deg, #fffef9, #edf7ed);
+  box-shadow: 0 5px 15px #285c3d10;
+  min-height: 125px;
+}
+.tile span { color: #43845c; font-size: 32px; }
+.tile b { color: #245c40; font-size: 16px; }
+.tile small { color: #607966; font-size: 13px; }
+.bottom-nav, .library-bottom {
+  background: #fffffff0;
+  border-color: #d3e6d5;
+  box-shadow: 0 -5px 22px #285c3d0c;
+  backdrop-filter: blur(12px);
+}
+.bottom-nav a, .library-bottom button {
+  color: #245c40;
+  font-size: 14px;
+}
+.library-bottom button[aria-current="page"] {
+  background: linear-gradient(135deg, #43845c, #245c40);
+  color: #fff;
+}
+footer { color: #71856f; font-size: 13px; }
+button, select, input, textarea { font-family: Vazirmatn, Tahoma, sans-serif; }
+button { font-size: 15px; }
+button:focus-visible, a:focus-visible, select:focus-visible,
+input:focus-visible, textarea:focus-visible {
+  outline-color: #79ad83;
+}
+@media (max-width: 420px) {
+  .hero h1 { font-size: 30px; }
+  .hero .hero-subtitle { font-size: 16px; }
+  .main-nav { gap: 7px; padding: 10px 7px; }
+  .main-nav a { font-size: 13px; padding: 7px 11px; }
+  .section h2, .panel h2 { font-size: 21px; }
+  .tile { min-height: 118px; padding: 14px 12px; }
+}
