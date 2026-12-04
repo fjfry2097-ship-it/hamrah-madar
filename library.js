@@ -734,7 +734,7 @@ function readMonthNotes() {
         <button class="library-card" data-category="duas">
           <span class="symbol">❀</span>
           <strong>دعاهای کاربردی</strong>
-          <small>متن و قرائت دعاها</small>
+          <small>متن دعاها و صوت موارد دارای پیوند</small>
         </button>
 
         <button class="library-card" data-category="ziyarat">
