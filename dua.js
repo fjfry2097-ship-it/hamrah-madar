@@ -130,7 +130,7 @@ section.innerHTML = `
 
   <p class="translation" id="duaTranslation"></p>
 
-  <label>همراهی صوتی دعا</label>
+  <label id="duaAudioLabel" for="duaAudio">همراهی صوتی دعا</label>
   <audio id="duaAudio" controls preload="none" aria-label="پخش صوت دعا یا زیارت"></audio>
   <button id="retryDuaAudio" type="button" class="calm-start" hidden>تلاش دوباره برای دریافت و پخش صوت</button>
 
@@ -162,6 +162,7 @@ const duaTitle = document.getElementById("duaTitle");
 const duaStorageKey = "hamrah-madar-selected-dua";
 const duaTranslation = document.getElementById("duaTranslation");
 const duaSource = document.getElementById("duaSource");
+const duaAudioLabel = document.getElementById("duaAudioLabel");
 
 // برچسب‌گذاری گزینه‌ها بر اساس وجود نشانی صوت در داده‌های همین دعا
 Array.from(duaSelect.options).forEach(option => {
@@ -187,12 +188,16 @@ function showDua() {
     duaAudio.src = item.audio;
     duaAudio.load();
     duaAudio.hidden = false;
+    duaAudioLabel.hidden = false;
+    duaAudioLabel.textContent = "همراهی صوتی دعا";
     retryDuaAudio.hidden = true;
   } else {
     duaAudio.pause();
     duaAudio.removeAttribute("src");
     duaAudio.load();
     duaAudio.hidden = true;
+    duaAudioLabel.hidden = false;
+    duaAudioLabel.textContent = "برای این دعا فایل صوتی متصل نشده است";
     retryDuaAudio.hidden = true;
   }
 
