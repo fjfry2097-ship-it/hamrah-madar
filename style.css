@@ -1693,3 +1693,28 @@ body.english-ui #noorShield { direction: ltr; }
 @media (prefers-reduced-motion: reduce) {
   .ayah { transition: none; }
 }
+
+
+/* کنترل‌های قرائت: وضعیت روشن و قابل لمس روی صفحه‌های کوچک */
+.player-controls button {
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1px solid #d5e4c9;
+  border-radius: 12px;
+  background: #f4f8ef;
+  color: #466b35;
+  font: inherit;
+  font-weight: 600;
+}
+.player-controls button:disabled {
+  opacity: .48;
+  cursor: not-allowed;
+}
+.player-controls button:focus-visible {
+  outline: 3px solid #8dbb5c;
+  outline-offset: 2px;
+}
+.player-controls #playQuran:not(:disabled) {
+  background: #e8f2dc;
+  border-color: #b9d39f;
+}
