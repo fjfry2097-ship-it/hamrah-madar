@@ -1316,3 +1316,103 @@ body .library-screen .calm-dhikr strong { color: #145b35; }
     transition: background-color .2s ease, box-shadow .2s ease, transform .2s ease;
   }
 }
+
+
+/* نسخه پررنگ‌تر و خواناتر؛ هماهنگ با پیش‌نمایش سبز زمردی */
+:root {
+  --green: #267047;
+  --deep: #174b30;
+  --pale: #dcefe0;
+  --cream: #edf6ee;
+  --ink: #203d2b;
+  --muted: #526e5a;
+  --line: #c6dfcb;
+}
+body {
+  background:
+    radial-gradient(ellipse at 8% 8%, #d2e9d7 0, transparent 34%),
+    radial-gradient(ellipse at 95% 42%, #d8ecdc 0, transparent 33%),
+    linear-gradient(180deg, #e5f1e7 0%, #f1f7ef 48%, #e1eee3 100%);
+  color: #203d2b;
+}
+.hero {
+  background:
+    radial-gradient(circle at 14% 18%, #ffffff24 0 2px, transparent 3px),
+    radial-gradient(circle at 86% 68%, #ffffff20 0 3px, transparent 4px),
+    linear-gradient(145deg, #123f29 0%, #1e633d 52%, #347b4e 100%);
+  box-shadow: 0 14px 34px #123f2933;
+}
+.hero h1 { font-size: clamp(32px, 7vw, 42px); }
+.hero .hero-subtitle, .hero-promise { font-size: 16px; }
+.hero-action { font-size: 14px; padding: 11px 18px; }
+.main-nav {
+  border-color: #b8d7bf;
+  background: #fafff9f2;
+}
+.main-nav a {
+  color: #174b30;
+  background: linear-gradient(135deg, #dcefe0, #eff7e9);
+  border-color: #b9d8c0;
+  font-size: 15px;
+  font-weight: 700;
+}
+.section, #quran, #duas, #cheleh, #months {
+  border-color: #bcd9c2;
+  box-shadow: 0 9px 26px #174b3017;
+}
+.section h2, #quran h2, #duas h2, #cheleh h2, #months h2 {
+  color: #174b30;
+  font-size: 24px;
+}
+.section p, #duas > p:first-of-type, #quran > p, #cheleh > p, #months > p {
+  color: #405f49;
+  font-size: 16px;
+}
+body .library-screen {
+  border-color: #b9d8c0;
+  background:
+    radial-gradient(circle at 8% 4%, #f7e5e8 0, transparent 27%),
+    radial-gradient(circle at 95% 95%, #d4ead9 0, transparent 34%),
+    linear-gradient(155deg, #fffef5 0%, #edf7ec 58%, #dcefe0 100%);
+  box-shadow: 0 12px 30px #174b301b;
+}
+body .library-screen .library-card,
+body .library-screen .library-item,
+body .library-screen .mother-prayer-card {
+  border-color: #b9d8c0;
+  background: linear-gradient(145deg, #fffef7 0%, #edf7eb 100%);
+  box-shadow: 0 7px 20px #174b3018;
+}
+body .library-screen .library-card strong,
+body .library-screen .library-item strong { color: #174b30; }
+body .library-screen .library-heading h2,
+body .library-screen .mother-prayer-card h3 {
+  color: #174b30;
+  font-size: 23px;
+}
+body .library-screen .library-item { font-size: 17px; }
+body .library-screen .library-card small,
+body .library-screen .item-state { font-size: 14px; }
+body .library-screen .library-back,
+body .library-screen .mother-prayer-copy,
+body .library-screen .calm-start {
+  background: linear-gradient(135deg, #347b4e, #174b30);
+  border-color: #a9cdb1;
+  font-size: 15px;
+}
+body .library-screen .mother-prayer-arabic,
+body .library-screen .calm-dhikr {
+  color: #174b30;
+  background: linear-gradient(145deg, #e2f1e4, #fffdf3);
+  border-color: #c6dfcb;
+}
+#quran .quran-verses { color: #174b30; }
+#duas #duaArabic { color: #174b30; }
+:where(button, select, input, textarea, .library-item) {
+  font-size: 16px;
+}
+@media (max-width: 480px) {
+  .hero .hero-subtitle, .hero-promise { font-size: 15px; }
+  .section h2, #quran h2, #duas h2, #cheleh h2, #months h2 { font-size: 22px; }
+  body .library-screen .library-item { font-size: 16px; }
+}
