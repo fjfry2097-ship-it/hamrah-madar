@@ -15,6 +15,7 @@ function unique(values) {
 const html = read("index.html");
 const app = read("app.js");
 const dua = read("dua.js");
+const duaSourcesDoc = read("docs/dua-sources.md");
 const library = read("library.js");
 const language = read("language.js");
 const sw = read("sw.js");
@@ -150,10 +151,14 @@ for (const id of duaIds) {
   for (const field of ["title", "audio", "arabic", "translation", "source"]) {
     if (!new RegExp("\\b" + field + ":").test(body)) fail("Prayer " + id + " is missing field " + field);
   }
+  const title = body.match(/title:\s*"([^"]+)"/)?.[1] || "";
   const source = body.match(/source:\s*"([^"]+)"/)?.[1] || "";
   const audio = body.match(/audio:\s*"([^"]*)"/)?.[1] || "";
   if (!/^https:\/\//.test(source)) fail("Prayer " + id + " has an invalid source URL");
   if (audio && !/^https:\/\//.test(audio)) fail("Prayer " + id + " has an invalid audio URL");
+  if (!duaSourcesDoc.includes("| " + title + " | " + source + " | " + audio + " |")) {
+    fail("Prayer source/audio inventory is missing or out of sync for: " + id);
+  }
 }
 
 const translationKeys = [...language.matchAll(/^\s*"([^"]+)"\s*:/gm)].map(match => match[1]);
