@@ -143,7 +143,7 @@ section.innerHTML = `
   </button>
   <p>
     <a id="duaSource" target="_blank" rel="noopener noreferrer">
-      مطالعه متن کامل دعا
+      مطالعه متن کامل دعا یا زیارت
     </a>
   </p>
 
