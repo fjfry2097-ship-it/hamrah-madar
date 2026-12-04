@@ -698,3 +698,19 @@ body {
     padding-inline: 10px;
   }
 }
+
+
+/* پیام شفاف و آرام برای استفاده در حالت قطع اینترنت */
+.connection-status {
+  max-width: 560px;
+  margin: 10px auto 0;
+  padding: 9px 13px;
+  border: 1px solid #e8d9c8;
+  border-radius: 12px;
+  background: #fff8ed;
+  color: #765f48;
+  font-size: 12px;
+  line-height: 1.9;
+  text-align: center;
+}
+.connection-status[hidden] { display: none; }
