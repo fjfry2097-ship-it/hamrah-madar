@@ -97,9 +97,9 @@ const duaItems = {
   waritha: {
     title: "زیارت وارث",
     audio: "https://mp3.duas.org/mohd_naqvi/waritha.mp3",
-    arabic: "السَّلَامُ عَلَيْكَ يَا رَسُولَ اللَّهِ",
-    translation: "سلام بر تو ای رسول خدا.",
-    source: "https://shaheedmudassir.com/fa/library/warith"
+    arabic: "اَلسَّلاَمُ عَلَيْكَ يَا وَارِثَ آدَمَ صَفْوَةِ ٱللَّهِ",
+    translation: "سلام بر تو ای وارث آدم، برگزیده خدا.",
+    source: "https://theshia.org/fa/ziyarat/waritha/"
   }
 };
 
