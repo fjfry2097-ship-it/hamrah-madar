@@ -485,6 +485,7 @@ function languageSafeRemove(key) {
     "متن کامل دعا در پیوند منبع": "The full prayer text is available at the source link",
     "سلام بر تو، ای امین خدا در زمین او و حجت او بر بندگانش.": "Peace be upon you, O trustee of God on His earth and His proof among His servants.",
     "سلام بر آل‌یاسین.": "Peace be upon the family of Ya-Sin.",
+    "سلام بر تو ای رسول خدا.": "Peace be upon you, O Messenger of Allah.",
     "سلام بر تو ای وارث آدم، برگزیده خدا.": "Peace be upon you, O heir of Adam, God's chosen one.",
     "خطا در دریافت متن سوره": "Error retrieving the surah text",
     "متن سوره دریافت نشد": "The surah text could not be retrieved",
