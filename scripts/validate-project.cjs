@@ -18,6 +18,7 @@ const dua = read("dua.js");
 const library = read("library.js");
 const language = read("language.js");
 const sw = read("sw.js");
+const manifest = JSON.parse(read("manifest.json"));
 
 const htmlIds = [...html.matchAll(/\bid=["']([^"']+)["']/g)].map(match => match[1]);
 if (!unique(htmlIds)) fail("Duplicate id attributes in index.html");
@@ -66,6 +67,31 @@ for (const id of duaIds) {
 
 const translationKeys = [...language.matchAll(/^\s*"([^"]+)"\s*:/gm)].map(match => match[1]);
 if (!unique(translationKeys)) fail("The translation dictionary contains duplicate keys");
+
+for (const size of [192, 512]) {
+  const icon = (manifest.icons || []).find(item => item.sizes === size + "x" + size);
+  if (!icon) {
+    fail("PWA manifest is missing a " + size + "x" + size + " icon");
+    continue;
+  }
+  const iconPath = path.join(process.cwd(), icon.src);
+  if (!fs.existsSync(iconPath)) {
+    fail("PWA icon file does not exist: " + icon.src);
+    continue;
+  }
+  if (icon.type === "image/png") {
+    const png = fs.readFileSync(iconPath);
+    if (png.length < 24 || png.toString("hex", 0, 8) !== "89504e470d0a1a0a" ||
+        png.readUInt32BE(16) !== size || png.readUInt32BE(20) !== size) {
+      fail("PWA PNG icon has incorrect dimensions: " + icon.src);
+    }
+  } else if (icon.type === "image/svg+xml") {
+    const svg = fs.readFileSync(iconPath, "utf8");
+    if (!svg.includes("viewBox=") || !svg.includes("512 512")) {
+      fail("PWA SVG icon must provide a 512x512 viewBox: " + icon.src);
+    }
+  }
+}
 
 const assetsBlock = sw.match(/const ASSETS = \[([\s\S]*?)\];/)?.[1] || "";
 const assets = [...assetsBlock.matchAll(/"\.\/([^"]+)"/g)].map(match => match[1]).filter(file => file !== "");
