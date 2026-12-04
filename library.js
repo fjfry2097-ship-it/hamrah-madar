@@ -1202,6 +1202,23 @@ function readMonthNotes() {
 
     const container = list.querySelector("#libraryItems");
 
+    function filterItems(query) {
+      const normalized = query.toLocaleLowerCase();
+      if (!normalized) return items;
+      return items.filter(item => {
+        const candidates = [
+          item.title,
+          window.translateAppText ? window.translateAppText(item.title, "fa") : item.title,
+          window.translateAppText ? window.translateAppText(item.title, "en") : item.title,
+          item.stateText || "",
+          window.translateAppText && item.stateText
+            ? window.translateAppText(item.stateText, "en")
+            : ""
+        ];
+        return candidates.join(" ").toLocaleLowerCase().includes(normalized);
+      });
+    }
+
     function draw(filtered) {
       container.replaceChildren();
 
@@ -1251,11 +1268,11 @@ function readMonthNotes() {
 
     const searchInput = list.querySelector("#librarySearch");
     searchInput.value = currentSearchQuery;
-    draw(items.filter(item => item.title.includes(currentSearchQuery)));
+    draw(filterItems(currentSearchQuery));
 
     searchInput.addEventListener("input", event => {
       currentSearchQuery = event.target.value.trim();
-      draw(items.filter(item => item.title.includes(currentSearchQuery)));
+      draw(filterItems(currentSearchQuery));
     });
 
     window.scrollTo(0, 0);
