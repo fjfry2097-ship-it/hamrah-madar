@@ -82,6 +82,8 @@ function languageSafeRemove(key) {
     "همراهی با فرازهایی از زیارت جامعه کبیره": "Daily reading of passages from Ziyarat Jami'a Kabira",
     "چله دعای سمات": "40 days with Dua Samat",
     "قرائت و زمزمه دعای سمات": "Reciting and quietly reflecting on Dua Samat",
+    "چله دعای عهد": "40 days with Dua Ahd",
+    "زمزمه روزانه دعای عهد و تجدید پیمان": "Daily recitation of Dua Ahd and renewal of commitment",
     "پیشرفت این چله از ابتدا شروع شود؟": "Restart this 40-day practice?",
     "ماه‌های بارداری": "Pregnancy months",
     "۞ قرآن و سوره‌ها": "۞ Quran and Surahs",
