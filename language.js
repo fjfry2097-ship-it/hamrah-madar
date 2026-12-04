@@ -412,6 +412,7 @@ function languageSafeRemove(key) {
     "ستایش مخصوص خداوند، پروردگار جهانیان است و درود خدا بر سرور ما محمد.": "Praise belongs to Allah, Lord of the worlds, and may Allah bless our master Muhammad.",
     "سلام بر شما ای خاندان نبوت و جایگاه رسالت.": "Peace be upon you, O Household of Prophethood and the station of the Message.",
     "سلام بر تو ای اباعبدالله، سلام بر تو ای فرزند رسول خدا.": "Peace be upon you, O Aba Abdillah; peace be upon you, O son of the Messenger of God.",
+    "با خروج از برنامه، قرائت متوقف شد؛ هر زمان خواستی می‌توانی دوباره پخش کنی.": "Playback paused when you left the app. You can resume whenever you wish.",
   };
 
   const reverse = Object.fromEntries(
