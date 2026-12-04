@@ -10,13 +10,14 @@
 | دعای توسل | https://shaheedmudassir.com/fa/library/tawassul | بحارالانوار؛ متن عربی کامل در صفحه |
 | دعای ندبه | https://shaheedmudassir.com/fa/library/nudba | مصباح الزائر ابن طاووس؛ المزار الکبیر ابن مشهدی |
 | زیارت وارث | https://shaheedmudassir.com/fa/library/warith | مصباح المتهجد شیخ طوسی؛ کامل الزیارات ابن قولویه |
-| زیارت عاشورا | https://hadana.ir/متن-کامل-زیارت-عاشورا-با-ترجمه-فارسی/ | پیوند متن کامل در برنامه |
-| دعای عهد | https://najaf.click/fa/mafatih/mf_5fff72d3e4c75ab9d876 | پیوند متن کامل در برنامه |
+| زیارت عاشورا | https://shaheedmudassir.com/fa/library/ashura | پیوند متن کامل در برنامه |
+| دعای عهد | https://shaheedmudassir.com/fa/library/ahd | پیوند متن کامل در برنامه |
 | دعای فرج (الهی عظم البلاء) | https://fa.al-shia.org/دعای-فرج/ | متن آغازین در برنامه؛ منبع، متن کامل و مأخذهای آن را معرفی می‌کند |
 | دعای سلامتی امام زمان (اللهم کن لولیک) | https://islamquest.net/fa/archive/fa48356/tmpl/component/printme/1 | متن مشهور دعا و بررسی اختلاف نسخه‌ها و مأخذها |
-| زیارت امین‌الله و زیارت آل‌یاسین | https://thaqalayn.com/duas | صفحه مرجع عمومی؛ تطبیق دقیق هر متن با نسخه مأخذ هنوز لازم است |
-| زیارت جامعه کبیره | https://www.duas.org/pdfs/Ziarat%20Jamia%20Kabira.pdf | فایل PDF متن زیارت |
-| دعای هفتم صحیفه سجادیه | https://sufism.ir/library-files/hazrate-sajjad/fa/sahifeh-sajjadiyeh-fa.pdf | متن عربی در نسخه PDF صحیفه؛ برای مقابله نهایی با نسخه چاپی نیازمند بررسی است |
+| زیارت امین‌الله | https://shaheedmudassir.com/fa/library/aminullah | کامل الزیارات ابن قولویه؛ مصباح المتهجد شیخ طوسی؛ متن عربی کامل در صفحه |
+| زیارت آل‌یاسین | https://shaheedmudassir.com/fa/library/alyasin | الاحتجاج طبرسی؛ المزار الکبیر ابن مشهدی؛ مصباح الزائر ابن طاووس؛ متن عربی کامل در صفحه |
+| زیارت جامعه کبیره | https://shaheedmudassir.com/fa/library/jamia | فایل PDF متن زیارت |
+| دعای هفتم صحیفه سجادیه | https://shaheedmudassir.com/fa/library/sahifa | متن عربی در نسخه PDF صحیفه؛ برای مقابله نهایی با نسخه چاپی نیازمند بررسی است |
 | دعای مشلول | https://najaf.click/fa/mafatih/mf_6f3fdaaa45509c360988 | متن عربی و ترجمه فارسی؛ متن کامل در پیوند منبع |
 
 ## وضعیت پیاده‌سازی
