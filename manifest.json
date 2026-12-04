@@ -7,7 +7,7 @@
   "display": "standalone",
   "background_color": "#fbfaf6",
   "theme_color": "#557b68",
-  "description": "دعاها و چله‌های دوران بارداری",
+  "description": "همراهی آرام در دوران بارداری با قرآن، دعا، زیارت، تنفس آرام و یادداشت‌های مادرانه.",
   "icons": [
     {
       "src": "assets/icon-192.png",
@@ -21,5 +21,7 @@
       "type": "image/svg+xml",
       "purpose": "any"
     }
-  ]
+  ],
+  "id": "./",
+  "scope": "./"
 }
