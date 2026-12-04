@@ -1,0 +1,84 @@
+const fs = require("node:fs");
+const path = require("node:path");
+
+function read(file) {
+  return fs.readFileSync(path.join(process.cwd(), file), "utf8");
+}
+function fail(message) {
+  console.error("QUALITY CHECK FAILED:", message);
+  process.exitCode = 1;
+}
+function unique(values) {
+  return values.length === new Set(values).size;
+}
+
+const html = read("index.html");
+const app = read("app.js");
+const dua = read("dua.js");
+const library = read("library.js");
+const language = read("language.js");
+const sw = read("sw.js");
+
+const htmlIds = [...html.matchAll(/\bid=["']([^"']+)["']/g)].map(match => match[1]);
+if (!unique(htmlIds)) fail("Duplicate id attributes in index.html");
+
+const appIds = [...app.matchAll(/\$\(["']([^"']+)["']\)/g)].map(match => match[1]);
+const missingAppIds = [...new Set(appIds.filter(id => !htmlIds.includes(id)))];
+if (missingAppIds.length) fail("app.js references missing HTML IDs: " + missingAppIds.join(", "));
+
+const scriptOrder = ["app.js", "dua.js", "library.js", "language.js"];
+const scriptPositions = scriptOrder.map(file => html.indexOf('src="' + file + '"'));
+if (scriptPositions.some(position => position < 0) || !scriptPositions.every((position, i) => i === 0 || position > scriptPositions[i - 1])) {
+  fail("Core scripts are missing or loaded in the wrong order");
+}
+
+const surahStart = library.indexOf("const surahs = [");
+const surahEnd = library.indexOf("];", surahStart);
+const surahBlock = surahStart >= 0 && surahEnd >= 0 ? library.slice(surahStart, surahEnd) : "";
+const surahIds = [...surahBlock.matchAll(/\["(\d+)",\s*"[^"]+"\]/g)].map(match => Number(match[1]));
+if (surahIds.length !== 114 || !surahIds.every((id, index) => id === index + 1)) {
+  fail("The Quran catalog must contain exactly 114 sequential surahs");
+}
+
+const duaStart = dua.indexOf("const duaItems = {");
+const duaEnd = dua.indexOf("\n};", duaStart);
+const duaBlock = duaStart >= 0 && duaEnd >= 0 ? dua.slice(duaStart, duaEnd) : "";
+const duaIds = [...duaBlock.matchAll(/^  ([a-zA-Z0-9_]+): \{/gm)].map(match => match[1]);
+const optionIds = [...dua.matchAll(/<option value="([^"]+)"/g)].map(match => match[1]);
+if (!duaIds.length || !unique(duaIds)) fail("Prayer data keys are missing or duplicated");
+if (!unique(optionIds)) fail("Prayer selector contains duplicate options");
+const unmatchedOptions = optionIds.filter(id => !duaIds.includes(id));
+const unmatchedData = duaIds.filter(id => !optionIds.includes(id));
+if (unmatchedOptions.length || unmatchedData.length) {
+  fail("Prayer data and selector do not match; missing data: " + unmatchedOptions.join(", ") + "; missing options: " + unmatchedData.join(", "));
+}
+for (const id of duaIds) {
+  const match = duaBlock.match(new RegExp("  " + id + ": \\{([\\s\\S]*?)\\n  \\},"));
+  const body = match?.[1] || "";
+  for (const field of ["title", "audio", "arabic", "translation", "source"]) {
+    if (!new RegExp("\\b" + field + ":").test(body)) fail("Prayer " + id + " is missing field " + field);
+  }
+  const source = body.match(/source:\s*"([^"]+)"/)?.[1] || "";
+  const audio = body.match(/audio:\s*"([^"]*)"/)?.[1] || "";
+  if (!/^https:\/\//.test(source)) fail("Prayer " + id + " has an invalid source URL");
+  if (audio && !/^https:\/\//.test(audio)) fail("Prayer " + id + " has an invalid audio URL");
+}
+
+const translationKeys = [...language.matchAll(/^\s*"([^"]+)"\s*:/gm)].map(match => match[1]);
+if (!unique(translationKeys)) fail("The translation dictionary contains duplicate keys");
+
+const assetsBlock = sw.match(/const ASSETS = \[([\s\S]*?)\];/)?.[1] || "";
+const assets = [...assetsBlock.matchAll(/"\.\/([^"]+)"/g)].map(match => match[1]).filter(file => file !== "");
+for (const asset of assets) {
+  if (!fs.existsSync(path.join(process.cwd(), asset))) fail("Service worker asset does not exist: " + asset);
+}
+
+if (!process.exitCode) {
+  console.log("Project consistency checks passed:");
+  console.log("- HTML IDs and app.js selectors");
+  console.log("- Core script loading order");
+  console.log("- All 114 Quran surahs");
+  console.log("- Prayer data, selector options, and source/audio URL formats");
+  console.log("- Unique translation keys");
+  console.log("- Service worker asset files");
+}
