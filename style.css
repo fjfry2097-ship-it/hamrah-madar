@@ -451,7 +451,7 @@ footer {
 .hero-divider::before, .hero-divider::after { content: ""; width: 54px; height: 1px; background: #decfc4; }
 .hero-promise { max-width: 430px; margin: 0 auto; color: #746b66; font-size: 13px; line-height: 2.1; }
 .hero-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 9px; margin: 18px 0 10px; }
-.hero-action { display: inline-block; padding: 9px 16px; border-radius: 24px; text-decoration: none; font-size: 12px; transition: transform .2s ease, box-shadow .2s ease; }
+.hero-action { display: inline-block; padding: 9px 16px; border-radius: 24px; text-decoration: none; font: inherit; font-size: 12px; cursor: pointer; transition: transform .2s ease, box-shadow .2s ease; }
 .hero-action:hover { transform: translateY(-2px); box-shadow: 0 5px 14px #745d4b18; }
 .hero-action-primary { background: #8b6a7c; color: white; }
 .hero-action-secondary { background: #fffaf7; border: 1px solid #e8d9d5; color: #76566a; }
