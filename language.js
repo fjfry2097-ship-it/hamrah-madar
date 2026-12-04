@@ -13,6 +13,7 @@ function languageSafeRemove(key) {
   "use strict";
 
   const translations = {
+    "حالت آفلاین: بخش‌های ذخیره‌شده برنامه در دسترس‌اند؛ دریافت آیات و پخش صوت به اینترنت نیاز دارد.": "Offline mode: saved app sections remain available; loading Quran verses and streaming audio requires an internet connection.",
     "همراه مادر": "Mother's Companion",
     "رفتن به محتوای اصلی": "Skip to main content",
     "لحظه آرامش": "A Moment of Calm",
