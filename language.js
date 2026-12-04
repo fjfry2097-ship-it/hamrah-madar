@@ -411,6 +411,7 @@ function languageSafeRemove(key) {
     "خدایا، از تو درخواست می‌کنم و به‌سوی تو روی می‌آورم به‌وسیله پیامبرت، پیامبر رحمت.": "O Allah, I ask You and turn to You through Your Prophet, the Prophet of mercy.",
     "ستایش مخصوص خداوند، پروردگار جهانیان است و درود خدا بر سرور ما محمد.": "Praise belongs to Allah, Lord of the worlds, and may Allah bless our master Muhammad.",
     "سلام بر شما ای خاندان نبوت و جایگاه رسالت.": "Peace be upon you, O Household of Prophethood and the station of the Message.",
+    "سلام بر تو ای اباعبدالله، سلام بر تو ای فرزند رسول خدا.": "Peace be upon you, O Aba Abdillah; peace be upon you, O son of the Messenger of God.",
   };
 
   const reverse = Object.fromEntries(
