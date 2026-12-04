@@ -384,6 +384,15 @@ function languageSafeRemove(key) {
     "سلام بر تو، ای امین خدا در زمین او و حجت او بر بندگانش.": "Peace be upon you, O trustee of God on His earth and His proof to His servants.",
     "سلام بر آل‌یاسین.": "Peace be upon the family of Yasin.",
     "سلام بر تو ای وارث آدم، برگزیده خدا.": "Peace be upon you, O heir of Adam, the chosen one of God.",
+    "خطا در دریافت متن سوره": "Error retrieving the surah text",
+    "متن سوره دریافت نشد": "The surah text could not be retrieved",
+    "این نخستین آیه سوره است.": "This is the first ayah of the surah.",
+    "به آخرین آیه سوره رسیده‌ای.": "You have reached the last ayah of the surah.",
+    "شمارنده چله از ابتدا شروع شود؟": "Restart the 40-day counter?",
+    "ذخیره‌سازی در این مرورگر در دسترس نیست؛ پیش از بستن صفحه، نوشته‌ات را کپی کن.": "Saving is unavailable in this browser; copy your writing before closing the page.",
+    "امکان پاک‌کردن ذخیره‌شده در این مرورگر فراهم نیست.": "The saved content cannot be cleared in this browser.",
+    "همراهی آرام در دوران بارداری؛ قرآن، دعاها و زیارت‌ها": "A calm companion through pregnancy, with the Quran, supplications, and ziyarat.",
+    "پخش قرائت قرآن": "Play Quran recitation",
   };
 
   const reverse = Object.fromEntries(
@@ -399,6 +408,8 @@ function languageSafeRemove(key) {
     if (language === "en") {
       let match = value.match(/^در حال پخش آیه\s*(\d+)\.\.\.$/);
       if (match) return "Playing ayah " + match[1] + "...";
+      match = value.match(/^پخش آیه\s*(\d+)$/);
+      if (match) return "Play ayah " + match[1];
       match = value.match(/^سوره بارگذاری شد؛\s*(\d+)\s*آیه$/);
       if (match) return "Surah loaded; " + match[1] + " verses";
       match = value.match(/^قرائت (.+) آماده پخش است\.$/);
@@ -406,6 +417,8 @@ function languageSafeRemove(key) {
     } else {
       let match = value.match(/^Playing ayah\s*(\d+)\.\.\.$/);
       if (match) return "در حال پخش آیه " + match[1] + "...";
+      match = value.match(/^Play ayah\s*(\d+)$/);
+      if (match) return "پخش آیه " + match[1];
       match = value.match(/^Surah loaded;\s*(\d+)\s*verses$/);
       if (match) return "سوره بارگذاری شد؛ " + match[1] + " آیه";
       match = value.match(/^Recitation (.+) is ready to play\.$/);
@@ -437,8 +450,11 @@ function languageSafeRemove(key) {
     });
 
     const dictionary = language === "en" ? translations : reverse;
-    root.querySelectorAll?.("[placeholder], [aria-label], [title]").forEach(element => {
-      ["placeholder", "aria-label", "title"].forEach(attribute => {
+    root.querySelectorAll?.("[placeholder], [aria-label], [title], meta[name='description']").forEach(element => {
+      const attributes = element.matches("meta[name='description']")
+        ? ["content"]
+        : ["placeholder", "aria-label", "title"];
+      attributes.forEach(attribute => {
         const value = element.getAttribute(attribute);
         if (value && dictionary[value]) {
           element.setAttribute(attribute, dictionary[value]);
