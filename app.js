@@ -419,7 +419,7 @@ function loadSelectedCheleh() {
   days = Math.min(40, Math.max(0, Number.parseInt(appSafeGet(prefix + "-days") || "0",10) || 0));
   try {
     const dates = JSON.parse(appSafeGet(prefix + "-dates") || "[]");
-    recordedDates = Array.isArray(dates) ? [...new Set(dates.filter(v => typeof v === "string" && /^\\d{4}-\\d{2}-\\d{2}$/.test(v)))] : [];
+    recordedDates = Array.isArray(dates) ? [...new Set(dates.filter(v => typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v)))] : [];
   } catch (_) { recordedDates = []; }
   days = Math.max(days, Math.min(40, recordedDates.length));
 }
