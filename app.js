@@ -149,6 +149,46 @@ function populateSurahSelect() {
   surahSelect.replaceChildren(fragment);
   surahSelect.value = quranSurahCatalog.some(([id]) => id === previous) ? previous : "19";
 }
+
+// جست‌وجوی سریع سوره بر اساس نام فارسی/عربی یا شماره
+const surahSearch = $("surahSearch");
+function normalizeSurahSearch(value) {
+  return String(value || "")
+    .replace(/[۰-۹]/g, digit => "۰۱۲۳۴۵۶۷۸۹".indexOf(digit))
+    .replace(/[٠-٩]/g, digit => "٠١٢٣٤٥٦٧٨٩".indexOf(digit))
+    .replace(/[\u064B-\u065F\u0670]/g, "")
+    .replace(/[يى]/g, "ی")
+    .replace(/ك/g, "ک")
+    .replace(/سوره/g, "")
+    .trim()
+    .toLowerCase();
+}
+function filterSurahOptions() {
+  if (!surahSelect) return;
+  const query = normalizeSurahSearch(surahSearch?.value);
+  const selected = surahSelect.value;
+  const matches = quranSurahCatalog.filter(([id, name]) => {
+    if (!query) return true;
+    const normalizedName = normalizeSurahSearch(name);
+    return id === query || id.includes(query) || normalizedName.includes(query);
+  });
+  const fragment = document.createDocumentFragment();
+  matches.forEach(([id, name]) => {
+    const option = document.createElement("option");
+    option.value = id;
+    option.textContent = name;
+    fragment.appendChild(option);
+  });
+  if (!matches.length) {
+    const option = document.createElement("option");
+    option.disabled = true;
+    option.textContent = "سوره‌ای پیدا نشد";
+    fragment.appendChild(option);
+  }
+  surahSelect.replaceChildren(fragment);
+  if (matches.some(([id]) => id === selected)) surahSelect.value = selected;
+  else if (matches.length) surahSelect.value = matches[0][0];
+}
 const reciterSelect = $("reciterSelect");
 const playButton = $("playQuran");
 const previousButton = $("previousAyah");
@@ -529,6 +569,9 @@ audio.addEventListener("pause", () => {
 if (retrySurah) {
   retrySurah.addEventListener("click", loadSurah);
 }
+
+// جست‌وجوی سوره بدون نیاز به پیمایش فهرست بلند
+if (surahSearch) surahSearch.addEventListener("input", filterSurahOptions);
 
 // تغییر سوره
 if (surahSelect) {
