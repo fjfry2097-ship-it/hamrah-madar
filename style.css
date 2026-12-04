@@ -1606,3 +1606,50 @@ body.english-ui .month-card summary { text-align: left; }
 .hero h1 { color: #fffef4 !important; }
 .hero-invocation, .hero .hero-subtitle, .hero-promise, .hero .hero-footnote { color: #fbfff4 !important; }
 .hero .hero-footnote, .install-hint { color: #f0f9e5 !important; }
+
+
+/* اصلاح مستقیم رنگ بخش چله‌های آرامش مادر */
+#cheleh {
+  background:
+    radial-gradient(ellipse at 92% 8%, #d9efbd 0, transparent 38%),
+    linear-gradient(145deg, #f5fbe9 0%, #e8f5d9 52%, #dff0d0 100%) !important;
+  border: 1px solid #b9d99b !important;
+  box-shadow: 0 9px 24px #6b9f3a18 !important;
+}
+#cheleh h2 {
+  color: #477d25 !important;
+}
+#cheleh > p {
+  color: #557743 !important;
+}
+#cheleh .cheleh-choice {
+  background: linear-gradient(145deg, #fbfff4, #eaf6dc) !important;
+  border-color: #c5dfa9 !important;
+  color: #426d2d !important;
+}
+#cheleh .cheleh-choice small {
+  color: #64834e !important;
+}
+#cheleh .cheleh-choice.active {
+  background: #d7edbd !important;
+  border: 2px solid #79b83f !important;
+  box-shadow: 0 5px 16px #679b3826 !important;
+}
+#cheleh .cheleh-choice.active strong {
+  color: #386c20 !important;
+}
+#cheleh .progress {
+  background: #d6e9c6 !important;
+}
+#cheleh .progress div {
+  background: linear-gradient(90deg, #a5d76b, #5f9f32) !important;
+}
+#cheleh #markDay {
+  background: linear-gradient(135deg, #79b83f, #5f9f32) !important;
+  color: #fff !important;
+}
+#cheleh #resetDays {
+  background: #f5faed !important;
+  color: #547a38 !important;
+  border: 1px solid #c5dfa9 !important;
+}
