@@ -115,7 +115,8 @@ async function loadSurah() {
       const verseNumber = document.createElement("span");
       verseNumber.className = "ayah-number";
       verseNumber.setAttribute("aria-hidden", "true");
-      verseNumber.textContent = new Intl.NumberFormat("fa-IR").format(ayah.numberInSurah);
+      verseNumber.dataset.numberValue = String(ayah.numberInSurah);
+      verseNumber.textContent = new Intl.NumberFormat(document.documentElement.lang === "en" ? "en-US" : "fa-IR").format(ayah.numberInSurah);
 
       const arabicText = document.createElement("span");
       arabicText.lang = "ar";
@@ -406,7 +407,8 @@ function renderDays() {
   const alreadyRecordedToday = recordedDates.includes(getLocalDateKey());
 
   if (count) {
-    count.textContent = new Intl.NumberFormat("fa-IR").format(days);
+    count.dataset.numberValue = String(days);
+    count.textContent = new Intl.NumberFormat(document.documentElement.lang === "en" ? "en-US" : "fa-IR").format(days);
   }
 
   if (bar) {
