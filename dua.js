@@ -175,6 +175,11 @@ const copyDuaText = document.getElementById("copyDuaText");
 
 let duaPlaybackRequestId = 0;
 
+// تغییر بخش برنامه، تلاش‌های پخش معلق دعای قبلی را بی‌اعتبار می‌کند.
+document.addEventListener("hamrah:sectionchange", () => {
+  duaPlaybackRequestId++;
+});
+
 function showDua() {
   // هر انتخاب تازه، تلاش‌های پخش قبلی را بی‌اعتبار می‌کند.
   duaPlaybackRequestId++;
@@ -320,6 +325,9 @@ duaAudio.addEventListener("ended", () => {
 });
 
 document.addEventListener("visibilitychange", () => {
+  if (document.hidden) {
+    duaPlaybackRequestId++;
+  }
   if (document.hidden && !duaAudio.paused) {
     duaAudio.pause();
     duaStatus.textContent = "با خروج از برنامه، قرائت متوقف شد؛ هر زمان خواستی می‌توانی دوباره پخش کنی.";
@@ -328,6 +336,7 @@ document.addEventListener("visibilitychange", () => {
 
 // توقف پخش دعا هنگام ترک صفحه، حتی اگر visibilitychange اجرا نشود.
 window.addEventListener("pagehide", () => {
+  duaPlaybackRequestId++;
   if (!duaAudio.paused) duaAudio.pause();
 });
 
