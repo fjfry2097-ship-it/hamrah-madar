@@ -1582,3 +1582,12 @@ body.english-ui .month-card summary { text-align: left; }
     transform: none !important;
   }
 }
+
+
+/* فهرست چله‌های آرامش مادر */
+.cheleh-choices { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:12px; margin:18px 0; }
+.cheleh-choice { display:flex; flex-direction:column; align-items:flex-start; gap:7px; text-align:right; padding:16px; border:1px solid #d0e3d2; border-radius:18px; background:linear-gradient(145deg,#fffdf8,#edf6ed); color:#294b36; cursor:pointer; }
+.cheleh-choice strong { font-size:16px; }
+.cheleh-choice small { color:#607966; font-size:13px; line-height:1.8; }
+.cheleh-choice.active { border:2px solid #5b9871; background:#e2f0e4; box-shadow:0 4px 14px rgba(55,111,80,.12); }
+#chelehCounter[hidden] { display:none !important; }
