@@ -432,7 +432,7 @@ function readAyahBookmarks() {
   try {
     const saved = JSON.parse(appSafeGet(ayahBookmarksKey) || "[]");
     ayahBookmarks = Array.isArray(saved) ? saved.filter(item =>
-      item && /^\\d+$/.test(String(item.surah)) &&
+      item && /^\d+$/.test(String(item.surah)) &&
       Number.isInteger(Number(item.ayah)) && Number(item.ayah) > 0
     ) : [];
   } catch (_) {
@@ -484,7 +484,33 @@ function renderAyahBookmarks() {
       );
       persistAyahBookmarks("نشانک حذف شد.");
     });
-    card.append(open, remove);
+    const note = document.createElement("textarea");
+    note.className = "bookmark-note";
+    note.rows = 2;
+    note.maxLength = 500;
+    note.placeholder = document.documentElement.lang === "en"
+      ? "Write a personal note about this ayah..."
+      : "یادداشت یا حس خودت درباره این آیه را بنویس...";
+    note.setAttribute("aria-label", document.documentElement.lang === "en"
+      ? `Personal note for ${item.name}, ayah ${item.ayah}`
+      : `یادداشت شخصی برای ${item.name} آیه ${item.ayah}`);
+    note.value = item.note || "";
+    const saveNote = document.createElement("button");
+    saveNote.type = "button";
+    saveNote.className = "bookmark-note-save";
+    saveNote.textContent = document.documentElement.lang === "en" ? "Save note" : "ذخیره یادداشت";
+    saveNote.addEventListener("click", () => {
+      const savedItem = ayahBookmarks.find(saved =>
+        String(saved.surah) === String(item.surah) && Number(saved.ayah) === Number(item.ayah)
+      );
+      if (!savedItem) return;
+      savedItem.note = note.value.trim();
+      persistAyahBookmarks(document.documentElement.lang === "en" ? "Note saved." : "یادداشت ذخیره شد.");
+    });
+    const details = document.createElement("div");
+    details.className = "bookmark-note-area";
+    details.append(note, saveNote);
+    card.append(open, remove, details);
     ayahBookmarksList.appendChild(card);
   });
 }
