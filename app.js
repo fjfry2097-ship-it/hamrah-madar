@@ -111,7 +111,7 @@ async function loadSurah() {
       verse.dataset.index = index;
       verse.setAttribute("role", "button");
       verse.setAttribute("tabindex", "0");
-      verse.setAttribute("aria-label", `پخش آیه ${ayah.numberInSurah}`);
+      verse.setAttribute("aria-label", `انتخاب و پخش آیه ${ayah.numberInSurah}`);
       verse.setAttribute("aria-pressed", "false");
 
       const verseNumber = document.createElement("span");
@@ -170,20 +170,24 @@ async function loadSurah() {
 // -------------------------
 
 function highlightAyah() {
-  document.querySelectorAll(".ayah").forEach((item) => {
+  if (!surahText) return;
+
+  surahText.querySelectorAll(".ayah").forEach((item) => {
     item.classList.remove("active");
     item.setAttribute("aria-pressed", "false");
+    item.removeAttribute("aria-current");
   });
 
-  const current = surahText?.querySelector(
+  const current = surahText.querySelector(
     `[data-index="${currentIndex}"]`
   );
 
   if (current) {
     current.classList.add("active");
     current.setAttribute("aria-pressed", "true");
+    current.setAttribute("aria-current", "location");
     current.scrollIntoView({
-      behavior: "smooth",
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
       block: "center"
     });
   }
