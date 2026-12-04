@@ -382,7 +382,7 @@ if (reciterSelect) {
 const chelehItems = {
   salavat: "چله صلوات",
   quran: "چله انس با قرآن",
-  estغfar: "چله استغفار",
+  estighfar: "چله استغفار",
   tawhid: "چله سوره توحید",
   shokr: "چله شکرگزاری",
   salam: "چله ذکر یا سلام",
