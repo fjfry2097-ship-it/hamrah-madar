@@ -180,9 +180,14 @@
       if (!deferredInstallPrompt) return;
       const promptEvent = deferredInstallPrompt;
       deferredInstallPrompt = null;
-      await promptEvent.prompt();
-      await promptEvent.userChoice;
-      installButton.hidden = true;
+      try {
+        await promptEvent.prompt();
+        await promptEvent.userChoice;
+      } catch (error) {
+        console.error("App installation prompt failed:", error);
+      } finally {
+        installButton.hidden = true;
+      }
     });
 
     window.addEventListener("appinstalled", () => {
