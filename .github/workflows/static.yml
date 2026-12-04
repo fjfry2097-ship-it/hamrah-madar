@@ -33,11 +33,16 @@ jobs:
         uses: actions/checkout@v7
       - name: Setup Pages
         uses: actions/configure-pages@v6
+      - name: Prepare public site files
+        run: |
+          mkdir -p _site/assets
+          cp index.html style.css app.js dua.js library.js language.js sw.js manifest.json _site/
+          cp assets/icon.svg assets/icon-192.png _site/assets/
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5
         with:
-          # Upload entire repository
-          path: '.'
+          path: '_site'
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
