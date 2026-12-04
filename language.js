@@ -600,6 +600,11 @@ function languageSafeRemove(key) {
     "متن و قرائت اینجا فرصتی برای انس با خداست؛ هر زمان که خواستی از آن بهره ببر.": "This text and recitation offer a moment to connect with God; return whenever you wish."
   };
 
+    "ای خدای من، بلا و گرفتاری بزرگ شده، پوشیدگی آشکار گشته، پرده کنار رفته، امید بریده، زمین تنگ شده و آسمان از رحمت بازداشته است. تویی یاور و پناه؛ شکایت به سوی توست و در سختی و آسایش بر تو تکیه می‌شود.\n\nخدایا، بر محمد و خاندان محمد، صاحبان امر که اطاعتشان را بر ما واجب کردی و مقامشان را به ما شناساندی، درود فرست؛ و به حق آنان، گشایشی فوری و نزدیک، به اندازه چشم برهم‌زدن یا نزدیک‌تر، برای ما فراهم کن.\n\nای محمد، ای علی، مرا کفایت کنید، زیرا شما دو تن کفایت‌کننده‌اید؛ و یاری‌ام کنید، زیرا شما دو تن یاورید. ای مولای ما، ای صاحب زمان، فریادرسی! فریادرسی! فریادرسی! به دادم برس، به دادم برس، به دادم برس؛ همین اکنون، همین اکنون، همین اکنون؛ شتاب، شتاب، شتاب، ای مهربان‌ترین مهربانان، به حق محمد و خاندان پاکش.": "O my God, the affliction has grown great, what was concealed has become manifest, the veil has been lifted, hope has dwindled, the earth has become constricted, and the sky has withheld its mercy. You are our helper and refuge; to You we turn in complaint, and upon You we rely in hardship and ease.\\n\\nO Allah, bless Muhammad and the family of Muhammad, the authorities whose obedience You have made incumbent upon us and whose station You have made known to us. By their right, grant us swift and near relief, as quickly as the blink of an eye or even sooner.\\n\\nO Muhammad, O Ali, suffice me, for you are sufficient; help me, for you are helpers. O our master, O Master of the Age: help, help, help! Come to my aid, come to my aid, come to my aid—now, now, now! Hasten, hasten, hasten, O Most Merciful of the merciful, for the sake of Muhammad and his pure family.",
+    "متن کامل دعا": "Complete supplication",
+    "گزیده آغازین دعا یا زیارت": "Opening excerpt of the supplication or ziyarat",
+    "بخش عربی، متن کامل یا گزیده آغازین دعا و زیارت را نمایش می‌دهد.": "The Arabic section displays either the complete text or an opening excerpt of a supplication or ziyarat.",
+
   const reverse = Object.fromEntries(
     Object.entries(translations).map(([fa, en]) => [en, fa])
   );
