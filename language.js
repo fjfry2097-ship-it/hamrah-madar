@@ -381,6 +381,9 @@ function languageSafeRemove(key) {
     "برای مطالعه متن کامل دعا یا زیارت، پیوند منبع را باز کن.": "Open the source link to read the full prayer or ziyarat.",
     "متن کامل دعا یا زیارت": "Full prayer or ziyarat text",
     "متن کامل دعا در پیوند منبع": "The full prayer text is available at the source link",
+    "سلام بر تو، ای امین خدا در زمین او و حجت او بر بندگانش.": "Peace be upon you, O trustee of God on His earth and His proof to His servants.",
+    "سلام بر آل‌یاسین.": "Peace be upon the family of Yasin.",
+    "سلام بر تو ای وارث آدم، برگزیده خدا.": "Peace be upon you, O heir of Adam, the chosen one of God.",
   };
 
   const reverse = Object.fromEntries(
