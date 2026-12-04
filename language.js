@@ -392,6 +392,7 @@ function languageSafeRemove(key) {
     "به آخرین آیه سوره رسیده‌ای.": "You have reached the last ayah of the surah.",
     "شمارنده چله از ابتدا شروع شود؟": "Restart the 40-day counter?",
     "ثبت روزها روی همین دستگاه نگهداری می‌شود.": "Completed days are saved on this device.",
+    "این همراهی کاملاً اختیاری است؛ اگر روزی ثبت نکردی، هیچ اشکالی ندارد و هر زمان خواستی می‌توانی ادامه بدهی.": "This practice is entirely optional. Missing a day is okay; you can continue whenever you wish.",
     "ذخیره‌سازی در این مرورگر در دسترس نیست؛ شمارنده پس از بستن صفحه باقی نمی‌ماند.": "Storage is unavailable in this browser; the counter will not be kept after closing the page.",
     "ذخیره روز انجام نشد؛ فضای ذخیره‌سازی مرورگر را بررسی کن.": "The day could not be saved; check your browser storage space.",
     "روز امروز روی همین دستگاه ذخیره شد.": "Today's entry was saved on this device.",
