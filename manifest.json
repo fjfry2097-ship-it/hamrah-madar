@@ -1,1 +1,19 @@
-{"name":"همراه مادر","short_name":"همراه مادر","lang":"fa","dir":"rtl","start_url":"./","display":"standalone","background_color":"#fbfaf6","theme_color":"#557b68","description":"دعاها و چله‌های دوران بارداری"}
+{
+  "name": "همراه مادر",
+  "short_name": "همراه مادر",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#fbfaf6",
+  "theme_color": "#557b68",
+  "description": "دعاها و چله‌های دوران بارداری",
+  "icons": [
+    {
+      "src": "assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
