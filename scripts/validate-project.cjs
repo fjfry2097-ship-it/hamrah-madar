@@ -130,13 +130,21 @@ if (!html.includes("beforeinstallprompt") || !html.includes('installButton.id = 
   fail("Native PWA installation prompt is missing");
 }
 if (!app.includes('arabicText.lang = "ar"')) fail("Quran verses are missing Arabic language metadata");
+if (!mobileCss.includes(".ayah {") ||
+    !mobileCss.includes("border: 1px solid #dce8d8;") ||
+    !mobileCss.includes("background: #ffffff;") ||
+    !mobileCss.includes(".ayah.active {") ||
+    !mobileCss.includes("border-color: #79b83f;")) {
+  fail("Quran verses must render as separate soft rectangular cards with a green active state");
+}
+
 if (!app.includes("quran-uthmani,fa.makarem,en.sahih") ||
     !app.includes("persianEdition.ayahs[index].text") ||
     !app.includes("englishEdition.ayahs[index].text") ||
     !app.includes('persianTranslation.lang = "fa"') ||
     !app.includes('englishTranslation.lang = "en"') ||
-    !css.includes(".english-ui .ayah-translation-fa { display: none; }") ||
-    !css.includes("body:not(.english-ui) .ayah-translation-en { display: none; }")) {
+    !mobileCss.includes(".english-ui .ayah-translation-fa { display: none; }") ||
+    !mobileCss.includes("body:not(.english-ui) .ayah-translation-en { display: none; }")) {
   fail("Every Quran ayah must display a correctly sourced Persian or English translation matching the selected app language");
 }
 if (!app.includes("Translations: Persian — Naser Makarem Shirazi; English — Saheeh International") ||

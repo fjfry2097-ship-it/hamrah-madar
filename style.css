@@ -352,11 +352,28 @@ footer {
 
 .ayah {
   display: block;
-  padding: 12px 10px;
-  margin: 0 0 12px;
-  border-radius: 12px;
-  transition: background .3s ease;
+  padding: 14px 13px;
+  margin: 0 0 14px;
+  border: 1px solid #dce8d8;
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: 0 2px 8px rgba(49, 91, 39, .06);
+  transition: background .3s ease, border-color .3s ease, box-shadow .3s ease;
   text-align: right;
+}
+
+.ayah-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  min-height: 28px;
+  padding: 2px 7px;
+  border-radius: 8px;
+  background: #f2f6ec;
+  color: #647d4d;
+  font-family: system-ui, sans-serif;
+  font-size: 13px;
 }
 
 .ayah-translation {
@@ -395,9 +412,10 @@ body:not(.english-ui) .ayah-translation-en { display: none; }
 }
 
 .ayah.active {
-  background: #e3f0e6;
+  background: #f2f8ed;
+  border-color: #79b83f;
   color: #244b35;
-  box-shadow: 0 0 0 2px #c5ddca;
+  box-shadow: 0 0 0 2px #dcebcf, 0 4px 12px rgba(49, 91, 39, .09);
 }
 
 .ayah-number {
