@@ -386,6 +386,12 @@ const count = $("count");
 const bar = $("progressBar");
 const markDay = $("markDay");
 const resetDays = $("resetDays");
+const chelehStatus = $("chelehStatus");
+const storageProbeKey = "hamrah-madar-storage-probe";
+const storageAvailable = appSafeSet(storageProbeKey, "1") && appSafeRemove(storageProbeKey);
+if (!storageAvailable && chelehStatus) {
+  chelehStatus.textContent = "ذخیره‌سازی در این مرورگر در دسترس نیست؛ شمارنده پس از بستن صفحه باقی نمی‌ماند.";
+}
 
 function getLocalDateKey() {
   const now = new Date();
@@ -407,21 +413,34 @@ function renderDays() {
   }
 
   if (markDay) {
-    markDay.disabled = days >= 40 || alreadyRecordedToday;
+    markDay.disabled = days >= 40 || alreadyRecordedToday || !storageAvailable;
     markDay.textContent = days >= 40
       ? "چله کامل شد"
       : alreadyRecordedToday ? "امروز ثبت شده" : "ثبت یک روز";
   }
+  if (resetDays) resetDays.disabled = !storageAvailable;
 }
 
 if (markDay) {
   markDay.addEventListener("click", () => {
     const today = getLocalDateKey();
     if (days >= 40 || recordedDates.includes(today)) return;
-    days = Math.min(40, days + 1);
-    recordedDates.push(today);
-    appSafeSet(key, String(days));
-    appSafeSet(datesKey, JSON.stringify(recordedDates));
+    const nextDays = Math.min(40, days + 1);
+    const nextDates = [...recordedDates, today];
+    const datesSaved = appSafeSet(datesKey, JSON.stringify(nextDates));
+    const daysSaved = datesSaved && appSafeSet(key, String(nextDays));
+
+    if (!daysSaved) {
+      appSafeSet(datesKey, JSON.stringify(recordedDates));
+      if (chelehStatus) {
+        chelehStatus.textContent = "ذخیره روز انجام نشد؛ فضای ذخیره‌سازی مرورگر را بررسی کن.";
+      }
+      return;
+    }
+
+    days = nextDays;
+    recordedDates = nextDates;
+    if (chelehStatus) chelehStatus.textContent = "روز امروز روی همین دستگاه ذخیره شد.";
     renderDays();
   });
 }
@@ -429,10 +448,18 @@ if (markDay) {
 if (resetDays) {
   resetDays.addEventListener("click", () => {
     if (confirm("شمارنده چله از ابتدا شروع شود؟")) {
+      const datesSaved = appSafeSet(datesKey, "[]");
+      const daysSaved = datesSaved && appSafeSet(key, "0");
+      if (!daysSaved) {
+        appSafeSet(datesKey, JSON.stringify(recordedDates));
+        if (chelehStatus) {
+          chelehStatus.textContent = "بازنشانی ذخیره نشد؛ فضای ذخیره‌سازی مرورگر را بررسی کن.";
+        }
+        return;
+      }
       days = 0;
       recordedDates = [];
-      appSafeSet(key, "0");
-      appSafeSet(datesKey, "[]");
+      if (chelehStatus) chelehStatus.textContent = "شمارنده چله از ابتدا آغاز شد.";
       renderDays();
     }
   });
