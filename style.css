@@ -1598,11 +1598,11 @@ body.english-ui .month-card summary { text-align: left; }
   background:
     radial-gradient(circle at 14% 18%, #ffffff38 0 2px, transparent 3px),
     radial-gradient(circle at 86% 68%, #ffffff30 0 3px, transparent 4px),
-    linear-gradient(145deg, #5f9f32 0%, #79b83f 52%, #a1cf62 100%);
-  box-shadow: 0 10px 26px #5f9f3226;
-  border-bottom: 1px solid #c8dfa9;
+    linear-gradient(145deg, #5f9f32 0%, #79b83f 52%, #a1cf62 100%) !important;
+  box-shadow: 0 10px 26px #5f9f3226 !important;
+  border-bottom: 1px solid #c8dfa9 !important;
 }
-.hero .logo { color: #5f9635; }
-.hero h1 { color: #fffef4; }
-.hero-invocation, .hero .hero-subtitle, .hero-promise, .hero .hero-footnote { color: #fbfff4; }
-.hero .hero-footnote, .install-hint { color: #f0f9e5; }
+.hero .logo { color: #5f9635 !important; }
+.hero h1 { color: #fffef4 !important; }
+.hero-invocation, .hero .hero-subtitle, .hero-promise, .hero .hero-footnote { color: #fbfff4 !important; }
+.hero .hero-footnote, .install-hint { color: #f0f9e5 !important; }
