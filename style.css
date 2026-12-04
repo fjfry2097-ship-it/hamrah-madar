@@ -1228,3 +1228,91 @@ input:focus-visible, textarea:focus-visible {
   .section h2, .panel h2 { font-size: 21px; }
   .tile { min-height: 118px; padding: 14px 12px; }
 }
+
+
+/* افزایش ملایم اما محسوسِ غلظت رنگ‌ها طبق بازخورد کاربر */
+:root {
+  --green: #23804b;
+  --deep: #145b35;
+  --pale: #cce8d1;
+  --cream: #e6f3e5;
+  --ink: #193f2b;
+  --muted: #456b50;
+  --line: #a9d2b1;
+}
+body {
+  background:
+    radial-gradient(ellipse at 0% 12%, #f5dce2 0, transparent 26%),
+    radial-gradient(ellipse at 100% 70%, #c5e4cb 0, transparent 32%),
+    #e5f2e3;
+  color: #193f2b;
+}
+.hero {
+  background:
+    radial-gradient(ellipse at 12% 18%, #fff8ed 0%, #f8f2e5 22%, transparent 52%),
+    radial-gradient(ellipse at 92% 8%, #c3e4cb 0%, transparent 38%),
+    linear-gradient(145deg, #cce8d1 0%, #f0f5df 52%, #b8dbbf 100%);
+  border-bottom: 1px solid #9fcda9;
+}
+.hero h1, .section h2, .panel h2, .welcome h2,
+#quran h2, #duas h2, #cheleh h2, #months h2 {
+  color: #145b35;
+}
+.hero .hero-subtitle, .hero-promise, .section p, .panel p {
+  color: #365f43;
+}
+.hero-action-primary,
+#duas .calm-start, #quran .player-controls button,
+#cheleh button, #quran #retrySurah,
+body .library-screen .library-back,
+body .library-screen .mother-prayer-copy,
+body .library-screen .calm-start {
+  background: linear-gradient(135deg, #319456, #145b35);
+  border-color: #8fc69a;
+}
+.main-nav a, .tile, .section, .panel, .welcome,
+body .library-screen .library-card,
+body .library-screen .library-item,
+body .library-screen .mother-prayer-card {
+  border-color: #acd4b4;
+  background: linear-gradient(145deg, #fffdf3, #dcefdc);
+}
+.tile b, .tile span, .main-nav a, .bottom-nav a,
+.library-bottom button { color: #145b35; }
+#quran, #duas, #cheleh, #months {
+  border-color: #a5cfad;
+  background:
+    radial-gradient(circle at 100% 0%, #f4dce1 0, transparent 25%),
+    linear-gradient(155deg, #fffdf1 0%, #e6f3e2 58%, #d2e9d4 100%);
+}
+#duas #duaArabic,
+#quran .quran-verses,
+body .library-screen .mother-prayer-arabic,
+body .library-screen .calm-dhikr {
+  background: linear-gradient(145deg, #d9eedc, #f8f5e8);
+  border-color: #acd4b4;
+  color: #164b2e;
+}
+#duas #duaTranslation,
+#duas #duaStatus, #quran #quranStatus {
+  border-color: #c4dfc8;
+  color: #315d3d;
+}
+#quran .ayah.active { background: #bfe2c5; color: #124c2c; }
+#cheleh .progress { background: #cfe5d0; }
+#cheleh .progress div { background: linear-gradient(90deg, #62b879, #145b35); }
+body .library-screen {
+  border-color: #acd4b4;
+  background:
+    radial-gradient(circle at 8% 4%, #f4dce1 0, transparent 27%),
+    radial-gradient(circle at 95% 95%, #cce8d1 0, transparent 34%),
+    linear-gradient(155deg, #fffdf2 0%, #e5f2e3 58%, #d4e9d6 100%);
+}
+body .library-screen .library-heading h2,
+body .library-screen .mother-prayer-card h3,
+body .library-screen .calm-dhikr strong { color: #145b35; }
+@media (prefers-reduced-motion: no-preference) {
+  .tile, .section, .panel, .library-card, .library-item {
+    transition: background-color .2s ease, box-shadow .2s ease, transform .2s ease;
+  }
+}
