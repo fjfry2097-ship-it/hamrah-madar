@@ -25,6 +25,7 @@ const htmlIds = [...html.matchAll(/\bid=["']([^"']+)["']/g)].map(match => match[
 if (!unique(htmlIds)) fail("Duplicate id attributes in index.html");
 if (!html.includes('<nav class="main-nav" aria-label="ناوبری اصلی همراه مادر">')) fail("Main navigation is missing its accessible label");
 if (!html.includes('<a class="skip-link" href="#main-content">رفتن به محتوای اصلی</a>') || !html.includes('<main id="main-content">') || !read("style.css").includes(".skip-link:focus")) fail("Keyboard skip link or focus styling is missing");
+if (!language.includes('"رفتن به محتوای اصلی": "Skip to main content"')) fail("Skip link English translation is missing");
 
 const appIds = [...app.matchAll(/\$\(["']([^"']+)["']\)/g)].map(match => match[1]);
 const missingAppIds = [...new Set(appIds.filter(id => !htmlIds.includes(id)))];
