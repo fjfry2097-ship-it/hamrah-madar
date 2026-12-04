@@ -392,7 +392,8 @@ const chelehItems = {
   ashura: "چله زیارت عاشورا",
   tawassul: "چله دعای توسل",
   jamiakabira: "چله زیارت جامعه کبیره",
-  samat: "چله دعای سمات"
+  samat: "چله دعای سمات",
+  ahd: "چله دعای عهد"
 };
 const selectedKey = "hamrah-madar-selected-cheleh";
 let selectedCheleh = appSafeGet(selectedKey) || "";
