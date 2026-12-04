@@ -32,6 +32,9 @@ function readMonthNotes() {
   const months = document.getElementById("months");
   const calm = document.createElement("section");
   const pregnancyQuran = document.createElement("section");
+  const noorShield = document.createElement("section");
+  noorShield.id = "noorShield";
+  noorShield.className = "library-screen section library-hidden";
   const heartNotes = document.createElement("section");
   const motherWhispers = document.createElement("section");
   const motherPrayer = document.createElement("section");
@@ -52,6 +55,7 @@ function readMonthNotes() {
   if (!main || !quran || !duas) return;
   main.appendChild(calm);
   main.appendChild(pregnancyQuran);
+  main.appendChild(noorShield);
   main.appendChild(heartNotes);
   main.appendChild(motherWhispers);
   main.appendChild(motherPrayer);
@@ -728,6 +732,12 @@ function readMonthNotes() {
           <small>تنفس آرام، ذکر و پیوند مادر و فرزند</small>
         </button>
 
+        <button class="library-card" data-category="noorShield">
+          <span class="symbol">✧</span>
+          <strong>آیات آرامش و پناه‌جویی</strong>
+          <small>آیت‌الکرسی، اخلاص، فلق و ناس</small>
+        </button>
+
         <button class="library-card" data-category="quran">
           <span class="symbol">۞</span>
           <strong>فهرست سوره‌ها</strong>
@@ -1185,6 +1195,11 @@ function readMonthNotes() {
       return;
     }
 
+    if (category === "noorShield") {
+      showNoorShield();
+      return;
+    }
+
     if (category === "calm") {
       showCalmMoment();
       return;
@@ -1220,6 +1235,50 @@ function readMonthNotes() {
     renderList(items);
   }
 
+
+  // مجموعه‌ای برای قرائت و پناه‌جویی؛ بدون وعده اثر قطعی یا درمانی
+  function showNoorShield() {
+    hideAll();
+    noorShield.classList.remove("library-hidden");
+    noorShield.innerHTML = `
+      <button type="button" class="library-back" id="noorBack">← بازگشت به فهرست</button>
+      <div class="noor-heading">
+        <span class="noor-symbol">✧</span>
+        <h2>آیات آرامش و پناه‌جویی</h2>
+        <p>چند آیه و سوره برای لحظه‌های خلوت، یاد خدا و آرام‌گرفتن دل</p>
+      </div>
+      <p class="noor-intro">هر بخش را که دوست داری انتخاب کن. متن و قرائت از بخش قرآن برنامه باز می‌شود.</p>
+      <div class="noor-verse-list">
+        <button type="button" class="noor-verse" data-surah="2">
+          <strong>آیت‌الکرسی</strong>
+          <span>سوره بقره، آیه ۲۵۵</span>
+          <small>پس از بازشدن سوره بقره، به آیه ۲۵۵ برو.</small>
+        </button>
+        <button type="button" class="noor-verse" data-surah="112">
+          <strong>سوره اخلاص</strong>
+          <span>توحید و یگانگی خداوند</span>
+        </button>
+        <button type="button" class="noor-verse" data-surah="113">
+          <strong>سوره فلق</strong>
+          <span>پناه‌جویی به پروردگار سپیده‌دم</span>
+        </button>
+        <button type="button" class="noor-verse" data-surah="114">
+          <strong>سوره ناس</strong>
+          <span>پناه‌جویی به پروردگار مردم</span>
+        </button>
+      </div>
+      <p class="noor-note">این مجموعه برای انس با قرآن و آرامش معنوی فراهم شده است؛ جایگزین مراقبت پزشکی یا تضمین‌کننده نتیجه‌ای خاص نیست.</p>
+    `;
+    noorShield.querySelector("#noorBack").addEventListener("click", showHome);
+    noorShield.querySelectorAll("[data-surah]").forEach(button => {
+      button.addEventListener("click", () => {
+        const id = button.dataset.surah;
+        const title = surahs.find(item => item[0] === id)?.[1] || "قرآن";
+        openReader({ id, title, type: "quran" });
+      });
+    });
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
 
   // لحظه آرامش مادر: تجربه‌ای اختیاری و بدون اجبار
   function showCalmMoment() {
