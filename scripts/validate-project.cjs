@@ -128,7 +128,7 @@ if (missingPrayerTranslations.length) {
   fail("Prayer translations are missing English entries: " + missingPrayerTranslations.join(" | "));
 }
 const catalogStart = library.indexOf("const duaCatalog = {");
-const catalogEnd = library.indexOf("\n  const categoryTitles", catalogStart);
+const catalogEnd = library.indexOf("const categoryTitles", catalogStart);
 const catalogBlock = catalogStart >= 0 && catalogEnd >= 0 ? library.slice(catalogStart, catalogEnd) : "";
 const catalogIds = [...catalogBlock.matchAll(/id:\s*"([a-zA-Z0-9_]+)"/g)].map(match => match[1]);
 const missingCatalogData = catalogIds.filter(id => !duaIds.includes(id));
