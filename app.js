@@ -948,7 +948,7 @@ window.addEventListener("focus", renderDays);
     return `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,"0")}-${String(now.getDate()).padStart(2,"0")}`;
   };
   const dateDays = value => {
-    if (!value || !/^\\d{4}-\\d{2}-\\d{2}$/.test(value)) return NaN;
+    if (!value || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return NaN;
     const parts = value.split("-").map(Number);
     return Math.floor(Date.UTC(parts[0], parts[1]-1, parts[2]) / 86400000);
   };
