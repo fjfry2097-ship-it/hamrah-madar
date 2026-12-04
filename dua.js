@@ -36,35 +36,35 @@ const duaItems = {
     audio: "https://eheyat.com/wp-content/uploads/2023/07/Ali-Fani-Ziyarate-Ashura-320.mp3",
     arabic: "اَلسَّلامُ عَلَیْکَ یا اَباعَبْدِاللهِ، اَلسَّلامُ عَلَیْکَ یَابْنَ رَسُولِ اللهِ",
     translation: "سلام بر تو ای اباعبدالله، سلام بر تو ای فرزند رسول خدا.",
-    source: "https://hadana.ir/متن-کامل-زیارت-عاشورا-با-ترجمه-فارسی/"
+    source: "https://shaheedmudassir.com/fa/library/ashura"
   },
   aminullah: {
     title: "زیارت امین‌الله",
     audio: "",
     arabic: "السَّلَامُ عَلَيْكَ يَا أَمِينَ اللَّهِ فِي أَرْضِهِ وَحُجَّتَهُ عَلَى عِبَادِهِ",
     translation: "سلام بر تو، ای امین خدا در زمین او و حجت او بر بندگانش.",
-    source: "https://thaqalayn.com/duas"
+    source: "https://shaheedmudassir.com/fa/library/aminullah"
   },
   alyasin: {
     title: "زیارت آل‌یاسین",
     audio: "",
     arabic: "سَلَامٌ عَلَىٰ آلْ يَاسِينَ",
     translation: "سلام بر آل‌یاسین.",
-    source: "https://thaqalayn.com/duas"
+    source: "https://shaheedmudassir.com/fa/library/alyasin"
   },
   jamiakabira: {
     title: "زیارت جامعه کبیره",
     audio: "",
     arabic: "السَّلَامُ عَلَيْكُمْ يَا أَهْلَ بَيْتِ النُّبُوَّةِ وَمَوْضِعَ الرِّسَالَةِ",
     translation: "سلام بر شما ای خاندان نبوت و جایگاه رسالت.",
-    source: "https://www.duas.org/pdfs/Ziarat%20Jamia%20Kabira.pdf"
+    source: "https://shaheedmudassir.com/fa/library/jamia"
   },
   ahd: {
     title: "دعای عهد",
     audio: "",
     arabic: "اللّٰهُمَّ رَبَّ النُّورِ الْعَظِيمِ وَرَبَّ الْكُرْسِيِّ الرَّفِيعِ وَرَبَّ الْبَحْرِ الْمَسْجُورِ",
     translation: "خدایا، ای پروردگار نور بزرگ، کرسی بلند و دریای سرشار...",
-    source: "https://najaf.click/fa/mafatih/mf_5fff72d3e4c75ab9d876"
+    source: "https://shaheedmudassir.com/fa/library/ahd"
   },
   faraj: {
     title: "دعای فرج (الهی عظم البلاء)",
@@ -85,7 +85,7 @@ const duaItems = {
     audio: "",
     arabic: "يَا مَنْ تُحَلُّ بِهِ عُقَدُ الْمَكَارِهِ، وَيَا مَنْ يَفْثَأُ بِهِ حَدُّ الشَّدَائِدِ، وَيَا مَنْ يُلْتَمَسُ مِنْهُ الْمَخْرَجُ إِلَى رَوْحِ الْفَرَجِ.",
     translation: "ای آن‌که گره دشواری‌ها به دست تو گشوده می‌شود، و تندی سختی‌ها به لطف تو فرو می‌نشیند، و راه رهایی و آسایش از سوی تو جسته می‌شود.",
-    source: "https://sufism.ir/library-files/hazrate-sajjad/fa/sahifeh-sajjadiyeh-fa.pdf"
+    source: "https://shaheedmudassir.com/fa/library/sahifa"
   },
   mashlul: {
     title: "دعای مشلول",
