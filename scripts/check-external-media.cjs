@@ -94,4 +94,8 @@ async function pool(items, kind, limit = 4) {
   for (const result of results.filter(r => !r.valid)) {
     console.log(`::warning title=External link needs review::${result.kind}: ${result.title} — ${result.url} (${result.status || result.error || "unavailable"})`);
   }
+  if (results.some(result => !result.valid)) {
+    console.error("One or more external text/audio links failed validation.");
+    process.exitCode = 1;
+  }
 })();
