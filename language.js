@@ -353,6 +353,7 @@ function languageSafeRemove(key) {
     "مطالعه متن کامل دعا یا زیارت": "Read the complete prayer or ziyarat",
     "متن و قرائت اینجا فرصتی برای انس و خلوت با خداست؛ هر زمان که خواستی از آن بهره ببر.": "The text and recitation are here for a quiet moment with God, whenever you wish.",
     "برای مطالعه متن کامل، پیوند متن دعا در دسترس توست.": "The link to the complete prayer is here for you.",
+    "متن کامل از پیوند منبع در دسترس است؛ وجود ترجمه فارسی در همه منابع یکسان نیست.": "The complete text is available through the source link; Persian translations are not available consistently across all sources.",
     "فایل‌های صوتی از پیوندهای بیرونی دریافت می‌شوند؛ ممکن است دسترسی آن‌ها به اینترنت و فعال بودن منبع وابسته باشد.": "Audio files are loaded from external links; availability may depend on your internet connection and whether the source is online.",
     "بخش عربی، آغاز دعا یا زیارت را نمایش می‌دهد.": "The Arabic section displays the opening of the prayer or ziyarat.",
     "گزیده آغازین دعا یا زیارت": "Opening excerpt of the prayer or ziyarat",
