@@ -24,6 +24,13 @@ const deployWorkflow = read(".github/workflows/static.yml");
 const htmlIds = [...html.matchAll(/\bid=["']([^"']+)["']/g)].map(match => match[1]);
 if (!unique(htmlIds)) fail("Duplicate id attributes in index.html");
 if (!html.includes('<nav class="main-nav" aria-label="ناوبری اصلی همراه مادر">')) fail("Main navigation is missing its accessible label");
+if (!html.includes('name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"')) fail("Mobile viewport must support safe-area insets");
+const mobileCss = read("style.css");
+if (!mobileCss.includes("min-height: 44px") || !mobileCss.includes("font-size: 16px") ||
+    !mobileCss.includes("env(safe-area-inset-top)") || !mobileCss.includes("env(safe-area-inset-bottom)")) {
+  fail("Mobile touch targets, input sizing, or safe-area spacing are missing");
+}
+if (!sw.includes('hamrah-madar-v94')) fail("Service worker cache version was not refreshed for mobile changes");
 if (!html.includes('<a class="skip-link" href="#main-content">رفتن به محتوای اصلی</a>') || !html.includes('<main id="main-content">') || !read("style.css").includes(".skip-link:focus")) fail("Keyboard skip link or focus styling is missing");
 if (!language.includes('"رفتن به محتوای اصلی": "Skip to main content"')) fail("Skip link English translation is missing");
 
