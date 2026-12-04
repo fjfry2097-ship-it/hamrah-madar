@@ -1217,9 +1217,9 @@ function readMonthNotes() {
         <p>چند لحظه مکث؛ بدون عجله و بدون هیچ اجباری</p>
       </div>
       <div class="calm-breath-wrap">
-        <div class="calm-breath" id="calmBreath"><span>آرام</span></div>
+        <div class="calm-breath" id="calmBreath" role="img" aria-label="راهنمای تنفس"><span>آرام</span></div>
       </div>
-      <p class="calm-guidance" id="calmGuidance">اگر راحتی، دم آرام و بی‌فشار بگیر؛ سپس به‌آرامی بازدم کن. نفس را حبس نکن.</p>
+      <p class="calm-guidance" id="calmGuidance" role="status" aria-live="polite">اگر راحتی، دم آرام و بی‌فشار بگیر؛ سپس به‌آرامی بازدم کن. نفس را حبس نکن.</p>
       <button class="calm-start" id="calmStart" type="button">شروع تنفس آرام</button>
       <div class="calm-dhikr">
         <span>ذکر آرام این لحظه</span>
