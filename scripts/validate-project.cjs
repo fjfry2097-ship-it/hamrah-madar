@@ -39,7 +39,10 @@ if (!deployWorkflow.includes("path: '_site'") || deployWorkflow.includes("path: 
 }
 
 if (!html.includes('id="chelehStatus"') || !app.includes("const storageAvailable =") ||
-    !app.includes("datesSaved && appSafeSet(key")) {
+    !app.includes("datesSaved && appSafeSet(key") ||
+    !app.includes("new Set(parsedDates.filter") ||
+    !app.includes("Math.max(days, Math.min(40, recordedDates.length))")) {
+
   fail("The 40-day tracker must report and safely handle storage failures");
 }
 if (!html.includes('id="retrySurah"') || !app.includes("retrySurah.addEventListener")) {
