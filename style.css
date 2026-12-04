@@ -2122,3 +2122,31 @@ body.english-ui .diary-entry-heading, body.english-ui .diary-entries-heading { t
   outline: 3px solid #8dbb5c;
   outline-offset: 2px;
 }
+
+/* بهبود دسترس‌پذیری و لمس کارت‌های ماه‌های بارداری */
+.month-card {
+  transition: border-color .18s ease, box-shadow .18s ease, background-color .18s ease;
+}
+.month-card summary {
+  min-height: 58px;
+  -webkit-tap-highlight-color: transparent;
+}
+.month-card summary:focus-visible {
+  outline: 3px solid #79b83f;
+  outline-offset: -3px;
+  border-radius: 15px;
+}
+.month-card[open] {
+  border-color: #79b83f;
+  background: linear-gradient(145deg, #fffef9, #e8f3df);
+  box-shadow: 0 6px 18px rgba(67, 111, 48, .13);
+}
+@media (hover: hover) {
+  .month-card:not([open]):hover {
+    border-color: #9cbe83;
+    box-shadow: 0 6px 16px rgba(67, 111, 48, .10);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .month-card { transition: none; }
+}
