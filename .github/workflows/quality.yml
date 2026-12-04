@@ -48,3 +48,6 @@ jobs:
           }
           console.log('All referenced local assets exist');
           NODE
+
+      - name: Run project consistency tests
+        run: node scripts/validate-project.cjs
