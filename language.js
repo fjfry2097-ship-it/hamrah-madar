@@ -14,6 +14,7 @@ function languageSafeRemove(key) {
 
   const translations = {
     "همراه مادر": "Mother's Companion",
+    "رفتن به محتوای اصلی": "Skip to main content",
     "لحظه آرامش": "A Moment of Calm",
     "تنفس آرام، ذکر و پیوند مادر و فرزند": "Gentle breathing, dhikr, and the bond between mother and child",
     "لحظه‌ای برای آرامش دل مادر": "A moment of peace for a mother's heart",
