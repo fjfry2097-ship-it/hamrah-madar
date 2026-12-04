@@ -30,7 +30,18 @@ if (!mobileCss.includes("min-height: 44px") || !mobileCss.includes("font-size: 1
     !mobileCss.includes("env(safe-area-inset-top)") || !mobileCss.includes("env(safe-area-inset-bottom)")) {
   fail("Mobile touch targets, input sizing, or safe-area spacing are missing");
 }
-if (!sw.includes('hamrah-madar-v148')) fail("Service worker cache version was not refreshed for mobile changes");
+if (!sw.includes('hamrah-madar-v149')) fail("Service worker cache version was not refreshed for mobile changes");
+if (!mobileCss.includes("--green: #79b83f") || !mobileCss.includes("--deep: #315b27") ||
+    !mobileCss.includes("--pale: #e8f3df") || !mobileCss.includes(".hero")) {
+  fail("The approved grassy-green palette must remain consistent across the app");
+}
+const bottomNavIds = ["libraryHomeBtn", "libraryQuranBtn", "libraryDuaBtn", "libraryMonthsBtn", "libraryDiaryBtn"];
+if (bottomNavIds.some(id => !library.includes('id="' + id + '"'))) {
+  fail("The five-item bottom navigation is incomplete");
+}
+if (!library.includes('aria-label="ماه‌های بارداری"') || !library.includes('aria-label="دفترچه مادرانه"')) {
+  fail("The new bottom navigation actions must retain accessible labels");
+}
 if (!app.includes('if (document.hidden)') || !app.includes('audio.pause();')) fail("Quran audio must pause when the app is backgrounded");
 if (!dua.includes('document.addEventListener("visibilitychange"') || !dua.includes("duaAudio.pause();")) fail("Dua recitation must pause when the app is backgrounded");
 if (!app.includes('window.addEventListener("pagehide"') || !dua.includes('window.addEventListener("pagehide"')) {
