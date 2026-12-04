@@ -219,6 +219,21 @@ if (!catalogIds.length || missingCatalogData.length) {
   fail("Prayer/ziyarat catalog entries are missing matching data: " + missingCatalogData.join(", "));
 }
 
+const diaryDraftKey = "hamrah-madar-mother-diary-draft";
+const diaryAutosaveChecks = [
+  [app.includes(diaryDraftKey), "Diary draft storage key"],
+  [/function saveDiaryDraft\\s*\\(/.test(app), "Diary draft autosave function"],
+  [/function clearDiaryDraft\\s*\\(/.test(app), "Diary draft clear function"],
+  [/appSafeSet\\(diaryDraftKey, JSON\\.stringify\\(draft\\)\\)/.test(app), "Diary draft persistence"],
+  [/JSON\\.parse\\(appSafeGet\\(diaryDraftKey\\)/.test(app), "Diary draft restoration"],
+  [/addEventListener\\(\\"input\\", saveDiaryDraft\\)/.test(app), "Diary input autosave"],
+  [/addEventListener\\(\\"change\\", saveDiaryDraft\\)/.test(app), "Diary change autosave"],
+  [/appSafeRemove\\(diaryDraftKey\\)/.test(app), "Diary draft cleanup"]
+];
+for (const [passed, description] of diaryAutosaveChecks) {
+  if (!passed) fail("Mother diary autosave check failed: " + description);
+}
+
 for (const size of [192, 512]) {
   const icon = (manifest.icons || []).find(item => item.sizes === size + "x" + size);
   if (!icon) {
@@ -256,6 +271,7 @@ if (!process.exitCode) {
   console.log("- Core script loading order");
   console.log("- All 114 Quran surahs");
   console.log("- All 13 prayer/ziyarat catalog entries and source/audio URL formats");
+  console.log("- Mother diary autosave, restoration, and cleanup");
   console.log("- Unique translation keys");
   console.log("- Service worker asset files");
 }
