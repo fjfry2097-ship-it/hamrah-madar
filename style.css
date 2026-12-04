@@ -1504,18 +1504,22 @@ body .library-screen .calm-start {
 }
 
 /* کارت‌های ماه‌به‌ماه بارداری */
-.month-intro, .month-source {
+.month-source, .month-guide-heading p {
   color: var(--muted);
   font-size: 14px;
   line-height: 1.9;
 }
+.month-guide-heading { margin: 18px 0 10px; }
+.month-guide-heading h3 { margin: 0 0 5px; color: #376f50; font-size: 17px; }
+.month-guide-heading p { margin: 0; }
 .month-source { margin-top: 16px; }
 .month-source a {
   color: var(--deep);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
-.month-list {
+.month-guide-list {
+  display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
 }
@@ -1569,5 +1573,5 @@ body .library-screen .calm-start {
 }
 body.english-ui .month-card summary { text-align: left; }
 @media (max-width: 420px) {
-  .month-list { grid-template-columns: 1fr; }
+  .month-guide-list { grid-template-columns: 1fr; }
 }
