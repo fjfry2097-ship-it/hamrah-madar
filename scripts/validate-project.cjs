@@ -30,7 +30,7 @@ if (!mobileCss.includes("min-height: 44px") || !mobileCss.includes("font-size: 1
     !mobileCss.includes("env(safe-area-inset-top)") || !mobileCss.includes("env(safe-area-inset-bottom)")) {
   fail("Mobile touch targets, input sizing, or safe-area spacing are missing");
 }
-if (!sw.includes('hamrah-madar-v95')) fail("Service worker cache version was not refreshed for mobile changes");
+if (!sw.includes('hamrah-madar-v96')) fail("Service worker cache version was not refreshed for mobile changes");
 if (!html.includes('id="connectionStatus"') || !html.includes('addEventListener("offline", updateConnectionStatus)') ||
     !html.includes('addEventListener("online", updateConnectionStatus)') ||
     !html.includes("navigator.onLine")) {
@@ -70,6 +70,9 @@ if (!html.includes('id="chelehStatus"') || !app.includes("const storageAvailable
 if (!html.includes('id="retrySurah"') || !app.includes("retrySurah.addEventListener")) {
   fail("Quran retry control is not connected");
 }
+if (!html.includes("برای نصب: در اندروید") || !html.includes("Add to Home Screen")) fail("Mobile installation instructions are missing");
+if (!lang.includes("On iPhone, open Safari") || !lang.includes("on Android, open the Chrome menu")) fail("Installation instructions must be translated into English");
+if (!mobileCss.includes(".install-hint")) fail("Installation guidance styling is missing");
 if (!html.includes("beforeinstallprompt") || !html.includes('installButton.id = "installApp"')) {
   fail("Native PWA installation prompt is missing");
 }
