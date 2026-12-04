@@ -478,7 +478,14 @@ renderDays();
 
 // اگر برنامه هنگام نیمه‌شب باز مانده باشد، وضعیت ثبت روز تازه شود.
 document.addEventListener("visibilitychange", () => {
-  if (!document.hidden) renderDays();
+  if (document.hidden) {
+    if (audio && !audio.paused) {
+      audio.pause();
+      showStatus("قرائت متوقف شد.");
+    }
+    return;
+  }
+  renderDays();
 });
 window.addEventListener("focus", renderDays);
 
