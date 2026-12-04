@@ -441,6 +441,7 @@ function languageSafeRemove(key) {
     "جنین به آمادگی تولد نزدیک می‌شود؛ الگوی حرکت روزانه را بشناس و کاهش یا تغییر محسوس حرکت را فوری با مامایی/پزشک در میان بگذار.": "Your baby is nearing birth. Know their usual daily movement pattern and promptly contact your maternity team if movements decrease or noticeably change.",
     "مبنای علمی:": "Reference:",
     "راهنمای رشد جنین، NHS Inform": "How your baby develops week to week, NHS Inform",
+    "راهنمای تنفس": "Breathing guide",
     "آشنایی آرام با رشد جنین و ثبت خاطره‌های این مسیر": "A gentle introduction to your baby’s development and a space to save memories along the way",
     "راهنمای رشد جنین": "Your baby’s development guide",
   };
