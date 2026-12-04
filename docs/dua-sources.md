@@ -15,7 +15,7 @@
 | زیارت جامعه کبیره | https://shaheedmudassir.com/fa/library/jamia | https://setare.com/files/1403/12/08/%D8%AF%D8%A7%D9%86%D9%84%D9%88%D8%AF%D8%B2%DB%8C%D8%A7%D8%B1%D8%AA%D8%AC%D8%A7%D9%85%D8%B9%D9%87%DA%A9%D8%A8%DB%8C%D8%B1%D9%87%D8%A8%D8%A7%D8%B5%D8%AF%D8%A7%DB%8C%D8%B9%D9%84%DB%8C%D9%81%D8%A7%D9%86%DB%8C.mp3 |
 | دعای عهد | https://shaheedmudassir.com/fa/library/ahd | https://ansarclip.ir/wp-content/uploads/2022/02/Doaye-Ahd.mp3 |
 | دعای فرج (الهی عظم البلاء) | https://sartitrha.ir/doa/faraj | https://30ib.ir/wp-content/uploads/2023/08/faraj-prayer-audio.mp3 |
-| دعای سلامتی امام زمان (اللهم کن لولیک) | https://tahlilak.com/متن-دعای-سلامتی-امام-زمان-عج/ | https://tahlilak.com/wp-content/uploads/2021/12/%D8%AF%D8%B9%D8%A7%DB%8C-%D8%B3%D9%84%D8%A7%D9%85%D8%AA%DB%8C-%D8%A7%D9%85%D8%A7%D9%85-%D8%B2%D9%85%D8%A7%D9%86-%D9%85%D8%AC%D9%84%D9%87-%D8%A7%DB%8C%D9%86%D8%AA%D8%B1%D9%86%D8%AA%DB%8C-%D8%AA%D8%AD%D9%84%DB%8C%D9%84%DA%A9.mp3 |
+| دعای سلامتی امام زمان | https://tahlilak.com/متن-دعای-سلامتی-امام-زمان-عج/ | https://tahlilak.com/wp-content/uploads/2021/12/%D8%AF%D8%B9%D8%A7%DB%8C-%D8%B3%D9%84%D8%A7%D9%85%D8%AA%DB%8C-%D8%A7%D9%85%D8%A7%D9%85-%D8%B2%D9%85%D8%A7%D9%86-%D9%85%D8%AC%D9%84%D9%87-%D8%A7%DB%8C%D9%86%D8%AA%D8%B1%D9%86%D8%AA%DB%8C-%D8%AA%D8%AD%D9%84%DB%8C%D9%84%DA%A9.mp3 |
 | دعای هفتم صحیفه سجادیه | https://theshia.org/fa/library/books/sahifa-sajjadiyya/ | https://meysammotiee.ir/files/other/doa/Doa7Sahifeh-Arabi.mp3 |
 | دعای مشلول | https://setare.com/fa/news/636413/دعای-مشلول/ | https://setare.com/files/fa/news/1399/3/12/362379_633.mp3 |
 | زیارت وارث | https://theshia.org/fa/ziyarat/waritha/ | https://mp3.duas.org/mohd_naqvi/waritha.mp3 |
