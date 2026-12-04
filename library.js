@@ -1089,7 +1089,11 @@ function readMonthNotes() {
     const progress = birthPrep.querySelector("#birthPrepProgress");
     const updateProgress = () => {
       const count = birthPrepItems.filter((_, index) => !!saved.checked?.[index]).length;
-      progress.textContent = ` ${count} از ${birthPrepItems.length} مورد آماده شده است.`;
+      const locale = document.documentElement.lang === "en" ? "en-US" : "fa-IR";
+      const format = value => new Intl.NumberFormat(locale).format(value);
+      progress.textContent = document.documentElement.lang === "en"
+        ? `${format(count)} of ${format(birthPrepItems.length)} items ready.`
+        : `${format(count)} از ${format(birthPrepItems.length)} مورد آماده شده است.`;
     };
     birthPrepItems.forEach(([label], index) => {
       const row = document.createElement("label");
