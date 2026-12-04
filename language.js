@@ -355,6 +355,7 @@ function languageSafeRemove(key) {
     "لحظه‌ای برای نجوا با خدا؛ با هر دعا، دلت را به مهربانی او بسپار.": "A moment to whisper to God; with every prayer, rest your heart in His kindness.",
     "دعایی را که دلت می‌خواهد همراهت باشد انتخاب کن": "Choose the prayer you would like to keep close to your heart",
     "همراهی صوتی دعا": "Listen to the prayer",
+    "برای این دعا فایل صوتی متصل نشده است": "No audio file is connected for this prayer",
     "هر وقت دلت خواست، می‌توانی به قرائت گوش بسپاری.": "Whenever your heart wishes, you can listen to the recitation.",
     "مطالعه متن کامل دعا": "Read the complete prayer",
     "مطالعه متن کامل دعا یا زیارت": "Read the complete prayer or ziyarat",
