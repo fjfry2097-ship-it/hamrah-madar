@@ -595,6 +595,7 @@ function readMonthNotes() {
   // نوار پایین
   const bottom = document.createElement("nav");
   bottom.className = "library-bottom";
+  bottom.setAttribute("aria-label", "ناوبری اصلی همراه مادر");
 
   bottom.innerHTML = `
     <button id="libraryHomeBtn">⌂ خانه</button>
@@ -1184,6 +1185,7 @@ function readMonthNotes() {
         id="librarySearch"
         class="library-search"
         placeholder="جست‌وجو در فهرست..."
+        aria-label="جست‌وجو در فهرست..."
       >
 
       <div class="library-list" id="libraryItems"></div>
