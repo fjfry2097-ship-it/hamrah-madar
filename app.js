@@ -179,6 +179,15 @@ function filterSurahOptions() {
     option.textContent = name;
     fragment.appendChild(option);
   });
+  const selectedStillMatches = matches.some(([id]) => id === selected);
+  if (matches.length && !selectedStillMatches) {
+    const prompt = document.createElement("option");
+    prompt.value = "";
+    prompt.disabled = true;
+    prompt.selected = true;
+    prompt.textContent = "یک سوره را انتخاب کنید";
+    fragment.appendChild(prompt);
+  }
   if (!matches.length) {
     const option = document.createElement("option");
     option.disabled = true;
@@ -186,8 +195,7 @@ function filterSurahOptions() {
     fragment.appendChild(option);
   }
   surahSelect.replaceChildren(fragment);
-  if (matches.some(([id]) => id === selected)) surahSelect.value = selected;
-  else if (matches.length) surahSelect.value = matches[0][0];
+  if (selectedStillMatches) surahSelect.value = selected;
 }
 const reciterSelect = $("reciterSelect");
 const playButton = $("playQuran");
