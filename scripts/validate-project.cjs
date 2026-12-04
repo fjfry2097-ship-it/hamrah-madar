@@ -30,7 +30,19 @@ if (!mobileCss.includes("min-height: 44px") || !mobileCss.includes("font-size: 1
     !mobileCss.includes("env(safe-area-inset-top)") || !mobileCss.includes("env(safe-area-inset-bottom)")) {
   fail("Mobile touch targets, input sizing, or safe-area spacing are missing");
 }
-if (!sw.includes('hamrah-madar-v94')) fail("Service worker cache version was not refreshed for mobile changes");
+if (!sw.includes('hamrah-madar-v95')) fail("Service worker cache version was not refreshed for mobile changes");
+if (!html.includes('id="connectionStatus"') || !html.includes('addEventListener("offline", updateConnectionStatus)') ||
+    !html.includes('addEventListener("online", updateConnectionStatus)') ||
+    !html.includes("navigator.onLine")) {
+  fail("Offline and online connection guidance is missing");
+}
+if (!html.includes("Loading Quran verses and streaming audio requires an internet connection.") ||
+    !html.includes("دریافت آیات و پخش صوت به اینترنت نیاز دارد")) {
+  fail("Offline guidance must explain which features require internet in both languages");
+}
+if (!mobileCss.includes(".connection-status") || !mobileCss.includes(".connection-status[hidden]")) {
+  fail("Offline connection status styling is missing");
+}
 if (!html.includes('<a class="skip-link" href="#main-content">رفتن به محتوای اصلی</a>') || !html.includes('<main id="main-content">') || !read("style.css").includes(".skip-link:focus")) fail("Keyboard skip link or focus styling is missing");
 if (!language.includes('"رفتن به محتوای اصلی": "Skip to main content"')) fail("Skip link English translation is missing");
 
