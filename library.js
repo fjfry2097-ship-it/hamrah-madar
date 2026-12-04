@@ -598,9 +598,9 @@ function readMonthNotes() {
   bottom.setAttribute("aria-label", "ناوبری اصلی همراه مادر");
 
   bottom.innerHTML = `
-    <button id="libraryHomeBtn">⌂ خانه</button>
-    <button id="libraryQuranBtn">۞ قرآن</button>
-    <button id="libraryDuaBtn">❀ دعاها</button>
+    <button type="button" id="libraryHomeBtn" aria-label="رفتن به خانه"><span aria-hidden="true">⌂</span> خانه</button>
+    <button type="button" id="libraryQuranBtn" aria-label="رفتن به فهرست قرآن"><span aria-hidden="true">۞</span> قرآن</button>
+    <button type="button" id="libraryDuaBtn" aria-label="رفتن به فهرست دعاها"><span aria-hidden="true">❀</span> دعاها</button>
   `;
 
   document.body.appendChild(bottom);
@@ -1284,12 +1284,21 @@ function readMonthNotes() {
       .forEach(button => button.remove());
 
     const button = document.createElement("button");
+    button.type = "button";
     button.className = "library-back";
+    button.setAttribute("aria-label", "بازگشت به فهرست قبلی");
     button.textContent = "← بازگشت به فهرست";
 
     button.addEventListener("click", callback);
 
     section.prepend(button);
+
+    // پس از ورود به صفحه‌های فرعی، عنوان صفحه به صفحه‌خوان و صفحه‌کلید معرفی شود.
+    const heading = section.querySelector("h2");
+    if (heading) {
+      heading.setAttribute("tabindex", "-1");
+      heading.focus({ preventScroll: true });
+    }
   }
 
   // باز کردن متن و پخش‌کننده
