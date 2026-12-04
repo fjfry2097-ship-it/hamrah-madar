@@ -629,7 +629,7 @@ function languageSafeRemove(key) {
     "دعای فرج (الهی عظم البلاء)": "Dua al-Faraj (Ilahi Azuma al-Bala)",
     "دعای سلامتی امام زمان": "Prayer for the well-being of Imam al-Mahdi",
     "دعای سلامتی امام زمان (اللهم کن لولیک)": "Prayer for the well-being of Imam al-Mahdi (Allahumma kun li-waliyyik)",
-    "خدایا، تو را به نامت می‌خوانم؛ به نام خداوند بخشنده مهربان، ای صاحب شکوه و بزرگواری، ای زنده و پاینده، ای زنده‌ای که جز تو معبودی نیست.": "O God, I call upon You by Your name: In the name of God, the Most Compassionate, the Most Merciful; O Possessor of majesty and honor, O Ever-Living, O Sustainer, there is no deity but You.";
+    "خدایا، تو را به نامت می‌خوانم؛ به نام خداوند بخشنده مهربان، ای صاحب شکوه و بزرگواری، ای زنده و پاینده، ای زنده‌ای که جز تو معبودی نیست.": "O God, I call upon You by Your name: In the name of God, the Most Compassionate, the Most Merciful; O Possessor of majesty and honor, O Ever-Living, O Sustainer, there is no deity but You.",
     "دعای هفتم صحیفه سجادیه": "Supplication 7 from al-Sahifa al-Sajjadiyya",
     "دعای مشلول": "Dua al-Mashlul",
     "زیارت وارث": "Ziyarat Warith",
