@@ -655,3 +655,46 @@ body.english-ui .arabic { direction: rtl; }
 /* دسترسی سریع صفحه‌کلید به محتوای اصلی */
 .skip-link { position:absolute; top:8px; right:8px; z-index:1000; padding:10px 16px; border-radius:10px; background:var(--deep); color:#fff; text-decoration:none; transform:translateY(-160%); }
 .skip-link:focus { transform:translateY(0); outline:3px solid #d5b66b; outline-offset:3px; }
+
+
+/* بهبود لمس و نمایش در موبایل‌های جدید و صفحه‌های دارای بریدگی */
+body {
+  padding-bottom: calc(88px + env(safe-area-inset-bottom));
+}
+.hero {
+  padding-top: calc(24px + env(safe-area-inset-top));
+}
+.language-toggle {
+  top: calc(14px + env(safe-area-inset-top));
+}
+.skip-link {
+  top: calc(8px + env(safe-area-inset-top));
+}
+:where(button, .hero-action, .main-nav a, .library-bottom button, select) {
+  min-height: 44px;
+}
+:where(input, textarea, select) {
+  font-size: 16px;
+}
+.section,
+.hero-inner {
+  min-width: 0;
+}
+:where(.section, .library-item, .dua-notes) {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 360px) {
+  .hero-actions {
+    gap: 7px;
+  }
+  .hero-action {
+    padding-inline: 12px;
+    font-size: 11px;
+  }
+  .player-controls {
+    gap: 7px;
+  }
+  .player-controls button {
+    padding-inline: 10px;
+  }
+}
