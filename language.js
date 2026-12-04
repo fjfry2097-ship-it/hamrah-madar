@@ -103,7 +103,6 @@ function languageSafeRemove(key) {
     "پیوند منبع متن برای مطالعه نسخه کامل ارائه شده است.": "The text-source link opens the complete version for reading.",
     "متن نمایش‌داده‌شده در این بخش، آغاز دعا یا زیارت است.": "The text shown here is the opening of the supplication or ziyarat.",
     "ثبت امروز": "Mark today",
-    "چله کامل شد": "40-day practice completed",
     "پیشرفت این چله روی همین دستگاه نگهداری می‌شود.": "Progress for this practice is saved on this device.",
     "ذخیره‌سازی در این مرورگر در دسترس نیست.": "Storage is unavailable in this browser.",
     "امروز ثبت شد.": "Today was recorded.",
