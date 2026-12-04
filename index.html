@@ -158,20 +158,27 @@
   </section>
 
   <!-- ماه‌های بارداری -->
-  <section id="months" class="section">
-    <h2>ماه‌های بارداری</h2>
-
-    <div class="month-list">
-      <div>ماه اول</div>
-      <div>ماه دوم</div>
-      <div>ماه سوم</div>
-      <div>ماه چهارم</div>
-      <div>ماه پنجم</div>
-      <div>ماه ششم</div>
-      <div>ماه هفتم</div>
-      <div>ماه هشتم</div>
-      <div>ماه نهم</div>
+  <section id="months" class="section pregnancy-calendar">
+    <h2>تقویم بارداری من</h2>
+    <p>با واردکردن تاریخ تقریبی زایمان، می‌توانی هفته و ماه بارداری را به‌صورت تخمینی ببینی و خاطره‌هایت را به ماه مربوط پیوند بدهی.</p>
+    <div class="pregnancy-date-panel">
+      <label for="pregnancyDueDate">تاریخ تقریبی زایمان</label>
+      <input id="pregnancyDueDate" type="date">
+      <p id="pregnancyProgress" class="muted" role="status" aria-live="polite">برای نمایش هفته و ماه بارداری، تاریخ تقریبی زایمان را وارد کن.</p>
     </div>
+    <h3>ماه‌های بارداری</h3>
+    <div id="pregnancyMonthGrid" class="pregnancy-month-grid">
+      <button type="button" data-pregnancy-month="1">ماه اول</button>
+      <button type="button" data-pregnancy-month="2">ماه دوم</button>
+      <button type="button" data-pregnancy-month="3">ماه سوم</button>
+      <button type="button" data-pregnancy-month="4">ماه چهارم</button>
+      <button type="button" data-pregnancy-month="5">ماه پنجم</button>
+      <button type="button" data-pregnancy-month="6">ماه ششم</button>
+      <button type="button" data-pregnancy-month="7">ماه هفتم</button>
+      <button type="button" data-pregnancy-month="8">ماه هشتم</button>
+      <button type="button" data-pregnancy-month="9">ماه نهم</button>
+    </div>
+    <p class="muted">این محاسبه تقریبی و برای نظم‌دهی خاطره‌هاست؛ تاریخ و سن بارداری قطعی را پزشک یا ماما تعیین می‌کند.</p>
   </section>
 
   <!-- دفترچه لحظه‌های مادرانه -->
