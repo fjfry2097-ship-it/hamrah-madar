@@ -593,7 +593,6 @@ function languageSafeRemove(key) {
     "پخش قرآن": "Play Quran",
     "توقف قرائت قرآن": "Pause Quran recitation",
     "ادامه قرائت قرآن": "Resume Quran recitation",
-    "پخش قرائت قرآن": "Play Quran recitation"
   };
 
   const reverse = Object.fromEntries(
