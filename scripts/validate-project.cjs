@@ -30,7 +30,7 @@ if (!mobileCss.includes("min-height: 44px") || !mobileCss.includes("font-size: 1
     !mobileCss.includes("env(safe-area-inset-top)") || !mobileCss.includes("env(safe-area-inset-bottom)")) {
   fail("Mobile touch targets, input sizing, or safe-area spacing are missing");
 }
-if (!sw.includes('hamrah-madar-v102')) fail("Service worker cache version was not refreshed for mobile changes");
+if (!sw.includes('hamrah-madar-v103')) fail("Service worker cache version was not refreshed for mobile changes");
 if (!app.includes('if (document.hidden)') || !app.includes('audio.pause();')) fail("Quran audio must pause when the app is backgrounded");
 if (!dua.includes('document.addEventListener("visibilitychange"') || !dua.includes("duaAudio.pause();")) fail("Dua recitation must pause when the app is backgrounded");
 if (!html.includes('id="connectionStatus"') || !html.includes('addEventListener("offline", updateConnectionStatus)') ||
@@ -88,7 +88,7 @@ if (!html.includes("beforeinstallprompt") || !html.includes('installButton.id = 
 }
 if (!app.includes('arabicText.lang = "ar"')) fail("Quran verses are missing Arabic language metadata");
 if (!language.includes("translateElement(document.head)")) fail("Document title and metadata are not translated");
-if (!language.includes("formatLocalizedNumbers()") || !app.includes("data-number-value") || !library.includes("data-number-value")) {
+if (!language.includes("formatLocalizedNumbers()") || !app.includes("dataset.numberValue") || !library.includes("dataset.numberValue")) {
   fail("Dynamic Quran, library, and 40-day numbers must follow the selected language locale");
 }
 if (!app.includes("window.translateAppText(\"شمارنده چله از ابتدا شروع شود؟\")")) fail("The 40-day reset confirmation is not bilingual");
