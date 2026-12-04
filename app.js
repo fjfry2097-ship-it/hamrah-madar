@@ -273,22 +273,34 @@ if (playButton) {
 
 if (previousButton) {
   previousButton.addEventListener("click", () => {
-    if (!ayahs.length) return;
+    if (!ayahs.length) {
+      showStatus("ابتدا سوره را بارگذاری کن.");
+      return;
+    }
 
-    currentIndex = Math.max(0, currentIndex - 1);
+    if (currentIndex === 0) {
+      showStatus("این نخستین آیه سوره است.");
+      return;
+    }
+
+    currentIndex--;
     playCurrentAyah();
   });
 }
 
 if (nextButton) {
   nextButton.addEventListener("click", () => {
-    if (!ayahs.length) return;
+    if (!ayahs.length) {
+      showStatus("ابتدا سوره را بارگذاری کن.");
+      return;
+    }
 
-    currentIndex = Math.min(
-      ayahs.length - 1,
-      currentIndex + 1
-    );
+    if (currentIndex >= ayahs.length - 1) {
+      showStatus("به آخرین آیه سوره رسیده‌ای.");
+      return;
+    }
 
+    currentIndex++;
     playCurrentAyah();
   });
 }
