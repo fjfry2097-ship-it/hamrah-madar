@@ -647,10 +647,10 @@ function languageSafeRemove(key) {
     });
 
     const dictionary = language === "en" ? translations : reverse;
-    root.querySelectorAll?.("[placeholder], [aria-label], [title], meta[name='description']").forEach(element => {
+    root.querySelectorAll?.("[placeholder], [aria-label], [title], [label], meta[name='description']").forEach(element => {
       const attributes = element.matches("meta[name='description']")
         ? ["content"]
-        : ["placeholder", "aria-label", "title"];
+        : ["placeholder", "aria-label", "title", "label"];
       attributes.forEach(attribute => {
         const value = element.getAttribute(attribute);
         const translated = value ? translateValue(value) : null;
