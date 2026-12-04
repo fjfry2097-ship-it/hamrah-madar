@@ -84,9 +84,9 @@ if (!qualityWorkflow.includes("node scripts/check-external-media.cjs") ||
 }
 
 if (!html.includes('id="chelehStatus"') || !app.includes("const storageAvailable =") ||
-    !app.includes("datesSaved && appSafeSet(key") ||
-    !app.includes("new Set(parsedDates.filter") ||
-    !app.includes("Math.max(days, Math.min(40, recordedDates.length))")) {
+    !app.includes('appSafeSet(prefix + "-dates"') ||
+    !app.includes("Array.isArray(dates)") ||
+    !app.includes("Math.min(40, recordedDates.length)")) {
 
   fail("The 40-day tracker must report and safely handle storage failures");
 }
@@ -104,7 +104,8 @@ if (!language.includes("translateElement(document.head)")) fail("Document title 
 if (!language.includes("formatLocalizedNumbers()") || !app.includes("dataset.numberValue") || !library.includes("dataset.numberValue")) {
   fail("Dynamic Quran, library, and 40-day numbers must follow the selected language locale");
 }
-if (!app.includes("window.translateAppText(\"شمارنده چله از ابتدا شروع شود؟\")")) fail("The 40-day reset confirmation is not bilingual");
+if (!app.includes("window.translateAppText(\"پیشرفت این چله از ابتدا شروع شود؟\")") ||
+    !language.includes("\"پیشرفت این چله از ابتدا شروع شود؟\"")) fail("The 40-day reset confirmation is not bilingual");
 if (!library.includes("function filterItems(query)") || !language.includes("window.translateAppText")) {
   fail("Bilingual library search is not connected");
 }
