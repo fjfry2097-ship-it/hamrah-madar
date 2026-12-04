@@ -64,6 +64,11 @@ if (scriptPositions.some(position => position < 0) || !scriptPositions.every((po
 if (!deployWorkflow.includes("path: '_site'") || deployWorkflow.includes("path: '.'")) {
   fail("Pages workflow must publish only the staged public site directory");
 }
+const qualityWorkflow = read(".github/workflows/quality.yml");
+if (!qualityWorkflow.includes("node scripts/check-external-media.cjs") ||
+    !qualityWorkflow.includes("continue-on-error: true")) {
+  fail("External media reachability check must run as a non-blocking quality report");
+}
 
 if (!html.includes('id="chelehStatus"') || !app.includes("const storageAvailable =") ||
     !app.includes("datesSaved && appSafeSet(key") ||
