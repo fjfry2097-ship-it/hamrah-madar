@@ -380,20 +380,24 @@ function jumpToAyah() {
   const number = Number(raw);
 
   if (!raw || !Number.isInteger(number) || number < 1) {
-    if (ayahJumpStatus) ayahJumpStatus.textContent = "شماره آیه معتبر وارد کن.";
+    if (ayahJumpStatus) ayahJumpStatus.textContent = document.documentElement.lang === "en" ? "Enter a valid ayah number." : "شماره آیه معتبر وارد کن.";
     ayahJumpInput?.focus();
     return;
   }
   if (loading) {
-    if (ayahJumpStatus) ayahJumpStatus.textContent = "لطفاً تا پایان بارگذاری سوره صبر کن.";
+    if (ayahJumpStatus) ayahJumpStatus.textContent = document.documentElement.lang === "en" ? "Please wait until the surah finishes loading." : "لطفاً تا پایان بارگذاری سوره صبر کن.";
     return;
   }
   if (!ayahs.length) {
-    if (ayahJumpStatus) ayahJumpStatus.textContent = "ابتدا سوره را بارگذاری کن.";
+    if (ayahJumpStatus) ayahJumpStatus.textContent = document.documentElement.lang === "en" ? "Load a surah first." : "ابتدا سوره را بارگذاری کن.";
     return;
   }
   if (number > ayahs.length) {
-    if (ayahJumpStatus) ayahJumpStatus.textContent = `این سوره فقط ${ayahs.length} آیه دارد.`;
+    if (ayahJumpStatus) {
+      ayahJumpStatus.textContent = document.documentElement.lang === "en"
+        ? `This surah has only ${ayahs.length} ayahs.`
+        : `این سوره فقط ${ayahs.length} آیه دارد.`;
+    }
     ayahJumpInput?.focus();
     return;
   }
@@ -402,7 +406,9 @@ function jumpToAyah() {
   highlightAyah();
   if (ayahJumpStatus) {
     const locale = document.documentElement.lang === "en" ? "en-US" : "fa-IR";
-    ayahJumpStatus.textContent = `آیه ${new Intl.NumberFormat(locale).format(number)} انتخاب شد؛ برای شنیدن آن دکمه پخش را بزن.`;
+    ayahJumpStatus.textContent = document.documentElement.lang === "en"
+      ? `Ayah ${new Intl.NumberFormat(locale).format(number)} selected; press Play to listen.`
+      : `آیه ${new Intl.NumberFormat(locale).format(number)} انتخاب شد؛ برای شنیدن آن دکمه پخش را بزن.`;
   }
   updatePlaybackControls();
 }
