@@ -1113,7 +1113,16 @@ function readMonthNotes() {
       checkbox.addEventListener("change", () => {
         saved.checked = saved.checked && typeof saved.checked === "object" ? saved.checked : {};
         saved.checked[index] = checkbox.checked;
-        librarySafeSet(key, JSON.stringify(saved));
+        const savedOk = librarySafeSet(key, JSON.stringify(saved));
+        const saveStatus = birthPrep.querySelector("#birthPrepSaveStatus");
+        if (saveStatus) {
+          const message = savedOk
+            ? "وضعیت چک‌لیست در همین دستگاه ذخیره شد."
+            : "ذخیره‌سازی در دسترس نیست؛ وضعیت چک‌لیست را پیش از بستن صفحه یادداشت کن.";
+          saveStatus.textContent = window.translateAppText
+            ? window.translateAppText(message, document.documentElement.lang === "en" ? "en" : "fa")
+            : message;
+        }
         updateProgress();
       });
       row.append(checkbox, text);
@@ -1129,6 +1138,7 @@ function readMonthNotes() {
         : "ذخیره‌سازی در دسترس نیست؛ نوشته‌ات را پیش از بستن صفحه کپی کن.";
     });
     updateProgress();
+    document.addEventListener("languagechange", updateProgress);
     const heading = birthPrep.querySelector("h2");
     if (heading) { heading.setAttribute("tabindex", "-1"); heading.focus({ preventScroll: true }); }
   }

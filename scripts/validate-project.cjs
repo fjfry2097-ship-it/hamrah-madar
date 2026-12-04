@@ -212,6 +212,36 @@ const birthPrepBlock = birthPrepStart >= 0 && birthPrepEnd >= 0
   : "";
 const birthPrepCount = [...birthPrepBlock.matchAll(/^\s*\["/gm)].length;
 if (birthPrepCount !== 8) fail("Birth preparation checklist must contain exactly eight steps");
+const birthPrepRequiredTranslations = [
+  "آمادگی برای زایمان",
+  "قرار نیست همه‌چیز بی‌نقص باشد؛ قدم‌های کوچک و هماهنگی با تیم مراقبت کافی است.",
+  "چک‌لیست روزهای پیش رو",
+  "هر مورد را هر زمان آماده شد علامت بزن. وضعیت روی همین دستگاه ذخیره می‌شود.",
+  "خواسته‌ها و ترجیحات من",
+  "می‌توانی خواسته‌هایت درباره همراه، آرامش، ارتباط و مراقبت پس از تولد را برای گفت‌وگو با تیم درمان بنویسی.",
+  "یادداشت شخصی من",
+  "دوست دارم تیم مراقبت چه چیزهایی درباره من بداند؟",
+  "یادآوری مهم",
+  "این چک‌لیست جایگزین راهنمایی پزشکی نیست. اگر حرکت جنین کمتر یا متفاوت از الگوی معمول شد، خونریزی، خروج مایع یا نشانه نگران‌کننده دیگری داشتی، منتظر تکمیل چک‌لیست نمان و فوراً با زایشگاه یا خدمات فوریت‌های پزشکی محل زندگی‌ات تماس بگیر.",
+  "وضعیت چک‌لیست در همین دستگاه ذخیره شد.",
+  "ذخیره‌سازی در دسترس نیست؛ وضعیت چک‌لیست را پیش از بستن صفحه یادداشت کن."
+];
+const birthPrepLabels = [...birthPrepBlock.matchAll(/^\s*\["([^"]+)"\]/gm)].map(match => match[1]);
+birthPrepRequiredTranslations.push(...birthPrepLabels);
+for (const phrase of birthPrepRequiredTranslations) {
+  if (!language.includes(JSON.stringify(phrase) + ":")) {
+    fail("Birth preparation is missing an English translation for: " + phrase);
+  }
+}
+if (!library.includes('"hamrah-madar-birth-prep"') ||
+    !library.includes('JSON.parse(raw)') ||
+    !library.includes('saved.checked[index] = checkbox.checked') ||
+    !library.includes('librarySafeSet(key, JSON.stringify(saved))') ||
+    !library.includes('note.addEventListener("input"') ||
+    !library.includes('document.addEventListener("languagechange", updateProgress)')) {
+  fail("Birth preparation progress and notes must persist and refresh their progress label when language changes");
+}
+
 
 const duaStart = dua.indexOf("const duaItems = {");
 const duaEnd = dua.indexOf("\n};", duaStart);

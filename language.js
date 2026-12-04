@@ -582,6 +582,8 @@ function languageSafeRemove(key) {
     "آماده‌کردن وسایل موردنیاز مادر و نوزاد طبق راهنمای زایشگاه": "Pack the items needed for you and your baby according to your maternity unit’s guidance",
     "پرسیدن درباره تماس پوست‌به‌پوست و شروع تغذیه نوزاد، در صورت امکان": "Ask about skin-to-skin contact and starting infant feeding, when possible",
     "هماهنگی کمک و استراحت مادر در روزهای پس از تولد": "Arrange support and rest for the mother in the days after birth",
+    "وضعیت چک‌لیست در همین دستگاه ذخیره شد.": "Your checklist progress has been saved on this device.",
+    "ذخیره‌سازی در دسترس نیست؛ وضعیت چک‌لیست را پیش از بستن صفحه یادداشت کن.": "Saving is unavailable; note your checklist progress before closing the page.",
     "بازگشت به فهرست": "Back to the list",
     "ذخیره‌سازی در دسترس نیست؛ نوشته‌ات را پیش از بستن صفحه کپی کن.": "Saving is unavailable; copy your note before closing the page.",
     "راهنمای رشد جنین": "Your baby’s development guide",
