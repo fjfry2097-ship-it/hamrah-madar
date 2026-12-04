@@ -202,7 +202,7 @@ function readMonthNotes() {
     ziyarat: [
       { id: "ashura", title: "زیارت عاشورا" },
       { id: "waritha", title: "زیارت وارث" },
-      { id: "aminallah", title: "زیارت امین‌الله" },
+      { id: "aminullah", title: "زیارت امین‌الله" },
       { id: "alyasin", title: "زیارت آل‌یاسین" },
       { id: "jamiakabira", title: "زیارت جامعه کبیره" }
     ]
