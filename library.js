@@ -924,14 +924,18 @@ function readMonthNotes() {
     `;
     months.querySelector("#monthNote").value = saved[index] || "";
     months.querySelector("#monthBack").addEventListener("click", renderMonths);
-    months.querySelector("#saveMonthNote").addEventListener("click", () => {
+    const noteField = months.querySelector("#monthNote");
+    const saveNote = () => {
       const notes = readMonthNotes();
-      notes[index] = months.querySelector("#monthNote").value;
+      notes[index] = noteField.value;
       const savedSuccessfully = librarySafeSet("hamrah-madar-month-notes", JSON.stringify(notes));
       months.querySelector("#monthSaveStatus").textContent = savedSuccessfully
         ? "یادداشتت در همین دستگاه ذخیره شد."
         : "ذخیره‌سازی در این مرورگر در دسترس نیست؛ پیش از بستن صفحه، نوشته‌ات را کپی کن.";
-    });
+      return savedSuccessfully;
+    };
+    noteField.addEventListener("input", saveNote);
+    months.querySelector("#saveMonthNote").addEventListener("click", saveNote);
   }
 
   // پیشنهادهای موضوعی تلاوت در هر ماه؛ نه دستور عبادی یا ادعای اثر پزشکی
@@ -1114,12 +1118,15 @@ function readMonthNotes() {
     addBackButton(heartNotes, showHome);
     const field = heartNotes.querySelector("#heartNoteText");
     field.value = librarySafeGet("hamrah-madar-heart-note") || "";
-    heartNotes.querySelector("#saveHeartNote").addEventListener("click", () => {
+    const saveHeartNote = () => {
       const savedSuccessfully = librarySafeSet("hamrah-madar-heart-note", field.value);
       heartNotes.querySelector("#heartNoteStatus").textContent = savedSuccessfully
         ? "نوشته‌ات روی همین دستگاه نگهداری شد."
         : "ذخیره‌سازی در این مرورگر در دسترس نیست؛ پیش از بستن صفحه، نوشته‌ات را کپی کن.";
-    });
+      return savedSuccessfully;
+    };
+    field.addEventListener("input", saveHeartNote);
+    heartNotes.querySelector("#saveHeartNote").addEventListener("click", saveHeartNote);
     heartNotes.querySelector("#clearHeartNote").addEventListener("click", () => {
       const confirmation = "نوشته قبلی پاک شود؟";
       const message = window.translateAppText
