@@ -20,6 +20,7 @@ function languageSafeRemove(key) {
     "رفتن به فهرست قرآن": "Go to Quran index",
     "رفتن به فهرست دعاها": "Go to supplications index",
     "بازگشت به فهرست قبلی": "Return to previous list",
+    "بازگشت به خانه": "Back to home",
     "لحظه آرامش": "A Moment of Calm",
     "تنفس آرام، ذکر و پیوند مادر و فرزند": "Gentle breathing, dhikr, and the bond between mother and child",
     "لحظه‌ای برای آرامش دل مادر": "A moment of peace for a mother's heart",
