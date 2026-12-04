@@ -1229,8 +1229,8 @@ function readMonthNotes() {
 
         const number = document.createElement("span");
         number.className = "library-number";
-        number.textContent =
-          new Intl.NumberFormat("fa-IR").format(index + 1);
+        number.dataset.numberValue = String(index + 1);
+        number.textContent = new Intl.NumberFormat(document.documentElement.lang === "en" ? "en-US" : "fa-IR").format(index + 1);
 
         const title = document.createElement("strong");
         title.textContent = item.title;
