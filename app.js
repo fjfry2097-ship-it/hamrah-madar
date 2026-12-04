@@ -1003,8 +1003,32 @@ window.addEventListener("focus", renderDays);
     return true;
   }
 
+  const diaryDraftKey = "hamrah-madar-mother-diary-draft";
+
+  function saveDiaryDraft() {
+    const draft = {
+      date: dateInput.value || today(),
+      title: titleInput?.value || "",
+      text: textInput.value || "",
+      editingId
+    };
+    if (!draft.title.trim() && !draft.text.trim()) {
+      appSafeRemove(diaryDraftKey);
+      return;
+    }
+    const saved = appSafeSet(diaryDraftKey, JSON.stringify(draft));
+    if (status) status.textContent = saved
+      ? tr("پیش‌نویس به‌طور خودکار روی همین دستگاه ذخیره شد.", "Draft saved automatically on this device.")
+      : tr("ذخیره خودکار در این مرورگر در دسترس نیست؛ متن را ثبت کن.", "Autosave is unavailable; please save your memory manually.");
+  }
+
+  function clearDiaryDraft() {
+    appSafeRemove(diaryDraftKey);
+  }
+
   function resetForm() {
     editingId = null;
+    clearDiaryDraft();
     form.reset();
     dateInput.value = today();
     if (saveButton) saveButton.textContent = tr("ذخیره خاطره", "Save memory");
@@ -1065,6 +1089,7 @@ window.addEventListener("focus", renderDays);
         textInput.value = entry.text;
         saveButton.textContent = tr("ذخیره تغییرات", "Save changes");
         cancelButton.hidden = false;
+        saveDiaryDraft();
         form.scrollIntoView({ behavior: "smooth", block: "center" });
         textInput.focus();
       });
@@ -1111,6 +1136,27 @@ window.addEventListener("focus", renderDays);
   });
 
   dateInput.value = today();
+  try {
+    const draft = JSON.parse(appSafeGet(diaryDraftKey) || "null");
+    if (draft && typeof draft === "object") {
+      dateInput.value = typeof draft.date === "string" && draft.date ? draft.date : today();
+      if (titleInput) titleInput.value = typeof draft.title === "string" ? draft.title : "";
+      textInput.value = typeof draft.text === "string" ? draft.text : "";
+      const draftEditingId = Number(draft.editingId);
+      if (Number.isFinite(draftEditingId) && entries.some(item => Number(item.id) === draftEditingId)) {
+        editingId = draftEditingId;
+        if (saveButton) saveButton.textContent = tr("ذخیره تغییرات", "Save changes");
+        if (cancelButton) cancelButton.hidden = false;
+      }
+      if (status && (textInput.value.trim() || titleInput?.value.trim())) {
+        status.textContent = tr("پیش‌نویس ذخیره‌شده بازیابی شد؛ می‌توانی ادامه بدهی.", "Saved draft restored; you can continue.");
+      }
+    }
+  } catch (_) { appSafeRemove(diaryDraftKey); }
+  [dateInput, titleInput, textInput].filter(Boolean).forEach(input => {
+    input.addEventListener("input", saveDiaryDraft);
+    input.addEventListener("change", saveDiaryDraft);
+  });
   if (dueDateInput) {
     dueDateInput.value = appSafeGet(dueDateKey) || "";
     dueDateInput.addEventListener("change", () => {
