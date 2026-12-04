@@ -219,8 +219,11 @@ if (!catalogIds.length || missingCatalogData.length) {
   fail("Prayer/ziyarat catalog entries are missing matching data: " + missingCatalogData.join(", "));
 }
 
-const bottomNavMatch = index.match(/<nav class="bottom-nav"[\\s\\S]*?<\\/nav>/);
-const bottomNav = bottomNavMatch?.[0] || "";
+const bottomNavStart = index.indexOf('<nav class="bottom-nav"');
+const bottomNavEnd = index.indexOf("</nav>", bottomNavStart);
+const bottomNav = bottomNavStart >= 0 && bottomNavEnd >= 0
+  ? index.slice(bottomNavStart, bottomNavEnd + 6)
+  : "";
 const bottomNavTargets = [...bottomNav.matchAll(/href="#([^"]+)"/g)].map(match => match[1]);
 if (bottomNavTargets.join(",") !== "top,quran,duas,months,motherDiary") {
   fail("Bottom navigation must link to home, Quran, prayers, months, and diary in the approved order");
