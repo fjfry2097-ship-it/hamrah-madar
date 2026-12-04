@@ -121,16 +121,16 @@ for (const id of duaIds) {
 
 const translationKeys = [...language.matchAll(/^\s*"([^"]+)"\s*:/gm)].map(match => match[1]);
 if (!unique(translationKeys)) fail("The translation dictionary contains duplicate keys");
-const missingPrayerTranslations = [...duaBlock.matchAll(/translation:\\s*"([^"]*)"/g)]
+const missingPrayerTranslations = [...duaBlock.matchAll(/translation:\s*"([^"]*)"/g)]
   .map(match => match[1])
-  .filter(value => /[\\u0600-\\u06FF]/.test(value) && !translationKeys.includes(value));
+  .filter(value => /[\u0600-\u06FF]/.test(value) && !translationKeys.includes(value));
 if (missingPrayerTranslations.length) {
   fail("Prayer translations are missing English entries: " + missingPrayerTranslations.join(" | "));
 }
 const catalogStart = library.indexOf("const duaCatalog = {");
-const catalogEnd = library.indexOf("\\n  const categoryTitles", catalogStart);
+const catalogEnd = library.indexOf("\n  const categoryTitles", catalogStart);
 const catalogBlock = catalogStart >= 0 && catalogEnd >= 0 ? library.slice(catalogStart, catalogEnd) : "";
-const catalogIds = [...catalogBlock.matchAll(/id:\\s*"([a-zA-Z0-9_]+)"/g)].map(match => match[1]);
+const catalogIds = [...catalogBlock.matchAll(/id:\s*"([a-zA-Z0-9_]+)"/g)].map(match => match[1]);
 const missingCatalogData = catalogIds.filter(id => !duaIds.includes(id));
 if (!catalogIds.length || missingCatalogData.length) {
   fail("Prayer/ziyarat catalog entries are missing matching data: " + missingCatalogData.join(", "));
