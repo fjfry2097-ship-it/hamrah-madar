@@ -29,7 +29,7 @@ const duaItems = {
     audio: "https://mp3.duas.org/mohd_naqvi/nudba.mp3",
     arabic: "الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ وَصَلَّى اللَّهُ عَلَى سَيِّدِنَا مُحَمَّدٍ",
     translation: "ستایش مخصوص خداوند، پروردگار جهانیان است و درود خدا بر سرور ما محمد.",
-    source: "https://shaheedmudassir.com/fa/library/nudba"
+    source: "https://familymag.ir/articles/3781/doa-nodbe"
   },
   ashura: {
     title: "زیارت عاشورا",
@@ -64,7 +64,7 @@ const duaItems = {
     audio: "https://ansarclip.ir/wp-content/uploads/2022/02/Doaye-Ahd.mp3",
     arabic: "اللّٰهُمَّ رَبَّ النُّورِ الْعَظِيمِ وَرَبَّ الْكُرْسِيِّ الرَّفِيعِ وَرَبَّ الْبَحْرِ الْمَسْجُورِ",
     translation: "خدایا، ای پروردگار نور بزرگ، کرسی بلند و دریای سرشار...",
-    source: "https://shaheedmudassir.com/fa/library/ahd"
+    source: "https://persianquran.com/dua/ahd/"
   },
   faraj: {
     title: "دعای فرج (الهی عظم البلاء)",
