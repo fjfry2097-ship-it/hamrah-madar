@@ -29,7 +29,7 @@ const duaItems = {
     audio: "https://mp3.duas.org/mohd_naqvi/nudba.mp3",
     arabic: "الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ وَصَلَّى اللَّهُ عَلَى سَيِّدِنَا مُحَمَّدٍ",
     translation: "ستایش مخصوص خداوند، پروردگار جهانیان است و درود خدا بر سرور ما محمد.",
-    source: "https://familymag.ir/articles/3781/doa-nodbe"
+    source: "https://najaf.click/fa/mafatih/mf_3dff82a8d42707ccb5f2"
   },
   ashura: {
     title: "زیارت عاشورا",
@@ -88,7 +88,7 @@ const duaItems = {
     audio: "https://meysammotiee.ir/files/other/doa/Doa7Sahifeh-Arabi.mp3",
     arabic: "يَا مَنْ تُحَلُّ بِهِ عُقَدُ الْمَكَارِهِ، وَيَا مَنْ يَفْثَأُ بِهِ حَدُّ الشَّدَائِدِ، وَيَا مَنْ يُلْتَمَسُ مِنْهُ الْمَخْرَجُ إِلَى رَوْحِ الْفَرَجِ.",
     translation: "ای آن‌که گره دشواری‌ها به دست تو گشوده می‌شود، و تندی سختی‌ها به لطف تو فرو می‌نشیند، و راه رهایی و آسایش از سوی تو جسته می‌شود.",
-    source: "https://theshia.org/fa/library/books/sahifa-sajjadiyya/"
+    source: "https://sufism.ir/library-files/hazrate-sajjad/fa/sahifeh-sajjadiyeh-fa.pdf#page=22"
   },
   mashlul: {
     title: "دعای مشلول",
