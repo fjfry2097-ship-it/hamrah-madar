@@ -846,13 +846,17 @@ function readMonthNotes() {
     return catalog.map(item => {
       const option = availableOptions.find(entry => entry.value === item.id);
       const hasAudioLink = option?.dataset.hasAudio === "true";
+      const markedComplete = option?.dataset.hasCompleteText === "true";
+      const textState = markedComplete
+        ? "متن با برچسب کامل؛ تطبیق منبع هنوز انجام نشده"
+        : "گزیده متن؛ نیازمند تکمیل و تطبیق منبع";
       return {
         ...item,
         type: "dua",
         available: availableIds.has(item.id),
         stateText: hasAudioLink
-          ? "گزیده متن؛ پیوند صوتی بیرونی، بررسی‌نشده"
-          : "گزیده متن؛ بدون فایل صوتی بررسی‌شده"
+          ? `${textState}؛ پیوند صوتی بیرونی و بررسی‌نشده`
+          : `${textState}؛ بدون فایل صوتی بررسی‌شده`
       };
     });
   }
