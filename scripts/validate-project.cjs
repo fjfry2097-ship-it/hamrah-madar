@@ -338,12 +338,12 @@ const missingPrayerTitleTranslations = prayerTitles.filter(title => !translation
 if (missingPrayerTitleTranslations.length) {
   fail("Prayer titles are missing English translations: " + missingPrayerTitleTranslations.join(" | "));
 }
-const prayerTranslationEntries = [...duaBlock.matchAll(/^  ([a-zA-Z0-9_]+): \\{([\\s\\S]*?)^  \\},?/gm)];
+const prayerTranslationEntries = [...duaBlock.matchAll(/^  ([a-zA-Z0-9_]+): \{([\s\S]*?)^  \},?/gm)];
 const missingPrayerTranslations = prayerTranslationEntries
   .filter(([, , body]) => {
-    const translation = body.match(/translation:\\s*"([^"]*)"/)?.[1] || "";
-    const translationEn = body.match(/translationEn:\\s*"([^"]*)"/)?.[1] || "";
-    return /[\\u0600-\\u06FF]/.test(translation) && !translationEn && !translationKeys.includes(translation);
+    const translation = body.match(/translation:\s*"([^"]*)"/)?.[1] || "";
+    const translationEn = body.match(/translationEn:\s*"([^"]*)"/)?.[1] || "";
+    return /[\u0600-\u06FF]/.test(translation) && !translationEn && !translationKeys.includes(translation);
   })
   .map(([, id]) => id);
 if (missingPrayerTranslations.length) {
