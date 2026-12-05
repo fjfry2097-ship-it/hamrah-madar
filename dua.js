@@ -155,7 +155,7 @@ section.innerHTML = `
   <p class="muted" id="duaExcerptLabel">گزیده آغازین دعا یا زیارت</p>
   <div class="arabic" id="duaArabic" lang="ar" dir="rtl"></div>
 
-  <p class="translation" id="duaTranslation"></p>
+  <div class="translation" id="duaTranslation"></div>
 
   <label id="duaAudioLabel" for="duaAudio">همراهی صوتی دعا</label>
   <audio id="duaAudio" controls preload="none" aria-label="پخش صوت دعا یا زیارت"></audio>
