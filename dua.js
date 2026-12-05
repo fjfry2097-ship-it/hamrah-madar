@@ -22,7 +22,7 @@ const duaItems = {
     audio: "https://mp3.duas.org/mohd_naqvi/tawwasul.mp3",
     arabic: "اللَّهُمَّ إِنِّي أَسْأَلُكَ وَأَتَوَجَّهُ إِلَيْكَ بِنَبِيِّكَ نَبِيِّ الرَّحْمَةِ",
     translation: "خدایا، از تو درخواست می‌کنم و به‌سوی تو روی می‌آورم به‌وسیله پیامبرت، پیامبر رحمت.",
-    source: "https://shaheedmudassir.com/fa/library/tawassul"
+    source: "https://persianquran.com/dua/mafatih/46/"
   },
   nudba: {
     title: "دعای ندبه",
