@@ -174,7 +174,10 @@ const duaAudioLabel = document.getElementById("duaAudioLabel");
 
 // برچسب‌گذاری گزینه‌ها بر اساس وجود نشانی صوت در داده‌های همین دعا
 Array.from(duaSelect.options).forEach(option => {
-  option.dataset.hasAudio = String(Boolean(duaItems[option.value]?.audio));
+  const item = duaItems[option.value];
+  option.dataset.hasAudio = String(Boolean(item?.audio));
+  // این نشان فقط وضعیت ثبت‌شده در داده‌هاست؛ تأیید منبع جداگانه انجام می‌شود.
+  option.dataset.hasCompleteText = String(Boolean(item?.complete));
 });
 const duaStatus = document.getElementById("duaStatus");
 const retryDuaAudio = document.getElementById("retryDuaAudio");
