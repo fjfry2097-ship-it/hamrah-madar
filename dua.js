@@ -229,7 +229,9 @@ function showDua() {
   }
 
   duaArabic.textContent = item.arabic;
-  duaTranslation.textContent = document.documentElement.lang === "en"\n    ? (item.translationEn || window.translateAppText?.(item.translation, "en") || item.translation)\n    : item.translation;
+  duaTranslation.textContent = document.documentElement.lang === "en"
+    ? (item.translationEn || window.translateAppText?.(item.translation, "en") || item.translation)
+    : item.translation;
   duaSource.href = item.source;
   duaStatus.textContent = item.audio
     ? "برای شنیدن قرائت، دکمه پخش را بزن."
@@ -239,7 +241,8 @@ function showDua() {
 const savedDua = duaSafeGet(duaStorageKey);
 if (savedDua && duaItems[savedDua]) duaSelect.value = savedDua;
 
-duaSelect.addEventListener("change", showDua);\ndocument.addEventListener("languagechange", showDua);
+duaSelect.addEventListener("change", showDua);
+document.addEventListener("languagechange", showDua);
 
 copyDuaText.addEventListener("click", async () => {
   const item = duaItems[duaSelect.value];
