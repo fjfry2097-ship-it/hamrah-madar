@@ -732,8 +732,7 @@ function languageSafeRemove(key) {
       button.id = "languageToggle";
       button.type = "button";
       button.className = "language-toggle";
-      const hero = document.querySelector(".hero");
-      (hero || document.body).appendChild(button);
+      document.body.appendChild(button);
     }
     if (button.dataset.languageToggleReady !== "true") {
       button.addEventListener("click", () => {
