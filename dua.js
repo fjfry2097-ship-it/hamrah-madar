@@ -215,6 +215,64 @@ document.addEventListener("hamrah:sectionchange", () => {
   }
 });
 
+// متن دعاها به فرازهای خوانا تقسیم می‌شود تا ترجمه بلافاصله زیر همان فراز بیاید.
+function duaPassages(value) {
+  return String(value || "").split(/\n\s*\n|\n/).map(part => part.trim()).filter(Boolean);
+}
+
+function renderDuaPassages(arabicText, translationText, language) {
+  const arabicParts = duaPassages(arabicText);
+  const translationParts = duaPassages(translationText);
+  duaArabic.replaceChildren();
+  duaTranslation.replaceChildren();
+
+  const paired = arabicParts.length === translationParts.length;
+  const count = Math.max(arabicParts.length, translationParts.length);
+
+  for (let i = 0; i < count; i++) {
+    const card = document.createElement("article");
+    card.className = "dua-passage";
+    const arabic = document.createElement("p");
+    arabic.className = "dua-passage-arabic";
+    arabic.lang = "ar";
+    arabic.dir = "rtl";
+    arabic.textContent = arabicParts[i] || "";
+    if (/رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً|رَبَّنَا ظَلَمْنَا أَنْفُسَنَا|لَا إِلَٰهَ إِلَّا أَنْتَ سُبْحَانَكَ|حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ|إِنَّ مَعَ الْعُسْرِ يُسْرًا|أَمَّنْ يُجِيبُ الْمُضْطَرَّ/.test(arabic.textContent)) {
+      card.classList.add("dua-passage-quran");
+      const marker = document.createElement("span");
+      marker.className = "dua-quran-label";
+      marker.textContent = language === "en" ? "Qur'anic verse" : "آیه قرآن";
+      card.appendChild(marker);
+    } else if (/اللَّهُمَّ|اللّهُمَّ|يَا رَبِّ|رَبِّ اغْفِرْ|فَصَلِّ عَلَى/.test(arabic.textContent)) {
+      card.classList.add("dua-passage-highlight");
+    }
+    card.appendChild(arabic);
+
+    const translated = document.createElement("p");
+    translated.className = "dua-passage-translation";
+    translated.textContent = translationParts[i] || "";
+    if (translated.textContent) card.appendChild(translated);
+
+    duaArabic.appendChild(card);
+  }
+
+  // اگر تعداد بندهای عربی و ترجمه برابر نباشد، هیچ بخشی حذف نمی‌شود.
+  if (!paired && translationParts.length) {
+    const note = document.createElement("p");
+    note.className = "dua-alignment-note";
+    note.textContent = language === "en"
+      ? "The source text and translation have different paragraph counts; the full translation is shown below."
+      : "تعداد بندهای متن و ترجمه در منبع یکسان نیست؛ ترجمه کامل در ادامه آمده است.";
+    duaTranslation.appendChild(note);
+    translationParts.forEach(part => {
+      const p = document.createElement("p");
+      p.className = "dua-passage-translation";
+      p.textContent = part;
+      duaTranslation.appendChild(p);
+    });
+  }
+}
+
 function showDua() {
   // هر انتخاب تازه، تلاش‌های پخش قبلی را بی‌اعتبار می‌کند.
   duaPlaybackRequestId++;
@@ -242,10 +300,11 @@ function showDua() {
     retryDuaAudio.hidden = true;
   }
 
-  duaArabic.textContent = item.arabic;
-  duaTranslation.textContent = document.documentElement.lang === "en"
+  const activeLanguage = document.documentElement.lang === "en" ? "en" : "fa";
+  const activeTranslation = activeLanguage === "en"
     ? (item.translationEn || window.translateAppText?.(item.translation, "en") || item.translation)
     : item.translation;
+  renderDuaPassages(item.arabic, activeTranslation, activeLanguage);
   duaSource.href = item.source;
   duaStatus.textContent = item.audio
     ? "برای شنیدن قرائت، دکمه پخش را بزن."
