@@ -592,6 +592,7 @@ button:focus-visible, a:focus-visible, select:focus-visible {
 
 .language-toggle {
   position: absolute;
+  z-index: 3;
   top: 14px;
   left: 14px;
   border: 1px solid #dce7df;
