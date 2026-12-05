@@ -280,7 +280,7 @@ function showDua() {
   if (!item) return;
   duaSafeSet(duaStorageKey, duaSelect.value);
   duaTitle.textContent = item.title;
-  duaExcerptLabel.textContent = item.complete ? "متن کامل دعا" : "گزیده آغازین دعا یا زیارت";
+  duaExcerptLabel.textContent = item.complete ? "متن ثبت‌شده در کتابخانه" : "گزیده آغازین؛ ادامه متن هنوز در کتابخانه ثبت نشده است";
 
   duaAudio.pause();
   if (item.audio) {
