@@ -30,7 +30,7 @@ const duaItems = {
     audio: "https://mp3.duas.org/mohd_naqvi/nudba.mp3",
     arabic: "الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ وَصَلَّى اللَّهُ عَلَى سَيِّدِنَا مُحَمَّدٍ",
     translation: "ستایش مخصوص خداوند، پروردگار جهانیان است و درود خدا بر سرور ما محمد.",
-    source: "https://familymag.ir/articles/3781/doa-nodbe"
+    source: "https://persianquran.com/dua/mafatih/434/"
   },
   ashura: {
     title: "زیارت عاشورا",
