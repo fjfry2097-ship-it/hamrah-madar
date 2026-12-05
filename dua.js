@@ -247,8 +247,8 @@ document.addEventListener("languagechange", showDua);
 copyDuaText.addEventListener("click", async () => {
   const item = duaItems[duaSelect.value];
   if (!item) return;
-  const text = `${item.title}
-${item.complete ? "متن کامل دعا" : "گزیده آغازین دعا یا زیارت؛ نه متن کامل"}
+  const text = `${window.translateAppText?.(item.title, document.documentElement.lang) || item.title}
+${window.translateAppText?.(item.complete ? "متن کامل دعا" : "گزیده آغازین دعا یا زیارت؛ نه متن کامل", document.documentElement.lang) || (item.complete ? "متن کامل دعا" : "گزیده آغازین دعا یا زیارت؛ نه متن کامل")}
 ${item.arabic}
 
 ${document.documentElement.lang === "en" ? (item.translationEn || window.translateAppText?.(item.translation, "en") || item.translation) : item.translation}`;
