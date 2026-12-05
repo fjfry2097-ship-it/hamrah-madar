@@ -428,7 +428,7 @@ for (const size of [192, 512]) {
 const assetsBlock = sw.match(/const ASSETS = \[([\s\S]*?)\];/)?.[1] || "";
 const assets = [...assetsBlock.matchAll(/"\.\/([^"]+)"/g)].map(match => match[1]).filter(file => file !== "");
 for (const asset of assets) {
-  if (!fs.existsSync(path.join(process.cwd(), asset))) fail("Service worker asset does not exist: " + asset);
+  if (!fs.existsSync(path.join(process.cwd(), asset.split("?")[0]))) fail("Service worker asset does not exist: " + asset);
 }
 
 if (!process.exitCode) {
