@@ -16,7 +16,7 @@ const duaItems = {
     arabic: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ اللَّهُمَّ إِنِّي أَسْأَلُكَ بِرَحْمَتِكَ الَّتِي وَسِعَتْ كُلَّ شَيْءٍ، وَبِقُوَّتِكَ الَّتِي قَهَرْتَ بِهَا كُلَّ شَيْءٍ وَخَضَعَ لَهَا كُلُّ شَيْءٍ، وَذَلَّ لَهَا كُلُّ شَيْءٍ، وَبِجَبَرُوتِكَ الَّتِي غَلَبْتَ بِهَا كُلَّ شَيْءٍ، وَبِعِزَّتِكَ الَّتِي لَا يَقُومُ لَهَا شَيْءٌ، وَبِعَظَمَتِكَ الَّتِي مَلَأَتْ كُلَّ شَيْءٍ، وَبِسُلْطَانِكَ الَّذِي عَلَا كُلَّ شَيْءٍ، وَبِوَجْهِكَ الْبَاقِي بَعْدَ فَنَاءِ كُلِّ شَيْءٍ، وَبِأَسْمَائِكَ الَّتِي مَلَأَتْ أَرْكَانَ كُلِّ شَيْءٍ، وَبِعِلْمِكَ الَّذِي أَحَاطَ بِكُلِّ شَيْءٍ، وَبِنُورِ وَجْهِكَ الَّذِي أَضَاءَ لَهُ كُلُّ شَيْءٍ.",
     translation: "به نام خداوند بخشنده مهربان. خدایا، از تو به رحمتت درخواست می‌کنم؛ همان رحمتی که همه چیز را فراگرفته است. و به قدرتت که با آن بر همه چیز چیره شدی و همه چیز در برابرش فروتن و خوار گشت. و به فرمانروایی شکست‌ناپذیرت که بر همه چیز غلبه دارد، و به عزتت که هیچ چیز در برابر آن تاب ایستادگی ندارد، و به بزرگی‌ات که همه چیز را فراگرفته، و به سلطنتت که بر همه چیز برتری یافته است، و به ذات باقی‌ات پس از نابودی همه چیز، و به نام‌هایت که سراسر هستی را پر کرده، و به دانشت که بر همه چیز احاطه دارد، و به نور ذاتت که همه چیز به آن روشن شده است.",
     translationEn: "In the name of Allah, the Most Compassionate, the Most Merciful. O Allah, I ask You by Your mercy that encompasses all things, and by Your power through which all things are subdued and humbled; by Your invincible might that prevails over all things; by Your majesty before which nothing can stand; by Your greatness that fills all things; by Your sovereignty above all things; by Your Everlasting Essence after all things perish; by Your names that fill every realm; by Your knowledge that encompasses all things; and by the light of Your countenance by which all things are illuminated.",
-    source: "https://shaheedmudassir.com/fa/library/kumayl"
+    source: "https://elmnoor.ir/adiyeh"
   },
   tawassul: {
     title: "دعای توسل",
@@ -43,7 +43,7 @@ const duaItems = {
     arabic: "اَلسَّلامُ عَلَیْکَ یا اَباعَبْدِاللهِ، اَلسَّلامُ عَلَیْکَ یَابْنَ رَسُولِ اللهِ",
     translation: "سلام بر تو ای اباعبدالله، سلام بر تو ای فرزند رسول خدا.",
     translationEn: "Peace be upon you, O Abu Abdillah. Peace be upon you, O son of the Messenger of Allah.",
-    source: "https://shaheedmudassir.com/fa/library/ashura"
+    source: "https://elmnoor.ir/ziyarat"
   },
   aminullah: {
     title: "زیارت امین‌الله",
@@ -51,7 +51,7 @@ const duaItems = {
     arabic: "السَّلَامُ عَلَيْكَ يَا أَمِينَ اللَّهِ فِي أَرْضِهِ وَحُجَّتَهُ عَلَى عِبَادِهِ",
     translation: "سلام بر تو، ای امین خدا در زمین او و حجت او بر بندگانش.",
     translationEn: "Peace be upon you, O trustee of Allah on His earth and His proof over His servants.",
-    source: "https://shaheedmudassir.com/fa/library/aminullah"
+    source: "https://elmnoor.ir/ziyarat"
   },
   alyasin: {
     title: "زیارت آل‌یاسین",
@@ -67,7 +67,7 @@ const duaItems = {
     arabic: "السَّلَامُ عَلَيْكُمْ يَا أَهْلَ بَيْتِ النُّبُوَّةِ وَمَوْضِعَ الرِّسَالَةِ",
     translation: "سلام بر شما ای خاندان نبوت و جایگاه رسالت.",
     translationEn: "Peace be upon you, O household of prophethood and the station of messengership.",
-    source: "https://shaheedmudassir.com/fa/library/jamia"
+    source: "https://elmnoor.ir/ziyarat"
   },
   ahd: {
     title: "دعای عهد",
@@ -112,7 +112,7 @@ const duaItems = {
     arabic: "اللَّهُمَّ إِنِّي أَسْأَلُكَ بِاسْمِكَ، بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ، يَا ذَا الْجَلَالِ وَالْإِكْرَامِ، يَا حَيُّ يَا قَيُّومُ، يَا حَيُّ لَا إِلَهَ إِلَّا أَنْتَ.",
     translation: "خدایا، تو را به نامت می‌خوانم؛ به نام خداوند بخشنده مهربان، ای صاحب شکوه و بزرگواری، ای زنده و پاینده، ای زنده‌ای که جز تو معبودی نیست.",
     translationEn: "O Allah, I ask You by Your Name; in the name of Allah, the Most Compassionate, the Most Merciful. O Possessor of Majesty and Honor, O Ever-Living, O Self-Subsisting, O Living One—there is no god but You.",
-    source: "https://setare.com/fa/news/636413/دعای-مشلول/"
+    source: "https://najaf.click/fa/mafatih/mf_6f3fdaaa45509c360988"
   },
   waritha: {
     title: "زیارت وارث",
@@ -120,7 +120,7 @@ const duaItems = {
     arabic: "اَلسَّلاَمُ عَلَيْكَ يَا وَارِثَ آدَمَ صَفْوَةِ ٱللَّهِ",
     translation: "سلام بر تو ای وارث آدم، برگزیده خدا.",
     translationEn: "Peace be upon you, O heir of Adam, the chosen one of Allah.",
-    source: "https://theshia.org/fa/ziyarat/waritha/"
+    source: "https://elmnoor.ir/ziyarat"
   }
 };
 
