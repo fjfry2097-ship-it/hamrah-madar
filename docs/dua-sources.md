@@ -10,7 +10,7 @@
 | دعای توسل | https://shaheedmudassir.com/fa/library/tawassul | https://mp3.duas.org/mohd_naqvi/tawwasul.mp3 |
 | دعای ندبه | https://shaheedmudassir.com/fa/library/nudba | https://mp3.duas.org/mohd_naqvi/nudba.mp3 |
 | زیارت عاشورا | https://shaheedmudassir.com/fa/library/ashura | https://eheyat.com/wp-content/uploads/2023/07/Ali-Fani-Ziyarate-Ashura-320.mp3 |
-| زیارت امین‌الله | https://shaheedmudassir.com/fa/library/aminullah | https://files.olgoirani.com/Files/Content/1398/5/1029/amin-allah.mp3 |
+| زیارت امین‌الله | https://persianquran.com/dua/aminullah/ | https://files.olgoirani.com/Files/Content/1398/5/1029/amin-allah.mp3 |
 | زیارت آل‌یاسین | https://shaheedmudassir.com/fa/library/alyasin | https://tehranloh.ir/wp-content/uploads/2024/03/%D8%B2%DB%8C%D8%A7%D8%B1%D8%AA-%D8%A2%D9%84-%DB%8C%D8%B3-%D8%B9%D9%84%DB%8C-%D9%81%D8%A7%D9%86%DB%8C-.mp3 |
 | زیارت جامعه کبیره | https://shaheedmudassir.com/fa/library/jamia | https://setare.com/files/1403/12/08/%D8%AF%D8%A7%D9%86%D9%84%D9%88%D8%AF%D8%B2%DB%8C%D8%A7%D8%B1%D8%AA%D8%AC%D8%A7%D9%85%D8%B9%D9%87%DA%A9%D8%A8%DB%8C%D8%B1%D9%87%D8%A8%D8%A7%D8%B5%D8%AF%D8%A7%DB%8C%D8%B9%D9%84%DB%8C%D9%81%D8%A7%D9%86%DB%8C.mp3 |
 | دعای عهد | https://sartitrha.ir/doa/ahd | https://ansarclip.ir/wp-content/uploads/2022/02/Doaye-Ahd.mp3 |
@@ -214,7 +214,7 @@
 |---|---|
 | دعای کمیل | گزیده آغازین؛ متن کامل از پیوند منبع |
 | زیارت عاشورا | گزیده آغازین؛ متن کامل از پیوند منبع |
-| زیارت امین‌الله | گزیده آغازین؛ متن کامل از پیوند منبع |
+| زیارت امین‌الله | متن کامل عربی و ترجمه فارسی؛ ترجمه انگلیسی افزوده‌شده در برنامه |
 | زیارت آل‌یاسین | گزیده آغازین؛ متن کامل از پیوند منبع |
 | زیارت جامعه کبیره | گزیده آغازین؛ متن کامل از پیوند منبع |
 | دعای مشلول | گزیده آغازین؛ متن کامل از پیوند منبع |
