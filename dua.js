@@ -15,6 +15,7 @@ const duaItems = {
     audio: "https://mp3.duas.org/mohd_naqvi/kumayl_new.mp3",
     arabic: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ اللَّهُمَّ إِنِّي أَسْأَلُكَ بِرَحْمَتِكَ الَّتِي وَسِعَتْ كُلَّ شَيْءٍ، وَبِقُوَّتِكَ الَّتِي قَهَرْتَ بِهَا كُلَّ شَيْءٍ وَخَضَعَ لَهَا كُلُّ شَيْءٍ، وَذَلَّ لَهَا كُلُّ شَيْءٍ، وَبِجَبَرُوتِكَ الَّتِي غَلَبْتَ بِهَا كُلَّ شَيْءٍ، وَبِعِزَّتِكَ الَّتِي لَا يَقُومُ لَهَا شَيْءٌ، وَبِعَظَمَتِكَ الَّتِي مَلَأَتْ كُلَّ شَيْءٍ، وَبِسُلْطَانِكَ الَّذِي عَلَا كُلَّ شَيْءٍ، وَبِوَجْهِكَ الْبَاقِي بَعْدَ فَنَاءِ كُلِّ شَيْءٍ، وَبِأَسْمَائِكَ الَّتِي مَلَأَتْ أَرْكَانَ كُلِّ شَيْءٍ، وَبِعِلْمِكَ الَّذِي أَحَاطَ بِكُلِّ شَيْءٍ، وَبِنُورِ وَجْهِكَ الَّذِي أَضَاءَ لَهُ كُلُّ شَيْءٍ.",
     translation: "به نام خداوند بخشنده مهربان. خدایا، از تو به رحمتت درخواست می‌کنم؛ همان رحمتی که همه چیز را فراگرفته است. و به قدرتت که با آن بر همه چیز چیره شدی و همه چیز در برابرش فروتن و خوار گشت. و به فرمانروایی شکست‌ناپذیرت که بر همه چیز غلبه دارد، و به عزتت که هیچ چیز در برابر آن تاب ایستادگی ندارد، و به بزرگی‌ات که همه چیز را فراگرفته، و به سلطنتت که بر همه چیز برتری یافته است، و به ذات باقی‌ات پس از نابودی همه چیز، و به نام‌هایت که سراسر هستی را پر کرده، و به دانشت که بر همه چیز احاطه دارد، و به نور ذاتت که همه چیز به آن روشن شده است.",
+    translationEn: "In the name of Allah, the Most Compassionate, the Most Merciful. O Allah, I ask You by Your mercy that encompasses all things, and by Your power through which all things are subdued and humbled; by Your invincible might that prevails over all things; by Your majesty before which nothing can stand; by Your greatness that fills all things; by Your sovereignty above all things; by Your Everlasting Essence after all things perish; by Your names that fill every realm; by Your knowledge that encompasses all things; and by the light of Your countenance by which all things are illuminated.",
     source: "https://shaheedmudassir.com/fa/library/kumayl"
   },
   tawassul: {
@@ -41,6 +42,7 @@ const duaItems = {
     audio: "https://eheyat.com/wp-content/uploads/2023/07/Ali-Fani-Ziyarate-Ashura-320.mp3",
     arabic: "اَلسَّلامُ عَلَیْکَ یا اَباعَبْدِاللهِ، اَلسَّلامُ عَلَیْکَ یَابْنَ رَسُولِ اللهِ",
     translation: "سلام بر تو ای اباعبدالله، سلام بر تو ای فرزند رسول خدا.",
+    translationEn: "Peace be upon you, O Abu Abdillah. Peace be upon you, O son of the Messenger of Allah.",
     source: "https://shaheedmudassir.com/fa/library/ashura"
   },
   aminullah: {
@@ -48,6 +50,7 @@ const duaItems = {
     audio: "https://files.olgoirani.com/Files/Content/1398/5/1029/amin-allah.mp3",
     arabic: "السَّلَامُ عَلَيْكَ يَا أَمِينَ اللَّهِ فِي أَرْضِهِ وَحُجَّتَهُ عَلَى عِبَادِهِ",
     translation: "سلام بر تو، ای امین خدا در زمین او و حجت او بر بندگانش.",
+    translationEn: "Peace be upon you, O trustee of Allah on His earth and His proof over His servants.",
     source: "https://shaheedmudassir.com/fa/library/aminullah"
   },
   alyasin: {
@@ -55,6 +58,7 @@ const duaItems = {
     audio: "https://tehranloh.ir/wp-content/uploads/2024/03/%D8%B2%DB%8C%D8%A7%D8%B1%D8%AA-%D8%A2%D9%84-%DB%8C%D8%B3-%D8%B9%D9%84%DB%8C-%D9%81%D8%A7%D9%86%DB%8C-.mp3",
     arabic: "سَلامٌ عَلَى آلِ يس",
     translation: "سلام بر خاندان یس.",
+    translationEn: "Peace be upon the family of Ya-Sin.",
     source: "https://shaheedmudassir.com/fa/library/alyasin"
   },
   jamiakabira: {
@@ -62,6 +66,7 @@ const duaItems = {
     audio: "https://setare.com/files/1403/12/08/%D8%AF%D8%A7%D9%86%D9%84%D9%88%D8%AF%D8%B2%DB%8C%D8%A7%D8%B1%D8%AA%D8%AC%D8%A7%D9%85%D8%B9%D9%87%DA%A9%D8%A8%DB%8C%D8%B1%D9%87%D8%A8%D8%A7%D8%B5%D8%AF%D8%A7%DB%8C%D8%B9%D9%84%DB%8C%D9%81%D8%A7%D9%86%DB%8C.mp3",
     arabic: "السَّلَامُ عَلَيْكُمْ يَا أَهْلَ بَيْتِ النُّبُوَّةِ وَمَوْضِعَ الرِّسَالَةِ",
     translation: "سلام بر شما ای خاندان نبوت و جایگاه رسالت.",
+    translationEn: "Peace be upon you, O household of prophethood and the station of messengership.",
     source: "https://shaheedmudassir.com/fa/library/jamia"
   },
   ahd: {
@@ -88,6 +93,7 @@ const duaItems = {
     audio: "https://tahlilak.com/wp-content/uploads/2021/12/%D8%AF%D8%B9%D8%A7%DB%8C-%D8%B3%D9%84%D8%A7%D9%85%D8%AA%DB%8C-%D8%A7%D9%85%D8%A7%D9%85-%D8%B2%D9%85%D8%A7%D9%86-%D9%85%D8%AC%D9%84%D9%87-%D8%A7%DB%8C%D9%86%D8%AA%D8%B1%D9%86%D8%AA%DB%8C-%D8%AA%D8%AD%D9%84%DB%8C%D9%84%DA%A9.mp3",
     arabic: "اللّٰهُمَّ كُنْ لِوَلِيِّكَ الْحُجَّةِ بْنِ الْحَسَنِ صَلَوَاتُكَ عَلَيْهِ وَعَلَى آبَائِهِ، فِي هَذِهِ السَّاعَةِ وَفِي كُلِّ سَاعَةٍ، وَلِيًّا وَحَافِظًا وَقَائِدًا وَنَاصِرًا وَدَلِيلًا وَعَيْنًا، حَتَّى تُسْكِنَهُ أَرْضَكَ طَوْعًا وَتُمَتِّعَهُ فِيهَا طَوِيلًا.",
     translation: "خدایا، برای ولیّ خود، حجت بن الحسن، که درودت بر او و پدرانش باد، در این ساعت و هر ساعت سرپرست و نگهبان و پیشوا و یاور و راهنما و دیده‌بان باش، تا او را با خشنودی در زمینت جای دهی و زمانی طولانی بهره‌مندش سازی.",
+    translationEn: "O Allah, be for Your guardian, al-Hujjah ibn al-Hasan—may Your blessings be upon him and his forefathers—in this hour and every hour, a protector, guardian, leader, helper, guide and watchful eye, until You let him dwell willingly in Your earth and grant him enjoyment there for a long time.",
     source: "https://danoma.ir/blog/دعای-سلامتی-امام-زمان/"
   },
   sahifa7: {
@@ -105,6 +111,7 @@ const duaItems = {
     audio: "https://setare.com/files/fa/news/1399/3/12/362379_633.mp3",
     arabic: "اللَّهُمَّ إِنِّي أَسْأَلُكَ بِاسْمِكَ، بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ، يَا ذَا الْجَلَالِ وَالْإِكْرَامِ، يَا حَيُّ يَا قَيُّومُ، يَا حَيُّ لَا إِلَهَ إِلَّا أَنْتَ.",
     translation: "خدایا، تو را به نامت می‌خوانم؛ به نام خداوند بخشنده مهربان، ای صاحب شکوه و بزرگواری، ای زنده و پاینده، ای زنده‌ای که جز تو معبودی نیست.",
+    translationEn: "O Allah, I ask You by Your Name; in the name of Allah, the Most Compassionate, the Most Merciful. O Possessor of Majesty and Honor, O Ever-Living, O Self-Subsisting, O Living One—there is no god but You.",
     source: "https://setare.com/fa/news/636413/دعای-مشلول/"
   },
   waritha: {
@@ -112,6 +119,7 @@ const duaItems = {
     audio: "https://mp3.duas.org/mohd_naqvi/waritha.mp3",
     arabic: "اَلسَّلاَمُ عَلَيْكَ يَا وَارِثَ آدَمَ صَفْوَةِ ٱللَّهِ",
     translation: "سلام بر تو ای وارث آدم، برگزیده خدا.",
+    translationEn: "Peace be upon you, O heir of Adam, the chosen one of Allah.",
     source: "https://theshia.org/fa/ziyarat/waritha/"
   }
 };
