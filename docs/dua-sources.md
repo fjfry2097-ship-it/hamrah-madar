@@ -7,8 +7,8 @@
 | عنوان | منبع متن | نشانی صوت ثبت‌شده در برنامه |
 |---|---|---|
 | دعای کمیل | https://shaheedmudassir.com/fa/library/kumayl | https://mp3.duas.org/mohd_naqvi/kumayl_new.mp3 |
-| دعای توسل | https://persianquran.com/dua/mafatih/46/ | https://mp3.duas.org/mohd_naqvi/tawwasul.mp3 |
-| دعای ندبه | https://persianquran.com/dua/mafatih/434/ | https://mp3.duas.org/mohd_naqvi/nudba.mp3 |
+| دعای توسل | https://shaheedmudassir.com/fa/library/tawassul | https://mp3.duas.org/mohd_naqvi/tawwasul.mp3 |
+| دعای ندبه | https://shaheedmudassir.com/fa/library/nudba | https://mp3.duas.org/mohd_naqvi/nudba.mp3 |
 | زیارت عاشورا | https://shaheedmudassir.com/fa/library/ashura | https://eheyat.com/wp-content/uploads/2023/07/Ali-Fani-Ziyarate-Ashura-320.mp3 |
 | زیارت امین‌الله | https://shaheedmudassir.com/fa/library/aminullah | https://files.olgoirani.com/Files/Content/1398/5/1029/amin-allah.mp3 |
 | زیارت آل‌یاسین | https://shaheedmudassir.com/fa/library/alyasin | https://tehranloh.ir/wp-content/uploads/2024/03/%D8%B2%DB%8C%D8%A7%D8%B1%D8%AA-%D8%A2%D9%84-%DB%8C%D8%B3-%D8%B9%D9%84%DB%8C-%D9%81%D8%A7%D9%86%DB%8C-.mp3 |
@@ -18,7 +18,7 @@
 | دعای سلامتی امام زمان | https://danoma.ir/blog/دعای-سلامتی-امام-زمان/ | https://tahlilak.com/wp-content/uploads/2021/12/%D8%AF%D8%B9%D8%A7%DB%8C-%D8%B3%D9%84%D8%A7%D9%85%D8%AA%DB%8C-%D8%A7%D9%85%D8%A7%D9%85-%D8%B2%D9%85%D8%A7%D9%86-%D9%85%D8%AC%D9%84%D9%87-%D8%A7%DB%8C%D9%86%D8%AA%D8%B1%D9%86%D8%AA%DB%8C-%D8%AA%D8%AD%D9%84%DB%8C%D9%84%DA%A9.mp3 |
 | دعای هفتم صحیفه سجادیه | https://sufism.ir/library-files/hazrate-sajjad/fa/sahifeh-sajjadiyeh-fa.pdf#page=22 | https://meysammotiee.ir/files/other/doa/Doa7Sahifeh-Arabi.mp3 |
 | دعای مشلول | https://setare.com/fa/news/636413/دعای-مشلول/ | https://setare.com/files/fa/news/1399/3/12/362379_633.mp3 |
-| زیارت وارث | https://theshia.org/fa/ziyarat/waritha/ | https://mp3.duas.org/mohd_naqvi/waritha.mp3 |
+| زیارت وارث | https://shaheedmudassir.com/fa/library/warith | https://mp3.duas.org/mohd_naqvi/waritha.mp3 |
 
 ## وضعیت پیاده‌سازی و اعتبارسنجی
 
@@ -224,3 +224,10 @@
 - برای هر ۱۳ مدخل نشانی صوت در داده وجود دارد؛ وجود نشانی به‌تنهایی به معنی تأیید پخش، تطبیق قرائت یا مجوز بازنشر نیست.
 - پنج مدخل دارای ترجمه مستقل انگلیسی در `dua.js` هستند: توسل، ندبه، عهد، فرج و دعای هفتم صحیفه. سایر موارد از سازوکار ترجمه برنامه استفاده می‌کنند یا هنوز ترجمه مستقل ندارند.
 - در این مرحله متن عربی یا ترجمه‌ای بدون مقابله کامل به برنامه اضافه نشد؛ این فهرست برای جلوگیری از معرفی گزیده‌ها به‌عنوان متن کامل ثبت شده است.
+
+
+## به‌روزرسانی منابع — ۵ دسامبر ۲۰۲۶
+
+- پیوند متن دعای توسل و ندبه از صفحات PersianQuran که در پایش خودکار پاسخ ۴۰۳ می‌دادند، به صفحات اختصاصی همان دعا در کتابخانه شهید مدثر تغییر کرد.
+- پیوندهای شش مورد کمیل، عاشورا، امین‌الله، آل‌یاسین، جامعه کبیره و وارث با صفحات اختصاصی مربوط به همان متن هماهنگ شدند؛ منبع دعای مشلول نیز به صفحه اختصاصی ثبت‌شده قبلی بازگشت.
+- جدول بالا مستقیماً با نشانی‌های فعلی ثبت‌شده در `dua.js` همگام شد. دسترسی HTTP پس از تغییر باید دوباره در Actions سنجیده شود؛ این تغییر به‌تنهایی محتوای کامل یا صحت همه نسخه‌ها را تأیید نمی‌کند.
