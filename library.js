@@ -848,7 +848,7 @@ function readMonthNotes() {
       const hasAudioLink = option?.dataset.hasAudio === "true";
       const markedComplete = option?.dataset.hasCompleteText === "true";
       const textState = markedComplete
-        ? "متن با برچسب کامل؛ تطبیق منبع هنوز انجام نشده"
+        ? "متن کامل و ترجمه فارسی ثبت‌شده؛ مقابله نهایی با نسخه مرجع انجام نشده"
         : "گزیده متن؛ نیازمند تکمیل و تطبیق منبع";
       return {
         ...item,
