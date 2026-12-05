@@ -99,7 +99,10 @@ const missingAppIds = [...new Set(appIds.filter(id => !htmlIds.includes(id)))];
 if (missingAppIds.length) fail("app.js references missing HTML IDs: " + missingAppIds.join(", "));
 
 const scriptOrder = ["app.js", "dua.js", "library.js", "language.js"];
-const scriptPositions = scriptOrder.map(file => html.indexOf('src="' + file + '"'));
+const scriptPositions = scriptOrder.map(file => {
+  const exact = html.indexOf('src="' + file + '"');
+  return exact >= 0 ? exact : html.indexOf('src="' + file + '?');
+});
 if (scriptPositions.some(position => position < 0) || !scriptPositions.every((position, i) => i === 0 || position > scriptPositions[i - 1])) {
   fail("Core scripts are missing or loaded in the wrong order");
 }
