@@ -250,7 +250,7 @@ function renderDuaPassages(arabicText, translationText, language) {
 
     const translated = document.createElement("p");
     translated.className = "dua-passage-translation";
-    translated.textContent = translationParts[i] || "";
+    translated.textContent = paired ? (translationParts[i] || "") : "";
     if (translated.textContent) card.appendChild(translated);
 
     duaArabic.appendChild(card);
