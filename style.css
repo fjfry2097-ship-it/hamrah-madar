@@ -2342,3 +2342,73 @@ select, input, textarea { accent-color: var(--green); }
 
 /* حفظ بندبندی متن کامل دعاها در نمایش عربی و ترجمه */
 #duaArabic, #duaTranslation { white-space: pre-line; }
+
+
+/* نمایش یکپارچه فرازهای دعا با ترجمه بلافاصله زیر هر فراز */
+#duas #duaArabic, #duas #duaTranslation {
+  display: grid;
+  gap: 12px;
+  text-align: start;
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+#duas .dua-passage {
+  padding: 16px;
+  border: 1px solid #dce9d2;
+  border-radius: 17px;
+  background: #fffefa;
+  box-shadow: 0 3px 12px rgba(49, 91, 39, .05);
+}
+#duas .dua-passage-arabic {
+  margin: 0;
+  direction: rtl;
+  text-align: right;
+  color: #234f36;
+  font-size: clamp(21px, 4.8vw, 26px);
+  line-height: 2.25;
+  white-space: pre-wrap;
+}
+#duas .dua-passage-translation {
+  margin: 12px 0 0;
+  padding: 10px 12px;
+  border-radius: 11px;
+  background: #f5f8ef;
+  color: #496552;
+  font-size: 15px;
+  line-height: 2;
+  text-align: right;
+  white-space: pre-wrap;
+}
+#duas .dua-passage-highlight {
+  border-color: #c6dcae;
+  background: linear-gradient(145deg, #fffef7, #f1f7e9);
+}
+#duas .dua-passage-quran {
+  border: 2px solid #91b96d;
+  background: linear-gradient(145deg, #f5faed, #e8f3dc);
+}
+#duas .dua-passage-quran .dua-passage-arabic {
+  color: #315f29;
+  font-weight: 700;
+}
+#duas .dua-quran-label {
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #dcebcf;
+  color: #315f29;
+  font-size: 12px;
+  font-weight: 700;
+}
+#duas .dua-alignment-note {
+  margin: 0;
+  padding: 10px;
+  border-radius: 10px;
+  background: #fff7e7;
+  color: #765c2c;
+  font-size: 13px;
+  line-height: 1.8;
+}
+body.english-ui #duas .dua-passage-translation { text-align: left; }
