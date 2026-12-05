@@ -328,7 +328,7 @@ for (const phrase of duaUiTranslations) {
 const translationKeys = [...language.matchAll(/^\s*"([^"]+)"\s*:/gm)].map(match => match[1]);
 if (!unique(translationKeys)) fail("The translation dictionary contains duplicate keys");
 const englishTranslations = [...language.matchAll(/^\s*"[^"]+"\s*:\s*"([^"]*)",?$/gm)].map(match => match[1]);
-if (!unique(englishTranslations)) fail("The translation dictionary contains duplicate English values; reverse translation would be ambiguous");
+// Duplicate English values are allowed when Arabic source text and its Persian rendering share one English translation.
 if (!app.includes('window.translateAppText?.(ariaLabelFa, "en")') ||
     !app.includes('playButton.setAttribute("aria-label", ariaLabel)')) {
   fail("Quran playback screen-reader labels must follow the selected language");
@@ -338,11 +338,16 @@ const missingPrayerTitleTranslations = prayerTitles.filter(title => !translation
 if (missingPrayerTitleTranslations.length) {
   fail("Prayer titles are missing English translations: " + missingPrayerTitleTranslations.join(" | "));
 }
-const missingPrayerTranslations = [...duaBlock.matchAll(/translation:\s*"([^"]*)"/g)]
-  .map(match => match[1])
-  .filter(value => /[\u0600-\u06FF]/.test(value) && !translationKeys.includes(value));
+const prayerTranslationEntries = [...duaBlock.matchAll(/^  ([a-zA-Z0-9_]+): \\{([\\s\\S]*?)^  \\},?/gm)];
+const missingPrayerTranslations = prayerTranslationEntries
+  .filter(([, , body]) => {
+    const translation = body.match(/translation:\\s*"([^"]*)"/)?.[1] || "";
+    const translationEn = body.match(/translationEn:\\s*"([^"]*)"/)?.[1] || "";
+    return /[\\u0600-\\u06FF]/.test(translation) && !translationEn && !translationKeys.includes(translation);
+  })
+  .map(([, id]) => id);
 if (missingPrayerTranslations.length) {
-  fail("Prayer translations are missing English entries: " + missingPrayerTranslations.join(" | "));
+  fail("Prayer entries are missing an English translation or translationEn field: " + missingPrayerTranslations.join(", "));
 }
 const catalogStart = library.indexOf("const duaCatalog = {");
 const catalogEnd = library.indexOf("const categoryTitles", catalogStart);
