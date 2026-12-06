@@ -6,10 +6,10 @@
 
 | عنوان | منبع متن | نشانی صوت ثبت‌شده در برنامه |
 |---|---|---|
-| دعای کمیل | https://shaheedmudassir.com/fa/library/kumayl | https://mp3.duas.org/mohd_naqvi/kumayl_new.mp3 |
+| دعای کمیل | https://persianquran.com/dua/mafatih/34/ | https://mp3.duas.org/mohd_naqvi/kumayl_new.mp3 |
 | دعای توسل | https://shaheedmudassir.com/fa/library/tawassul | https://mp3.duas.org/mohd_naqvi/tawwasul.mp3 |
 | دعای ندبه | https://shaheedmudassir.com/fa/library/nudba | https://mp3.duas.org/mohd_naqvi/nudba.mp3 |
-| زیارت عاشورا | https://shaheedmudassir.com/fa/library/ashura | https://eheyat.com/wp-content/uploads/2023/07/Ali-Fani-Ziyarate-Ashura-320.mp3 |
+| زیارت عاشورا | https://hadana.ir/متن-کامل-زیارت-عاشورا-با-ترجمه-فارسی/ | https://eheyat.com/wp-content/uploads/2023/07/Ali-Fani-Ziyarate-Ashura-320.mp3 |
 | زیارت امین‌الله | https://persianquran.com/dua/aminullah/ | https://files.olgoirani.com/Files/Content/1398/5/1029/amin-allah.mp3 |
 | زیارت آل‌یاسین | https://shaheedmudassir.com/fa/library/alyasin | https://tehranloh.ir/wp-content/uploads/2024/03/%D8%B2%DB%8C%D8%A7%D8%B1%D8%AA-%D8%A2%D9%84-%DB%8C%D8%B3-%D8%B9%D9%84%DB%8C-%D9%81%D8%A7%D9%86%DB%8C-.mp3 |
 | زیارت جامعه کبیره | https://shaheedmudassir.com/fa/library/jamia | https://setare.com/files/1403/12/08/%D8%AF%D8%A7%D9%86%D9%84%D9%88%D8%AF%D8%B2%DB%8C%D8%A7%D8%B1%D8%AA%D8%AC%D8%A7%D9%85%D8%B9%D9%87%DA%A9%D8%A8%DB%8C%D8%B1%D9%87%D8%A8%D8%A7%D8%B5%D8%AF%D8%A7%DB%8C%D8%B9%D9%84%DB%8C%D9%81%D8%A7%D9%86%DB%8C.mp3 |
@@ -18,11 +18,12 @@
 | دعای سلامتی امام زمان | https://danoma.ir/blog/دعای-سلامتی-امام-زمان/ | https://tahlilak.com/wp-content/uploads/2021/12/%D8%AF%D8%B9%D8%A7%DB%8C-%D8%B3%D9%84%D8%A7%D9%85%D8%AA%DB%8C-%D8%A7%D9%85%D8%A7%D9%85-%D8%B2%D9%85%D8%A7%D9%86-%D9%85%D8%AC%D9%84%D9%87-%D8%A7%DB%8C%D9%86%D8%AA%D8%B1%D9%86%D8%AA%DB%8C-%D8%AA%D8%AD%D9%84%DB%8C%D9%84%DA%A9.mp3 |
 | دعای هفتم صحیفه سجادیه | https://sufism.ir/library-files/hazrate-sajjad/fa/sahifeh-sajjadiyeh-fa.pdf#page=22 | https://meysammotiee.ir/files/other/doa/Doa7Sahifeh-Arabi.mp3 |
 | دعای مشلول | https://setare.com/fa/news/636413/دعای-مشلول/ | https://setare.com/files/fa/news/1399/3/12/362379_633.mp3 |
+| دعای سمات | https://hedayatcentre.org/fa/4389/al-simat-supplication/ |  |
 | زیارت وارث | https://shaheedmudassir.com/fa/library/warith | https://mp3.duas.org/mohd_naqvi/waritha.mp3 |
 
 ## وضعیت پیاده‌سازی و اعتبارسنجی
 
-- در کد فعلی برای هر ۱۳ مورد فهرست‌شده نشانی صوت بیرونی ثبت شده است؛ این موضوع فقط وجود URL در برنامه را نشان می‌دهد.
+- در کد فعلی برای هر ۱۴ مورد فهرست‌شده نشانی صوت بیرونی ثبت شده است؛ این موضوع فقط وجود URL در برنامه را نشان می‌دهد.
 - بررسی خودکار پیوندها وضعیت HTTP و نوع محتوای پاسخ را بررسی می‌کند. پاسخ موفق با نوع صوتی، پخش واقعی در مرورگر یا گوشی را تضمین نمی‌کند.
 - پخش واقعی هر فایل، تطبیق قرائت با متن انتخاب‌شده، کیفیت و کامل‌بودن فایل و مجوز بازنشر هنوز جداگانه تأیید نشده‌اند.
 - در وضعیت فعلی کد، متن عربی و ترجمه فارسی کامل برای دعای عهد، دعای فرج (الهی عظم البلاء) و دعای سلامتی امام زمان درج شده است؛ برای ۱۰ مورد دیگر فقط گزیده آغازین و ترجمه همان بخش نمایش داده می‌شود.
@@ -263,3 +264,12 @@
 - صفحه جامعه کبیره PersianQuran شامل توضیحات آداب زیارت و سپس متن زیارت است؛ فقط بخش خود زیارت باید به مدخل دعا منتقل شود.
 - برای هر شش مورد، `complete` تا زمان درج متن کاملِ مقابله‌شده و ترجمه مجاز/مستقل در کد، `false` باقی می‌ماند.
 - این مرحله فقط دفتر منابع را تکمیل می‌کند؛ هنوز متن `dua.js` تغییر نکرده است.
+
+
+## به‌روزرسانی وضعیت دعای کمیل و سمات — ۷ دسامبر ۲۰۲۶
+
+- متن دعای کمیل در برنامه اکنون شامل ۳۷ فراز عربی، ۳۷ ترجمه فارسی و ۳۷ ترجمه انگلیسی هم‌ردیف است؛ پیوند متن به صفحه مفاتیح‌الجنان PersianQuran تغییر کرده است.
+- وضعیت `complete` کمیل پس از درج متن و سه زبان، کامل است؛ این نشان، کامل‌بودن متن ذخیره‌شده را بیان می‌کند و جایگزین بررسی حقوق بازنشر صوت نیست.
+- برای دعای سمات نیز ترجمه انگلیسی هم‌ردیف با ۱۲ بخش عربی و فارسی اضافه شده است؛ فایل صوتی در داده‌ها ثبت نشده و عمداً نشانی صوتی ساختگی اضافه نشده است.
+- فهرست داده‌های دعا و زیارت شامل ۱۴ مدخل است: ۹ دعا و ۵ زیارت؛ سمات در فهرست دعاها باقی می‌ماند.
+- پخش واقعی صوت کمیل هنوز روی مرورگر/گوشی تأیید نشده است؛ نشانی بیرونی در برنامه هست، اما بررسی شبکه‌ای یا وجود URL به‌تنهایی پخش واقعی را اثبات نمی‌کند.
