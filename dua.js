@@ -394,7 +394,9 @@ function showDua() {
   const activeTranslation = activeLanguage === "en"
     ? (item.translationEn || window.translateAppText?.(item.translation, "en") || item.translation)
     : item.translation;
-  const afterText = activeLanguage === "en" ? (item.afterTextEn || "") : (item.afterText || "");
+  const afterText = activeLanguage === "en"
+    ? (item.afterTextEn || window.translateAppText?.(item.afterText, "en") || "")
+    : (item.afterText || "");
   renderDuaPassages(item.arabic, activeTranslation, activeLanguage, afterText);
   duaSource.href = item.source;
   duaStatus.textContent = translateDuaUi(item.audio
