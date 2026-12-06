@@ -146,6 +146,16 @@ const duaItems = {
   }
 };
 
+// کنترل خودکار هماهنگی متن عربی و ترجمه؛ از برچسب «کامل» اشتباه جلوگیری می‌کند.
+Object.values(duaItems).forEach(item => {
+  if (!item.complete) return;
+  const arabicParts = duaPassages(item.arabic);
+  const translationParts = duaPassages(item.translation);
+  if (!arabicParts.length || arabicParts.length !== translationParts.length) {
+    item.complete = false;
+  }
+});
+
 section.innerHTML = `
   <h2>دعاها و زیارت‌ها</h2>
   <p>لحظه‌ای برای نجوا با خدا؛ با هر دعا، دلت را به مهربانی او بسپار.</p>
