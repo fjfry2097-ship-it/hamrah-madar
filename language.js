@@ -14,6 +14,9 @@ function languageSafeRemove(key) {
 
   const translations = {
     "اندازه نوشته": "Text size",
+    "متن ثبت‌شده در کتابخانه": "Text available in the library",
+    "گزیده آغازین؛ ادامه متن هنوز در کتابخانه ثبت نشده است": "Opening excerpt; the remaining text has not yet been added to the library",
+    "برای این مورد هنوز فایل صوتیِ بررسی‌شده به برنامه متصل نشده است؛ متن کامل از پیوند منبع در دسترس است.": "No verified audio file is linked for this item yet; the full text is available through the source link.",
     "کوچک‌تر کردن نوشته": "Decrease text size",
     "بزرگ‌تر کردن نوشته": "Increase text size",
     "اندازه پیش‌فرض": "Reset text size",
