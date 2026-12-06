@@ -319,8 +319,8 @@ for (const [, id, body] of completePrayerEntries) {
     const arrayMatch = body.match(new RegExp(field + ':\\s*\\[([\\s\\S]*?)\\]\\.join\\("\\\\n\\\\n"\\)'));
     if (arrayMatch) {
       try {
-        return [...arrayMatch[1].matchAll(/"(?:\\\\.|[^"\\\\])*"/g)]
-          .map(match => JSON.parse(match[0])).join("\\n\\n");
+        return [...arrayMatch[1].matchAll(/"(?:\\.|[^"\\])*"/g)]
+          .map(match => JSON.parse(match[0])).join("\n\n");
       } catch (_) { return ""; }
     }
     const fieldMatch = body.match(new RegExp(field + ':\\s*("(?:\\\\.|[^"\\\\])*")'));
@@ -444,8 +444,8 @@ const duaCategoryIds = [...duaCategory.matchAll(/id:\s*"([a-zA-Z0-9_]+)"/g)].map
 const ziyaratCategoryIds = [...ziyaratCategory.matchAll(/id:\s*"([a-zA-Z0-9_]+)"/g)].map(match => match[1]);
 const missingCatalogData = catalogIds.filter(id => !duaIds.includes(id));
 if (!unique(catalogIds)) fail("Prayer/ziyarat catalog contains duplicate entries");
-if (catalogIds.length !== 13 || duaCategoryIds.length !== 8 || ziyaratCategoryIds.length !== 5) {
-  fail("Prayer/ziyarat catalog must contain 8 duas and 5 ziyarat entries");
+if (catalogIds.length !== 14 || duaCategoryIds.length !== 9 || ziyaratCategoryIds.length !== 5) {
+  fail("Prayer/ziyarat catalog must contain 9 duas and 5 ziyarat entries");
 }
 if (!catalogIds.length || missingCatalogData.length) {
   fail("Prayer/ziyarat catalog entries are missing matching data: " + missingCatalogData.join(", "));
