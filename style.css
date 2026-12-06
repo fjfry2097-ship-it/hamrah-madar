@@ -2360,12 +2360,42 @@ select, input, textarea { accent-color: var(--green); }
   background: #fffefa;
   box-shadow: 0 3px 12px rgba(49, 91, 39, .05);
 }
+#duas .dua-font-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0 16px;
+  color: #496552;
+  font-size: 14px;
+}
+#duas .dua-font-controls button {
+  min-width: 40px;
+  min-height: 40px;
+  padding: 6px 11px;
+  border: 1px solid #c6dcae;
+  border-radius: 12px;
+  background: #f5f8ef;
+  color: #315f29;
+  font: inherit;
+  font-weight: 700;
+}
+#duas .dua-font-controls button:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+#duas #duaFontValue {
+  min-width: 48px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
 #duas .dua-passage-arabic {
   margin: 0;
   direction: rtl;
   text-align: right;
   color: #234f36;
-  font-size: clamp(21px, 4.8vw, 26px);
+  font-size: var(--dua-arabic-size, clamp(21px, 4.8vw, 26px));
   line-height: 2.25;
   white-space: pre-wrap;
 }
@@ -2375,7 +2405,7 @@ select, input, textarea { accent-color: var(--green); }
   border-radius: 11px;
   background: #f5f8ef;
   color: #496552;
-  font-size: 15px;
+  font-size: var(--dua-translation-size, 16px);
   line-height: 2;
   text-align: right;
   white-space: pre-wrap;
