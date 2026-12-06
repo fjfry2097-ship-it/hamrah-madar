@@ -367,9 +367,9 @@ function renderDuaPassages(arabicText, translationText, language, afterText = ""
   }
 }
 
-function showDua() {
-  // هر انتخاب تازه، تلاش‌های پخش قبلی را بی‌اعتبار می‌کند.
-  duaPlaybackRequestId++;
+function showDua({ preserveAudio = false } = {}) {
+  // انتخاب دعای تازه تلاش‌های پخش قبلی را بی‌اعتبار می‌کند؛ تغییر زبان نباید پخش را قطع کند.
+  if (!preserveAudio) duaPlaybackRequestId++;
   const item = duaItems[duaSelect.value];
   if (!item) return;
   duaSafeSet(duaStorageKey, duaSelect.value);
@@ -377,14 +377,17 @@ function showDua() {
   duaTitle.textContent = translateDuaUi(item.title);
   duaExcerptLabel.textContent = translateDuaUi(item.complete ? "متن ثبت‌شده در کتابخانه" : "گزیده آغازین؛ ادامه متن هنوز در کتابخانه ثبت نشده است");
 
-  duaAudio.pause();
+  const sameAudioSource = Boolean(item.audio) && duaAudio.getAttribute("src") === item.audio;
   if (item.audio) {
-    duaAudio.src = item.audio;
-    duaAudio.load();
+    if (!preserveAudio || !sameAudioSource) {
+      duaAudio.pause();
+      duaAudio.src = item.audio;
+      duaAudio.load();
+    }
     duaAudio.hidden = false;
     duaAudioLabel.hidden = false;
     duaAudioLabel.textContent = translateDuaUi("همراهی صوتی دعا");
-    retryDuaAudio.hidden = true;
+    retryDuaAudio.hidden = false && !sameAudioSource;
   } else {
     duaAudio.pause();
     duaAudio.removeAttribute("src");
@@ -413,7 +416,7 @@ if (savedDua && duaItems[savedDua]) duaSelect.value = savedDua;
 
 duaSelect.addEventListener("change", showDua);
 document.addEventListener("languagechange", () => {
-  showDua();
+  showDua({ preserveAudio: true });
   updateDuaFontControls();
 });
 
