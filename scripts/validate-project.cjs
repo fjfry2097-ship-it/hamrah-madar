@@ -339,7 +339,21 @@ if (dua.includes('duaAudio.addEventListener("timeupdate"')) {
   console.warn("Audio timeupdate handler detected; verify that it uses a reviewed timestamp map before claiming passage synchronization.");
 }
 
+const duaFontControlChecks = [
+  [dua.includes('id="duaFontDecrease"') && dua.includes('id="duaFontIncrease"') && dua.includes('id="duaFontReset"'), "Prayer reader font-size controls"],
+  [dua.includes('const duaFontStorageKey = "hamrah-madar-dua-font-size"'), "Prayer reader font-size persistence"],
+  [dua.includes('Math.max(22, duaFontSize - 2)') && dua.includes('Math.min(34, duaFontSize + 2)'), "Prayer reader font-size bounds"],
+  [css.includes("--dua-arabic-size") && css.includes("--dua-translation-size"), "Prayer reader font-size styling"]
+];
+for (const [passed, description] of duaFontControlChecks) {
+  if (!passed) fail("Prayer reader font-size check failed: " + description);
+}
+
 const duaUiTranslations = [
+  "اندازه نوشته",
+  "کوچک‌تر کردن نوشته",
+  "بزرگ‌تر کردن نوشته",
+  "اندازه پیش‌فرض",
   "دعایی را که دلت می‌خواهد همراهت باشد انتخاب کن",
   "گزیده آغازین دعا یا زیارت",
   "همراهی صوتی دعا",
