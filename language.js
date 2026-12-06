@@ -314,7 +314,7 @@ function languageSafeRemove(key) {
     "زیارت آل‌یاسین": "Ziyarat Aal-e-Yasin",
     "زیارت جامعه کبیره": "Ziyarat Jami'a Kabira",
     "خدایا، ای پروردگار نور بزرگ، کرسی بلند و دریای سرشار...": "O God, Lord of the great light, the exalted Throne, and the surging sea...",
-    "برای این مورد هنوز فایل صوتیِ بررسی‌شده به برنامه متصل نشده است؛ متن کامل از پیوند منبع در دسترس است.": "No verified audio file is linked for this item yet; the full text is available through the source link.",
+    
     "سوره حمد": "Surah Al-Fatiha",
     "سوره بقره": "Surah Al-Baqarah",
     "سوره آل‌عمران": "Surah Aal-e-Imran",
@@ -438,6 +438,7 @@ function languageSafeRemove(key) {
     "فهرست": "List",
     "دعای هفتم صحیفه سجادیه": "Supplication 7 from al-Sahifa al-Sajjadiyya",
     "دعای مشلول": "Dua al-Mashlul",
+    "دعای سمات": "Dua al-Samat",
     "سوره‌های پیشنهادی بارداری": "Suggested Surahs for Pregnancy",
     "پیشنهادهای معنوی به تفکیک ماه‌های بارداری": "Spiritual reflections by month of pregnancy",
     "قرآن و سوره‌های دوران بارداری": "Quran and Surahs During Pregnancy",
