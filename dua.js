@@ -234,6 +234,8 @@ function renderDuaPassages(arabicText, translationText, language, afterText = ""
   for (let i = 0; i < count; i++) {
     const card = document.createElement("article");
     card.className = "dua-passage";
+    // همه فرازهای دعا با تأکید بصری یکسان نمایش داده می‌شوند؛ آیات قرآن سبک ویژه خود را حفظ می‌کنند.
+    card.classList.add("dua-passage-highlight");
     const arabic = document.createElement("p");
     arabic.className = "dua-passage-arabic";
     arabic.lang = "ar";
