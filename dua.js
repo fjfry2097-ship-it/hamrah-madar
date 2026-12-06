@@ -155,6 +155,13 @@ section.innerHTML = `
 
   <h3 id="duaTitle" class="dua-title"></h3>
   <p class="muted" id="duaExcerptLabel">گزیده آغازین دعا یا زیارت</p>
+  <label id="duaAudioLabel" for="duaAudio">همراهی صوتی دعا</label>
+  <audio id="duaAudio" controls preload="none" aria-label="پخش صوت دعا یا زیارت"></audio>
+  <button id="retryDuaAudio" type="button" class="calm-start" hidden>تلاش دوباره برای دریافت و پخش صوت</button>
+  <p id="duaStatus" class="muted" role="status" aria-live="polite">
+    هر وقت دلت خواست، می‌توانی به قرائت گوش بسپاری.
+  </p>
+
   <div class="dua-font-controls" role="group" aria-label="اندازه نوشته">
     <span id="duaFontLabel">اندازه نوشته</span>
     <button id="duaFontDecrease" type="button" aria-label="کوچک‌تر کردن نوشته">−</button>
@@ -163,16 +170,7 @@ section.innerHTML = `
     <button id="duaFontReset" type="button">اندازه پیش‌فرض</button>
   </div>
   <div class="arabic" id="duaArabic" lang="ar" dir="rtl"></div>
-
   <div class="translation" id="duaTranslation"></div>
-
-  <label id="duaAudioLabel" for="duaAudio">همراهی صوتی دعا</label>
-  <audio id="duaAudio" controls preload="none" aria-label="پخش صوت دعا یا زیارت"></audio>
-  <button id="retryDuaAudio" type="button" class="calm-start" hidden>تلاش دوباره برای دریافت و پخش صوت</button>
-
-  <p id="duaStatus" class="muted" role="status" aria-live="polite">
-    هر وقت دلت خواست، می‌توانی به قرائت گوش بسپاری.
-  </p>
 
   <button id="copyDuaText" type="button" class="calm-start">
     کپی متن عربی و ترجمه
