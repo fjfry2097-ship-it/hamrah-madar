@@ -128,6 +128,13 @@ const duaItems = {
     translationEn: "O Allah, I ask You by Your Name; in the name of Allah, the Most Compassionate, the Most Merciful. O Possessor of Majesty and Honor, O Ever-Living, O Self-Subsisting, O Living One—there is no god but You.",
     source: "https://setare.com/fa/news/636413/دعای-مشلول/"
   },
+  samat: {
+    title: "دعای سمات",
+    complete: false,
+    arabic: "اللَّهُمَّ إِنِّي أَسْأَلُكَ بِاسْمِكَ الْعَظِيمِ الْأَعْظَمِ، الْأَعَزِّ الْأَجَلِّ الْأَكْرَمِ، الَّذِي إِذَا دُعِيتَ بِهِ عَلَى مَغَالِقِ أَبْوَابِ السَّمَاءِ لِلْفَتْحِ بِالرَّحْمَةِ انْفَتَحَتْ، وَإِذَا دُعِيتَ بِهِ عَلَى مَضَايِقِ أَبْوَابِ الْأَرْضِ لِلْفَرَجِ انْفَرَجَتْ، وَإِذَا دُعِيتَ بِهِ عَلَى الْعُسْرِ لِلْيُسْرِ تَيَسَّرَتْ، وَإِذَا دُعِيتَ بِهِ عَلَى الْأَمْوَاتِ لِلنُّشُورِ انْتَشَرَتْ، وَإِذَا دُعِيتَ بِهِ عَلَى كَشْفِ الْبَأْسَاءِ وَالضَّرَّاءِ انْكَشَفَتْ.",
+    translation: "خدایا! از تو خواستارم به نام بزرگت، آن نام بزرگ‌تر، عزیزتر، باشکوه‌تر و گرامی‌تر؛ همان نامی که چون برای گشوده‌شدن درهای بسته آسمان و فرود آمدن رحمت با آن خوانده شوی، گشوده می‌شوند؛ و چون برای گشایش تنگناهای زمین و آسان‌شدن دشواری‌ها با آن خوانده شوی، گشایش و آسانی پدید می‌آید؛ و چون برای زنده‌شدن مردگان و برطرف‌شدن سختی و زیان با آن خوانده شوی، برطرف می‌شود.",
+    source: "https://hedayatcentre.org/fa/4389/al-simat-supplication/"
+  },
   waritha: {
     title: "زیارت وارث",
     complete: false,
@@ -154,6 +161,7 @@ section.innerHTML = `
       <option value="salamati">دعای سلامتی امام زمان (اللهم کن لولیک)</option>
       <option value="sahifa7">دعای هفتم صحیفه سجادیه</option>
       <option value="mashlul">دعای مشلول</option>
+      <option value="samat">دعای سمات</option>
     </optgroup>
     <optgroup label="زیارت‌ها">
       <option value="waritha">زیارت وارث</option>
