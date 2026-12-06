@@ -155,6 +155,13 @@ section.innerHTML = `
 
   <h3 id="duaTitle" class="dua-title"></h3>
   <p class="muted" id="duaExcerptLabel">گزیده آغازین دعا یا زیارت</p>
+  <div class="dua-font-controls" role="group" aria-label="اندازه نوشته">
+    <span id="duaFontLabel">اندازه نوشته</span>
+    <button id="duaFontDecrease" type="button" aria-label="کوچک‌تر کردن نوشته">−</button>
+    <output id="duaFontValue" aria-live="polite">۲۶ px</output>
+    <button id="duaFontIncrease" type="button" aria-label="بزرگ‌تر کردن نوشته">+</button>
+    <button id="duaFontReset" type="button">اندازه پیش‌فرض</button>
+  </div>
   <div class="arabic" id="duaArabic" lang="ar" dir="rtl"></div>
 
   <div class="translation" id="duaTranslation"></div>
@@ -193,6 +200,49 @@ const duaTranslation = document.getElementById("duaTranslation");
 const duaExcerptLabel = document.getElementById("duaExcerptLabel");
 const duaSource = document.getElementById("duaSource");
 const duaAudioLabel = document.getElementById("duaAudioLabel");
+const duaFontLabel = document.getElementById("duaFontLabel");
+const duaFontValue = document.getElementById("duaFontValue");
+const duaFontDecrease = document.getElementById("duaFontDecrease");
+const duaFontIncrease = document.getElementById("duaFontIncrease");
+const duaFontReset = document.getElementById("duaFontReset");
+const duaFontStorageKey = "hamrah-madar-dua-font-size";
+const duaFontDefault = 26;
+let duaFontSize = Number(duaSafeGet(duaFontStorageKey));
+if (!Number.isFinite(duaFontSize) || duaFontSize < 22 || duaFontSize > 34) duaFontSize = duaFontDefault;
+
+function updateDuaFontControls() {
+  const language = document.documentElement.lang === "en" ? "en" : "fa";
+  const translate = (value) => window.translateAppText?.(value, language) || value;
+  section.style.setProperty("--dua-arabic-size", duaFontSize + "px");
+  section.style.setProperty("--dua-translation-size", Math.round(duaFontSize * 0.62) + "px");
+  duaFontLabel.textContent = translate("اندازه نوشته");
+  duaFontLabel.parentElement.setAttribute("aria-label", translate("اندازه نوشته"));
+  duaFontDecrease.setAttribute("aria-label", translate("کوچک‌تر کردن نوشته"));
+  duaFontIncrease.setAttribute("aria-label", translate("بزرگ‌تر کردن نوشته"));
+  duaFontReset.textContent = translate("اندازه پیش‌فرض");
+  duaFontValue.textContent = new Intl.NumberFormat(language === "en" ? "en" : "fa").format(duaFontSize) + " px";
+  duaFontDecrease.disabled = duaFontSize <= 22;
+  duaFontIncrease.disabled = duaFontSize >= 34;
+}
+
+function saveDuaFontSize() {
+  duaSafeSet(duaFontStorageKey, String(duaFontSize));
+  updateDuaFontControls();
+}
+
+duaFontDecrease.addEventListener("click", () => {
+  duaFontSize = Math.max(22, duaFontSize - 2);
+  saveDuaFontSize();
+});
+duaFontIncrease.addEventListener("click", () => {
+  duaFontSize = Math.min(34, duaFontSize + 2);
+  saveDuaFontSize();
+});
+duaFontReset.addEventListener("click", () => {
+  duaFontSize = duaFontDefault;
+  saveDuaFontSize();
+});
+updateDuaFontControls();
 
 // برچسب‌گذاری گزینه‌ها بر اساس وجود نشانی صوت در داده‌های همین دعا
 Array.from(duaSelect.options).forEach(option => {
@@ -346,7 +396,10 @@ const savedDua = duaSafeGet(duaStorageKey);
 if (savedDua && duaItems[savedDua]) duaSelect.value = savedDua;
 
 duaSelect.addEventListener("change", showDua);
-document.addEventListener("languagechange", showDua);
+document.addEventListener("languagechange", () => {
+  showDua();
+  updateDuaFontControls();
+});
 
 copyDuaText.addEventListener("click", async () => {
   const item = duaItems[duaSelect.value];
