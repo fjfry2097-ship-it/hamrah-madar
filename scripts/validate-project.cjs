@@ -315,6 +315,9 @@ if (!dua.includes('item.complete ? "متن ثبت‌شده در کتابخانه
     !dua.includes('item.complete ? "متن کامل دعا" : "گزیده آغازین دعا یا زیارت؛ نه متن کامل"')) {
   fail("The prayer reader and copied text must clearly distinguish complete texts from excerpts");
 }
+if (!dua.includes('card.classList.add("dua-passage-highlight")')) {
+  fail("Every prayer passage must receive the shared visual emphasis style");
+}
 if (!dua.includes("const paired = arabicParts.length === translationParts.length") ||
     !dua.includes("translationParts.forEach(part =>") ||
     !dua.includes("card.appendChild(translated)")) {
