@@ -281,7 +281,7 @@ function duaPassages(value) {
   return String(value || "").split(/\n\s*\n|\n/).map(part => part.trim()).filter(Boolean);
 }
 
-function renderDuaPassages(arabicText, translationText, language, afterText = "") {
+function renderDuaPassages(arabicText, translationText, language, afterText = "", translationUnavailable = false) {
   const arabicParts = duaPassages(arabicText);
   const translationParts = duaPassages(translationText);
   duaArabic.replaceChildren();
@@ -350,6 +350,15 @@ function renderDuaPassages(arabicText, translationText, language, afterText = ""
     duaArabic.appendChild(note);
   }
 
+  if (translationUnavailable) {
+    const note = document.createElement("p");
+    note.className = "dua-alignment-note";
+    note.textContent = language === "en"
+      ? "An English translation is not yet available for this passage. The original Arabic is shown without substituting Persian."
+      : "ترجمه انگلیسی این فراز هنوز آماده نیست؛ متن عربی بدون جایگزینی ترجمه فارسی نمایش داده شده است.";
+    duaTranslation.appendChild(note);
+  }
+
   // اگر تعداد بندهای عربی و ترجمه برابر نباشد، هیچ بخشی حذف نمی‌شود.
   if (!paired && translationParts.length) {
     const note = document.createElement("p");
@@ -398,13 +407,14 @@ function showDua({ preserveAudio = false } = {}) {
     retryDuaAudio.hidden = true;
   }
 
+  const translationUnavailable = activeLanguage === "en" && !item.translationEn;
   const activeTranslation = activeLanguage === "en"
-    ? (item.translationEn || window.translateAppText?.(item.translation, "en") || item.translation)
+    ? (item.translationEn || "")
     : item.translation;
   const afterText = activeLanguage === "en"
     ? (item.afterTextEn || window.translateAppText?.(item.afterText, "en") || "")
     : (item.afterText || "");
-  renderDuaPassages(item.arabic, activeTranslation, activeLanguage, afterText);
+  renderDuaPassages(item.arabic, activeTranslation, activeLanguage, afterText, translationUnavailable);
   duaSource.href = item.source;
   duaStatus.textContent = translateDuaUi(item.audio
     ? "برای شنیدن قرائت، دکمه پخش را بزن."
@@ -427,7 +437,7 @@ copyDuaText.addEventListener("click", async () => {
 ${window.translateAppText?.(item.complete ? "متن کامل دعا" : "گزیده آغازین دعا یا زیارت؛ نه متن کامل", document.documentElement.lang) || (item.complete ? "متن کامل دعا" : "گزیده آغازین دعا یا زیارت؛ نه متن کامل")}
 ${item.arabic}
 
-${document.documentElement.lang === "en" ? (item.translationEn || window.translateAppText?.(item.translation, "en") || item.translation) : item.translation}${(document.documentElement.lang === "en" ? item.afterTextEn : item.afterText) ? `\n\n${document.documentElement.lang === "en" ? item.afterTextEn : item.afterText}` : ""}`;
+${document.documentElement.lang === "en" ? (item.translationEn || "English translation not yet available.") : item.translation}${(document.documentElement.lang === "en" ? item.afterTextEn : item.afterText) ? `\n\n${document.documentElement.lang === "en" ? item.afterTextEn : item.afterText}` : ""}`;
   try {
     if (navigator.clipboard?.writeText) {
       await navigator.clipboard.writeText(text);
