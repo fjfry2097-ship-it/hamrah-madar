@@ -275,7 +275,7 @@ const duaBlock = duaStart >= 0 && duaEnd >= 0 ? dua.slice(duaStart, duaEnd) : ""
 const duaIds = [...duaBlock.matchAll(/^  ([a-zA-Z0-9_]+): \{/gm)].map(match => match[1]);
 const optionIds = [...dua.matchAll(/<option value="([^"]+)"/g)].map(match => match[1]);
 if (!duaIds.length || !unique(duaIds)) fail("Prayer data keys are missing or duplicated");
-if (duaIds.length !== 13) fail("The approved prayer and ziyarat library must contain thirteen entries");
+if (duaIds.length !== 14) fail("The approved prayer and ziyarat library must contain fourteen entries");
 if (/جوشن|Jawshan|Joshan/i.test(duaBlock)) fail("Jawshan Kabir must not be included in the prayer library");
 if (!unique(optionIds)) fail("Prayer selector contains duplicate options");
 const unmatchedOptions = optionIds.filter(id => !duaIds.includes(id));
@@ -300,7 +300,7 @@ for (const id of duaIds) {
 }
 
 // Known excerpts must never be advertised as complete until their full source text and translation are added.
-const knownIncompletePrayers = ["kumayl", "ashura", "alyasin", "jamiakabira", "mashlul", "waritha"];
+const knownIncompletePrayers = ["ashura", "alyasin", "jamiakabira", "mashlul", "waritha"];
 for (const id of knownIncompletePrayers) {
   const match = duaBlock.match(new RegExp("^  " + id + ": \\{([\\s\\S]*?)^  \\},?", "m"));
   if (!match) {
@@ -316,6 +316,13 @@ const completePrayerEntries = [...duaBlock.matchAll(/^  ([a-zA-Z0-9_]+): \{([\s\
 for (const [, id, body] of completePrayerEntries) {
   if (!/^\s{4}complete:\s*true/m.test(body)) continue;
   const readPrayerField = field => {
+    const arrayMatch = body.match(new RegExp(field + ':\\s*\\[([\\s\\S]*?)\\]\\.join\\("\\\\n\\\\n"\\)'));
+    if (arrayMatch) {
+      try {
+        return [...arrayMatch[1].matchAll(/"(?:\\\\.|[^"\\\\])*"/g)]
+          .map(match => JSON.parse(match[0])).join("\\n\\n");
+      } catch (_) { return ""; }
+    }
     const fieldMatch = body.match(new RegExp(field + ':\\s*("(?:\\\\.|[^"\\\\])*")'));
     if (!fieldMatch) return "";
     try { return JSON.parse(fieldMatch[1]); } catch (_) { return ""; }
@@ -352,7 +359,7 @@ if (!dua.includes('card.classList.add("dua-passage-selected")') ||
 
 if (!dua.includes('afterText: "پس از پایان دعا، حاجت خود را از خداوند درخواست کن."') ||
     !dua.includes('afterTextEn: "After completing the supplication, ask God for what you need."') ||
-    !dua.includes("renderDuaPassages(item.arabic, activeTranslation, activeLanguage, afterText)")) {
+    !dua.includes("renderDuaPassages(item.arabic, activeTranslation, activeLanguage, afterText, translationUnavailable)")) {
   fail("Tawassul closing instruction must remain separate so all 14 Arabic passages align with their translations");
 }
 
