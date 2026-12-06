@@ -323,6 +323,12 @@ if (!dua.includes("const paired = arabicParts.length === translationParts.length
     !dua.includes("card.appendChild(translated)")) {
   fail("Prayer reader must preserve every translation paragraph and place aligned translations under Arabic passages when counts match");
 }
+if (!dua.includes('card.classList.add("dua-passage-selected")') ||
+    !dua.includes('card.addEventListener("keydown"') ||
+    !dua.includes('aria-pressed')) {
+  fail("Prayer passages must support accessible manual highlighting by touch and keyboard");
+}
+
 if (!dua.includes('afterText: "پس از پایان دعا، حاجت خود را از خداوند درخواست کن."') ||
     !dua.includes('afterTextEn: "After completing the supplication, ask God for what you need."') ||
     !dua.includes("renderDuaPassages(item.arabic, activeTranslation, activeLanguage, afterText)")) {
