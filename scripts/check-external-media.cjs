@@ -60,8 +60,9 @@ async function check(item, kind) {
     else if (!result.ok || !result.type) result = fallback;
   }
 
+  const blocked = [401, 403, 429].includes(result.status);
   const valid = result.ok && (kind !== "audio" || looksLikeAudio(result.type));
-  return { kind, title: item.title, url: item.url, valid, ...result };
+  return { kind, title: item.title, url: item.url, valid, blocked, ...result };
 }
 
 async function pool(items, kind, limit = 4) {
@@ -89,9 +90,9 @@ async function pool(items, kind, limit = 4) {
     "",
     "| Type | Item | Result | HTTP | Content type |",
     "|---|---|---:|---:|---|",
-    ...results.map(r => `| ${r.kind} | ${r.title.replaceAll("|", "\\|")} | ${r.valid ? "reachable" : "needs review"} | ${r.status ?? "—"} | ${r.type || "unknown"} |`),
+    ...results.map(r => `| ${r.kind} | ${r.title.replaceAll("|", "\\|")} | ${r.valid ? "reachable" : r.blocked ? "host blocked automated probe" : "needs review"} | ${r.status ?? "—"} | ${r.type || "unknown"} |`),
     "",
-    `Checked ${sources.length} text-source links and ${audio.length} audio links. ${results.filter(r => r.valid).length}/${results.length} passed the reachability check.`
+    `Checked ${sources.length} text-source links and ${audio.length} audio links. ${results.filter(r => r.valid).length} reachable, ${results.filter(r => r.blocked).length} blocked to automated probes, ${results.filter(r => !r.valid && !r.blocked).length} need review.`
   ];
   const report = lines.join("\n");
   console.log(report);
@@ -99,10 +100,11 @@ async function pool(items, kind, limit = 4) {
     fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, report + "\n");
   }
   for (const result of results.filter(r => !r.valid)) {
-    console.log(`::warning title=External link needs review::${result.kind}: ${result.title} — ${result.url} (${result.status || result.error || "unavailable"})`);
+    const reason = result.blocked ? "host blocks automated checks" : (result.status || result.error || "unavailable");
+    console.log(`::warning title=External link needs review::${result.kind}: ${result.title} — ${result.url} (${reason})`);
   }
-  if (results.some(result => !result.valid)) {
-    console.error("One or more external text/audio links failed validation.");
+  if (results.some(result => !result.valid && !result.blocked)) {
+    console.error("One or more external text/audio links could not be reached.");
     process.exitCode = 1;
   }
 })();
