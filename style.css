@@ -2423,3 +2423,13 @@ body.english-ui #duas .dua-passage-translation { text-align: left; }
   font-size: 14px;
   line-height: 1.9;
 }
+
+#duas .dua-passage-selected {
+  border: 2px solid #6f9c50;
+  background: linear-gradient(145deg, #f4faeb, #e5f1d8);
+  box-shadow: 0 0 0 2px rgba(111, 156, 80, .12);
+}
+#duas .dua-passage:focus-visible {
+  outline: 3px solid #83a95e;
+  outline-offset: 3px;
+}
