@@ -2412,3 +2412,14 @@ select, input, textarea { accent-color: var(--green); }
   line-height: 1.8;
 }
 body.english-ui #duas .dua-passage-translation { text-align: left; }
+
+#duas .dua-after-note {
+  margin: 14px 0 0;
+  padding: 11px 13px;
+  border-inline-start: 3px solid #91b96d;
+  border-radius: 10px;
+  background: #f7f8ef;
+  color: #496552;
+  font-size: 14px;
+  line-height: 1.9;
+}
