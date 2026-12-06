@@ -234,6 +234,25 @@ function renderDuaPassages(arabicText, translationText, language, afterText = ""
   for (let i = 0; i < count; i++) {
     const card = document.createElement("article");
     card.className = "dua-passage";
+    card.tabIndex = 0;
+    card.setAttribute("role", "button");
+    card.setAttribute("aria-label", language === "en" ? "Select this passage" : "برجسته کردن این بند");
+    card.setAttribute("aria-pressed", "false");
+    const selectPassage = () => {
+      duaArabic.querySelectorAll(".dua-passage-selected").forEach(selected => {
+        selected.classList.remove("dua-passage-selected");
+        selected.setAttribute("aria-pressed", "false");
+      });
+      card.classList.add("dua-passage-selected");
+      card.setAttribute("aria-pressed", "true");
+    };
+    card.addEventListener("click", selectPassage);
+    card.addEventListener("keydown", event => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        selectPassage();
+      }
+    });
     // همه فرازهای دعا با تأکید بصری یکسان نمایش داده می‌شوند؛ آیات قرآن سبک ویژه خود را حفظ می‌کنند.
     card.classList.add("dua-passage-highlight");
     const arabic = document.createElement("p");
