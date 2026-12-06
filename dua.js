@@ -283,7 +283,9 @@ function renderDuaPassages(arabicText, translationText, language, afterText = ""
   duaTranslation.replaceChildren();
 
   const paired = arabicParts.length === translationParts.length;
-  const count = Math.max(arabicParts.length, translationParts.length);
+  // کارت‌ها فقط برای فرازهای عربی ساخته می‌شوند؛ بندهای ترجمه اضافی
+  // در بخش جداگانه نمایش داده می‌شوند تا کارت خالی ایجاد نشود.
+  const count = arabicParts.length;
 
   for (let i = 0; i < count; i++) {
     const card = document.createElement("article");
