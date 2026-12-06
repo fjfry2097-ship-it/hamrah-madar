@@ -6,6 +6,11 @@ function duaSafeSet(key, value) {
   try { window.localStorage.setItem(key, value); return true; } catch (_) { return false; }
 }
 
+function translateDuaUi(value) {
+  const language = document.documentElement.lang === "en" ? "en" : "fa";
+  return window.translateAppText?.(value, language) || value;
+}
+
 
 const section = document.getElementById("duas");
 
@@ -267,7 +272,7 @@ document.addEventListener("hamrah:sectionchange", () => {
   duaPlaybackRequestId++;
   if (!duaAudio.paused) {
     duaAudio.pause();
-    duaStatus.textContent = "با تغییر بخش، قرائت دعا متوقف شد.";
+    duaStatus.textContent = translateDuaUi("با تغییر بخش، قرائت دعا متوقف شد.");
   }
 });
 
@@ -369,7 +374,6 @@ function showDua() {
   if (!item) return;
   duaSafeSet(duaStorageKey, duaSelect.value);
   const activeLanguage = document.documentElement.lang === "en" ? "en" : "fa";
-  const translateDuaUi = value => window.translateAppText?.(value, activeLanguage) || value;
   duaTitle.textContent = translateDuaUi(item.title);
   duaExcerptLabel.textContent = translateDuaUi(item.complete ? "متن ثبت‌شده در کتابخانه" : "گزیده آغازین؛ ادامه متن هنوز در کتابخانه ثبت نشده است");
 
@@ -427,7 +431,7 @@ ${document.documentElement.lang === "en" ? (item.translationEn || window.transla
     } else {
       throw new Error("Clipboard API unavailable");
     }
-    duaStatus.textContent = "متن عربی و ترجمه کپی شد.";
+    duaStatus.textContent = translateDuaUi("متن عربی و ترجمه کپی شد.");
   } catch (error) {
     const helper = document.createElement("textarea");
     helper.value = text;
@@ -443,9 +447,9 @@ ${document.documentElement.lang === "en" ? (item.translationEn || window.transla
       copied = false;
     }
     helper.remove();
-    duaStatus.textContent = copied
+    duaStatus.textContent = translateDuaUi(copied
       ? "متن عربی و ترجمه کپی شد."
-      : "کپی خودکار در این مرورگر در دسترس نیست؛ می‌توانی متن را انتخاب کنی.";
+      : "کپی خودکار در این مرورگر در دسترس نیست؛ می‌توانی متن را انتخاب کنی.");
   }
 });
 
@@ -456,7 +460,7 @@ retryDuaAudio.addEventListener("click", async () => {
   if (!item || !item.audio) return;
   const requestId = ++duaPlaybackRequestId;
   retryDuaAudio.hidden = true;
-  duaStatus.textContent = "دوباره در حال دریافت فایل صوتی...";
+  duaStatus.textContent = translateDuaUi("دوباره در حال دریافت فایل صوتی...");
   duaAudio.pause();
   duaAudio.src = item.audio;
   duaAudio.load();
@@ -466,7 +470,7 @@ retryDuaAudio.addEventListener("click", async () => {
     // تغییر دعا در حین تلاش نباید وضعیت دعای تازه را خراب کند.
     if (requestId !== duaPlaybackRequestId || duaSelect.value !== selectedId || error?.name === "AbortError") return;
     retryDuaAudio.hidden = false;
-    duaStatus.textContent = "پخش خودکار انجام نشد؛ پس از آماده‌شدن فایل، دکمه پخش را بزن.";
+    duaStatus.textContent = translateDuaUi("پخش خودکار انجام نشد؛ پس از آماده‌شدن فایل، دکمه پخش را بزن.");
   }
 });
 
@@ -484,38 +488,38 @@ function isCurrentDuaAudio() {
 duaAudio.addEventListener("error", () => {
   if (!isCurrentDuaAudio()) return;
   retryDuaAudio.hidden = false;
-  duaStatus.textContent = "دریافت این فایل صوتی موفق نبود؛ می‌توانی دوباره تلاش کنی یا متن دعا را از پیوند منبع بخوانی.";
+  duaStatus.textContent = translateDuaUi("دریافت این فایل صوتی موفق نبود؛ می‌توانی دوباره تلاش کنی یا متن دعا را از پیوند منبع بخوانی.");
 });
 duaAudio.addEventListener("loadstart", () => {
   if (isCurrentDuaAudio()) {
-    duaStatus.textContent = "در حال آماده‌سازی پیوند صوتی...";
+    duaStatus.textContent = translateDuaUi("در حال آماده‌سازی پیوند صوتی...");
   }
 });
 
 duaAudio.addEventListener("canplay", () => {
   if (!isCurrentDuaAudio()) return;
   retryDuaAudio.hidden = true;
-  duaStatus.textContent = "قرائت آماده است؛ هر زمان خواستی پخش کن.";
+  duaStatus.textContent = translateDuaUi("قرائت آماده است؛ هر زمان خواستی پخش کن.");
 });
 
 duaAudio.addEventListener("playing", () => {
   if (!isCurrentDuaAudio()) return;
   retryDuaAudio.hidden = true;
-  duaStatus.textContent = "در حال پخش قرائت دلنشین دعا...";
+  duaStatus.textContent = translateDuaUi("در حال پخش قرائت دلنشین دعا...");
 });
 
 duaAudio.addEventListener("waiting", () => {
-  if (isCurrentDuaAudio()) duaStatus.textContent = "در حال دریافت فایل صوتی...";
+  if (isCurrentDuaAudio()) duaStatus.textContent = translateDuaUi("در حال دریافت فایل صوتی...");
 });
 
 duaAudio.addEventListener("pause", () => {
   if (isCurrentDuaAudio() && !duaAudio.ended && duaAudio.currentTime > 0) {
-    duaStatus.textContent = "هر زمان خواستی، می‌توانی دوباره ادامه بدهی.";
+    duaStatus.textContent = translateDuaUi("هر زمان خواستی، می‌توانی دوباره ادامه بدهی.");
   }
 });
 
 duaAudio.addEventListener("ended", () => {
-  if (isCurrentDuaAudio()) duaStatus.textContent = "امیدواریم این لحظه، آرامش‌بخش دلت بوده باشد.";
+  if (isCurrentDuaAudio()) duaStatus.textContent = translateDuaUi("امیدواریم این لحظه، آرامش‌بخش دلت بوده باشد.");
 });
 
 document.addEventListener("visibilitychange", () => {
@@ -524,7 +528,7 @@ document.addEventListener("visibilitychange", () => {
   }
   if (document.hidden && !duaAudio.paused) {
     duaAudio.pause();
-    duaStatus.textContent = "با خروج از برنامه، قرائت متوقف شد؛ هر زمان خواستی می‌توانی دوباره پخش کنی.";
+    duaStatus.textContent = translateDuaUi("با خروج از برنامه، قرائت متوقف شد؛ هر زمان خواستی می‌توانی دوباره پخش کنی.");
   }
 });
 
