@@ -368,8 +368,10 @@ function showDua() {
   const item = duaItems[duaSelect.value];
   if (!item) return;
   duaSafeSet(duaStorageKey, duaSelect.value);
-  duaTitle.textContent = item.title;
-  duaExcerptLabel.textContent = item.complete ? "متن ثبت‌شده در کتابخانه" : "گزیده آغازین؛ ادامه متن هنوز در کتابخانه ثبت نشده است";
+  const activeLanguage = document.documentElement.lang === "en" ? "en" : "fa";
+  const translateDuaUi = value => window.translateAppText?.(value, activeLanguage) || value;
+  duaTitle.textContent = translateDuaUi(item.title);
+  duaExcerptLabel.textContent = translateDuaUi(item.complete ? "متن ثبت‌شده در کتابخانه" : "گزیده آغازین؛ ادامه متن هنوز در کتابخانه ثبت نشده است");
 
   duaAudio.pause();
   if (item.audio) {
@@ -377,7 +379,7 @@ function showDua() {
     duaAudio.load();
     duaAudio.hidden = false;
     duaAudioLabel.hidden = false;
-    duaAudioLabel.textContent = "همراهی صوتی دعا";
+    duaAudioLabel.textContent = translateDuaUi("همراهی صوتی دعا");
     retryDuaAudio.hidden = true;
   } else {
     duaAudio.pause();
@@ -385,20 +387,19 @@ function showDua() {
     duaAudio.load();
     duaAudio.hidden = true;
     duaAudioLabel.hidden = false;
-    duaAudioLabel.textContent = "برای این دعا فایل صوتی متصل نشده است";
+    duaAudioLabel.textContent = translateDuaUi("برای این دعا فایل صوتی متصل نشده است");
     retryDuaAudio.hidden = true;
   }
 
-  const activeLanguage = document.documentElement.lang === "en" ? "en" : "fa";
   const activeTranslation = activeLanguage === "en"
     ? (item.translationEn || window.translateAppText?.(item.translation, "en") || item.translation)
     : item.translation;
   const afterText = activeLanguage === "en" ? (item.afterTextEn || "") : (item.afterText || "");
   renderDuaPassages(item.arabic, activeTranslation, activeLanguage, afterText);
   duaSource.href = item.source;
-  duaStatus.textContent = item.audio
+  duaStatus.textContent = translateDuaUi(item.audio
     ? "برای شنیدن قرائت، دکمه پخش را بزن."
-    : "برای این مورد هنوز فایل صوتیِ بررسی‌شده به برنامه متصل نشده است؛ متن کامل از پیوند منبع در دسترس است.";
+    : "برای این مورد هنوز فایل صوتیِ بررسی‌شده به برنامه متصل نشده است؛ متن کامل از پیوند منبع در دسترس است.");
 }
 
 const savedDua = duaSafeGet(duaStorageKey);
