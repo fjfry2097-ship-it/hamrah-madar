@@ -311,6 +311,27 @@ for (const id of knownIncompletePrayers) {
     fail("Incomplete prayer must not be marked complete: " + id);
   }
 }
+
+const completePrayerEntries = [...duaBlock.matchAll(/^  ([a-zA-Z0-9_]+): \{([\s\S]*?)^  \},?/gm)];
+for (const [, id, body] of completePrayerEntries) {
+  if (!/^\s{4}complete:\s*true/m.test(body)) continue;
+  const readPrayerField = field => {
+    const fieldMatch = body.match(new RegExp(field + ':\\s*("(?:\\\\.|[^"\\\\])*")'));
+    if (!fieldMatch) return "";
+    try { return JSON.parse(fieldMatch[1]); } catch (_) { return ""; }
+  };
+  const arabicText = readPrayerField("arabic");
+  const persianText = readPrayerField("translation");
+  const englishText = readPrayerField("translationEn");
+  const passageCount = value => value.split(/\n\s*\n|\n/).map(part => part.trim()).filter(Boolean).length;
+  if (arabicText.length < 200 || persianText.length < 150 || englishText.length < 150) {
+    fail("Prayer marked complete has suspiciously short Arabic/Persian/English text: " + id);
+  }
+  if (passageCount(arabicText) !== passageCount(persianText) ||
+      passageCount(arabicText) !== passageCount(englishText)) {
+    fail("Prayer marked complete has misaligned Arabic, Persian, and English passage counts: " + id);
+  }
+}
 if (!dua.includes('item.complete ? "متن ثبت‌شده در کتابخانه" : "گزیده آغازین؛ ادامه متن هنوز در کتابخانه ثبت نشده است"') ||
     !dua.includes('item.complete ? "متن کامل دعا" : "گزیده آغازین دعا یا زیارت؛ نه متن کامل"')) {
   fail("The prayer reader and copied text must clearly distinguish complete texts from excerpts");
