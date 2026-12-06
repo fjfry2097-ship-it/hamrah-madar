@@ -387,7 +387,7 @@ function showDua({ preserveAudio = false } = {}) {
     duaAudio.hidden = false;
     duaAudioLabel.hidden = false;
     duaAudioLabel.textContent = translateDuaUi("همراهی صوتی دعا");
-    retryDuaAudio.hidden = false && !sameAudioSource;
+    if (!preserveAudio || !sameAudioSource) retryDuaAudio.hidden = true;
   } else {
     duaAudio.pause();
     duaAudio.removeAttribute("src");
