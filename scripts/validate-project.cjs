@@ -299,6 +299,31 @@ for (const id of duaIds) {
   }
 }
 
+// Known excerpts must never be advertised as complete until their full source text and translation are added.
+const knownIncompletePrayers = ["kumayl", "ashura", "alyasin", "jamiakabira", "mashlul", "waritha"];
+for (const id of knownIncompletePrayers) {
+  const match = duaBlock.match(new RegExp("^  " + id + ": \\{([\\s\\S]*?)^  \\},?", "m"));
+  if (!match) {
+    fail("Known prayer entry is missing: " + id);
+    continue;
+  }
+  if (/\\bcomplete:\\s*true/.test(match[1])) {
+    fail("Incomplete prayer must not be marked complete: " + id);
+  }
+}
+if (!dua.includes('item.complete ? "متن ثبت‌شده در کتابخانه" : "گزیده آغازین؛ ادامه متن هنوز در کتابخانه ثبت نشده است"') ||
+    !dua.includes('item.complete ? "متن کامل دعا" : "گزیده آغازین دعا یا زیارت؛ نه متن کامل"')) {
+  fail("The prayer reader and copied text must clearly distinguish complete texts from excerpts");
+}
+if (!dua.includes("const paired = arabicParts.length === translationParts.length") ||
+    !dua.includes("translationParts.forEach(part =>") ||
+    !dua.includes("card.appendChild(translated)")) {
+  fail("Prayer reader must preserve every translation paragraph and place aligned translations under Arabic passages when counts match");
+}
+if (dua.includes('duaAudio.addEventListener("timeupdate"')) {
+  console.warn("Audio timeupdate handler detected; verify that it uses a reviewed timestamp map before claiming passage synchronization.");
+}
+
 const duaUiTranslations = [
   "دعایی را که دلت می‌خواهد همراهت باشد انتخاب کن",
   "گزیده آغازین دعا یا زیارت",
