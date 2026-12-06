@@ -307,7 +307,7 @@ for (const id of knownIncompletePrayers) {
     fail("Known prayer entry is missing: " + id);
     continue;
   }
-  if (/\\bcomplete:\\s*true/.test(match[1])) {
+  if (/\bcomplete:\s*true/.test(match[1])) {
     fail("Incomplete prayer must not be marked complete: " + id);
   }
 }
