@@ -307,6 +307,9 @@ function renderDuaPassages(arabicText, translationText, language, afterText = ""
         selectPassage();
       }
     });
+    // با بازشدن دعا، فراز نخست از ابتدا مشخص است؛ کاربر می‌تواند
+    // هر فراز دیگری را نیز با لمس یا صفحه‌کلید برجسته کند.
+    if (i === 0) selectPassage();
     // همه فرازهای دعا با تأکید بصری یکسان نمایش داده می‌شوند؛ آیات قرآن سبک ویژه خود را حفظ می‌کنند.
     card.classList.add("dua-passage-highlight");
     const arabic = document.createElement("p");
