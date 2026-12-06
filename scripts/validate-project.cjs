@@ -320,6 +320,12 @@ if (!dua.includes("const paired = arabicParts.length === translationParts.length
     !dua.includes("card.appendChild(translated)")) {
   fail("Prayer reader must preserve every translation paragraph and place aligned translations under Arabic passages when counts match");
 }
+if (!dua.includes('afterText: "پس از پایان دعا، حاجت خود را از خداوند درخواست کن."') ||
+    !dua.includes('afterTextEn: "After completing the supplication, ask God for what you need."') ||
+    !dua.includes("renderDuaPassages(item.arabic, activeTranslation, activeLanguage, afterText)")) {
+  fail("Tawassul closing instruction must remain separate so all 14 Arabic passages align with their translations");
+}
+
 if (dua.includes('duaAudio.addEventListener("timeupdate"')) {
   console.warn("Audio timeupdate handler detected; verify that it uses a reviewed timestamp map before claiming passage synchronization.");
 }
