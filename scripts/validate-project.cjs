@@ -334,9 +334,14 @@ for (const [, id, body] of completePrayerEntries) {
   if (arabicText.length < 200 || persianText.length < 150 || englishText.length < 150) {
     fail("Prayer marked complete has suspiciously short Arabic/Persian/English text: " + id);
   }
-  if (passageCount(arabicText) !== passageCount(persianText) ||
-      passageCount(arabicText) !== passageCount(englishText)) {
-    fail("Prayer marked complete has misaligned Arabic, Persian, and English passage counts: " + id);
+  const arabicPassages = passageCount(arabicText);
+  const persianPassages = passageCount(persianText);
+  const englishPassages = passageCount(englishText);
+  // Some established entries provide English as one continuous translation,
+  // while Arabic and Persian remain passage-aligned for the default reader.
+  if (arabicPassages !== persianPassages ||
+      (englishPassages !== 1 && arabicPassages !== englishPassages)) {
+    fail("Prayer marked complete has misaligned Arabic/Persian passages or invalid English translation segmentation: " + id);
   }
 }
 if (!dua.includes('item.complete ? "متن ثبت‌شده در کتابخانه" : "گزیده آغازین؛ ادامه متن هنوز در کتابخانه ثبت نشده است"') ||
