@@ -945,15 +945,9 @@ renderDays();
 
 // اگر برنامه هنگام نیمه‌شب باز مانده باشد، وضعیت ثبت روز تازه شود.
 document.addEventListener("visibilitychange", () => {
-  if (document.hidden) {
-    playbackRequestId++;
-    if (audio && !audio.paused) {
-      audio.pause();
-      showStatus("قرائت متوقف شد.");
-    }
-    return;
-  }
-  renderDays();
+  // رفتن برنامه به پس‌زمینه نباید قرائت قرآن را متوقف کند.
+  // به‌روزرسانی وضعیت روزها هنگام بازگشت کاربر انجام می‌شود.
+  if (!document.hidden) renderDays();
 });
 
 // در خروج صفحه یا رفتن به صفحه‌ای دیگر، پخش قرآن حتی در صورت اجرا نشدن
