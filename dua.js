@@ -344,7 +344,9 @@ const duaItems = {
     arabic: "اللّٰهُمَّ كُنْ لِوَلِيِّكَ الْحُجَّةِ بْنِ الْحَسَنِ صَلَوَاتُكَ عَلَيْهِ وَعَلَى آبَائِهِ، فِي هَذِهِ السَّاعَةِ وَفِي كُلِّ سَاعَةٍ، وَلِيًّا وَحَافِظًا وَقَائِدًا وَنَاصِرًا وَدَلِيلًا وَعَيْنًا، حَتَّى تُسْكِنَهُ أَرْضَكَ طَوْعًا وَتُمَتِّعَهُ فِيهَا طَوِيلًا.",
     translation: "خدایا، برای ولیّ خود، حجت بن الحسن، که درودت بر او و پدرانش باد، در این ساعت و هر ساعت سرپرست و نگهبان و پیشوا و یاور و راهنما و دیده‌بان باش، تا او را با خشنودی در زمینت جای دهی و زمانی طولانی بهره‌مندش سازی.",
     translationEn: "O Allah, be for Your guardian, al-Hujjah ibn al-Hasan—may Your blessings be upon him and his forefathers—in this hour and every hour, a protector, guardian, leader, helper, guide and watchful eye, until You let him dwell willingly in Your earth and grant him enjoyment there for a long time.",
-    source: "https://danoma.ir/blog/دعای-سلامتی-امام-زمان/"
+    afterText: "در برخی نقل‌های روایی، آغاز دعا به‌صورت «اللهم كن لوليك فلان بن فلان» آمده و در نقل کافی واژه «وعوناً» نیز پیش از «وعيناً» دیده می‌شود. متن حاضر، صورت مشهور و رایج دعاست.",
+    afterTextEn: "Some transmitted versions begin with “O Allah, be for Your guardian, so-and-so son of so-and-so”; the al-Kafi version also includes “and a helper” before “and a watchful eye.” This entry preserves the widely recited wording.",
+    source: "https://eheyat.com/اَللّهُمَّ-کُنْ-لِوَلِیِّکَ-الْحُجَّةِ-بْنِ-الْحَسَن/"
   },
   sahifa7: {
     title: "دعای هفتم صحیفه سجادیه",
