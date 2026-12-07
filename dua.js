@@ -439,6 +439,8 @@ const duaItems = {
       "My master, O Abu Abdillah, I bear witness that you were a light in noble loins and purified wombs. The impurities of the age of ignorance did not stain you, nor did its dark garments cover you. I bear witness that you are among the pillars of religion and supports of the believers; you are the righteous, God-fearing, pleasing, pure, guiding, and rightly guided Imam.",
       "I bear witness that the Imams from your descendants are the word of piety, beacons of guidance, the firmest handhold, and the proof over the people of the world. I call Allah, His angels, prophets, and messengers to witness that I believe in you and am certain of your return. In the teachings of my faith and the final outcome of my deeds, my heart is at peace with your hearts and my conduct follows your command. May Allah's blessings be upon you, your souls and bodies, those present and absent, and your outward and inward realities."
     ].join("\n\n"),
+    afterText: "این چهار فراز، متن اصلی زیارت وارث است. آداب ورود به حرم و فرازهای تکمیلیِ پس از آن در برخی نقل‌ها جداگانه آمده‌اند و جزو این متن چهار‌بخشی نیستند.",
+    afterTextEn: "These four passages form the main text of Ziyarat Warith. Shrine-entry etiquette and additional recitations found in some transmissions are separate from this four-part text.",
     source: "https://shaheedmudassir.com/fa/library/warith"
   }
 };
