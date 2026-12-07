@@ -203,9 +203,29 @@ const duaItems = {
     title: "زیارت جامعه کبیره",
     complete: false,
     audio: "https://setare.com/files/1403/12/08/%D8%AF%D8%A7%D9%86%D9%84%D9%88%D8%AF%D8%B2%DB%8C%D8%A7%D8%B1%D8%AA%D8%AC%D8%A7%D9%85%D8%B9%D9%87%DA%A9%D8%A8%DB%8C%D8%B1%D9%87%D8%A8%D8%A7%D8%B5%D8%AF%D8%A7%DB%8C%D8%B9%D9%84%DB%8C%D9%81%D8%A7%D9%86%DB%8C.mp3",
-    arabic: "السَّلَامُ عَلَيْكُمْ يَا أَهْلَ بَيْتِ النُّبُوَّةِ وَمَوْضِعَ الرِّسَالَةِ",
-    translation: "سلام بر شما ای خاندان نبوت و جایگاه رسالت.",
-    translationEn: "Peace be upon you, O household of prophethood and the station of messengership.",
+    arabic: [
+      "السَّلَامُ عَلَيْكُمْ يَا أَهْلَ بَيْتِ النُّبُوَّةِ وَمَوْضِعَ الرِّسَالَةِ وَمُخْتَلَفَ الْمَلَائِكَةِ وَمَهْبِطَ الْوَحْيِ وَمَعْدِنَ الرَّحْمَةِ وَخُزَّانَ الْعِلْمِ وَمُنْتَهَى الْحِلْمِ وَأُصُولَ الْكَرَمِ وَقَادَةَ الْأُمَمِ وَأَوْلِيَاءَ النِّعَمِ وَعَنَاصِرَ الْأَبْرَارِ وَدَعَائِمَ الْأَخْيَارِ وَسَاسَةَ الْعِبَادِ وَأَرْكَانَ الْبِلَادِ وَأَبْوَابَ الْإِيمَانِ وَأُمَنَاءَ الرَّحْمَٰنِ وَسُلَالَةَ النَّبِيِّينَ وَصَفْوَةَ الْمُرْسَلِينَ وَعِتْرَةَ خِيَرَةِ رَبِّ الْعَالَمِينَ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ.",
+      "السَّلَامُ عَلَى أَئِمَّةِ الْهُدَى وَمَصَابِيحِ الدُّجَى وَأَعْلَامِ التُّقَى وَذَوِي النُّهَى وَأُولِي الْحِجَى وَكَهْفِ الْوَرَى وَوَرَثَةِ الْأَنْبِيَاءِ وَالْمَثَلِ الْأَعْلَى وَالدَّعْوَةِ الْحُسْنَى وَحُجَجِ اللَّهِ عَلَى أَهْلِ الدُّنْيَا وَالْآخِرَةِ وَالْأُولَى وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ.",
+      "السَّلَامُ عَلَى مَحَالِّ مَعْرِفَةِ اللَّهِ وَمَسَاكِنِ بَرَكَةِ اللَّهِ وَمَعَادِنِ حِكْمَةِ اللَّهِ وَحَفَظَةِ سِرِّ اللَّهِ وَحَمَلَةِ كِتَابِ اللَّهِ وَأَوْصِيَاءِ نَبِيِّ اللَّهِ وَذُرِّيَّةِ رَسُولِ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَآلِهِ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ.",
+      "السَّلَامُ عَلَى الدُّعَاةِ إِلَى اللَّهِ وَالْأَدِلَّاءِ عَلَى مَرْضَاةِ اللَّهِ وَالْمُسْتَقِرِّينَ فِي أَمْرِ اللَّهِ وَالتَّامِّينَ فِي مَحَبَّةِ اللَّهِ وَالْمُخْلِصِينَ فِي تَوْحِيدِ اللَّهِ وَالْمُظْهِرِينَ لِأَمْرِ اللَّهِ وَنَهْيِهِ وَعِبَادِهِ الْمُكْرَمِينَ الَّذِينَ لَا يَسْبِقُونَهُ بِالْقَوْلِ وَهُمْ بِأَمْرِهِ يَعْمَلُونَ.",
+      "السَّلَامُ عَلَى الْأَئِمَّةِ الدُّعَاةِ وَالْقَادَةِ الْهُدَاةِ وَالسَّادَةِ الْوُلَاةِ وَالذَّادَةِ الْحُمَاةِ وَأَهْلِ الذِّكْرِ وَأُولِي الْأَمْرِ وَبَقِيَّةِ اللَّهِ وَخِيَرَتِهِ وَحِزْبِهِ وَعَيْبَةِ عِلْمِهِ وَحُجَّتِهِ وَصِرَاطِهِ وَنُورِهِ وَبُرْهَانِهِ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ."
+    ],
+    translation: [
+      "سلام بر شما ای خاندان نبوت و جایگاه رسالت، محل رفت‌وآمد فرشتگان، فرودگاه وحی، معدن رحمت و گنجینه‌داران دانش؛ نهایت بردباری و ریشه‌های کرامت، پیشوایان امت‌ها و صاحبان نعمت‌ها، ریشه نیکان و ستون‌های خوبان، تدبیرکنندگان بندگان و پایه‌های سرزمین‌ها، درهای ایمان و امینان خدای رحمان؛ نسل پیامبران و برگزیدگان فرستادگان و خاندان برگزیده پروردگار جهانیان. رحمت و برکات خدا بر شما باد.",
+      "سلام بر پیشوایان هدایت، چراغ‌های تاریکی، نشانه‌های پرهیزکاری، خردمندان، پناه مردم و وارثان پیامبران؛ نمونه‌های برتر، دعوت‌های نیکو و حجت‌های خدا بر مردم دنیا و آخرت. رحمت و برکات خدا بر شما باد.",
+      "سلام بر جایگاه‌های شناخت خدا، منزلگاه‌های برکت او، معدن‌های حکمت خدا، نگهبانان راز او، حاملان کتاب خدا، جانشینان پیامبر خدا و فرزندان رسول خدا. رحمت و برکات خدا بر شما باد.",
+      "سلام بر دعوت‌کنندگان به سوی خدا و راهنمایان خشنودی او؛ استواران در فرمان خدا، کاملان در محبت او و خالصان در یکتاپرستی‌اش؛ آشکارکنندگان فرمان و نهی خدا و بندگان گرامی او که در سخن بر او پیشی نمی‌گیرند و به فرمانش عمل می‌کنند.",
+      "سلام بر امامان دعوتگر، رهبران هدایت، سروران و والیان، پاسداران و پشتیبانان؛ اهل ذکر و صاحبان امر، باقی‌مانده و برگزیده خدا، گنجینه دانش او، حجت و راه و نور و برهان او. رحمت و برکات خدا بر شما باد."
+    ],
+    translationEn: [
+      "Peace be upon you, O Household of Prophethood, the station of the Message, the place visited by angels, the landing place of revelation, the source of mercy, keepers of knowledge, and roots of generosity. You are leaders of nations, guardians of blessings, pillars of the righteous, gates of faith, trustees of the Most Merciful, and descendants of the prophets and chosen messengers. May God's mercy and blessings be upon you.",
+      "Peace be upon the Imams of guidance, lamps in darkness, signs of piety, people of wisdom, refuge of creation, heirs of the prophets, the highest example, the good invitation, and God's proofs over the people of this world and the next. May God's mercy and blessings be upon you.",
+      "Peace be upon the places of knowledge of God, the dwellings of His blessing, the sources of His wisdom, guardians of His secret, bearers of His Book, successors of His Prophet, and descendants of the Messenger of God. May God's mercy and blessings be upon you.",
+      "Peace be upon those who call to God and guide to His pleasure; those steadfast in His command, complete in love for Him, sincere in His oneness, who make His commands and prohibitions known, and His honored servants who act by His command.",
+      "Peace be upon the Imams who call, leaders who guide, masters entrusted with authority, protectors, people of remembrance, those vested with authority, God's remnant and chosen ones, the repositories of His knowledge, His proof, path, light, and evidence. May God's mercy and blessings be upon you."
+    ],
+    afterText: "این نسخه فعلاً پنج فراز آغازین زیارت را با ترجمه‌های هم‌تراز نمایش می‌دهد. ادامه متن طولانی زیارت هنوز وارد برنامه نشده است؛ بنابراین وضعیت آن عمداً «کامل» نیست.",
+    afterTextEn: "This entry currently contains the five opening passages with aligned translations. The remainder of the lengthy ziyarat has not yet been added, so it is intentionally not marked complete.",
     source: "https://shaheedmudassir.com/fa/library/jamia"
   },
   ahd: {
