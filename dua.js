@@ -597,14 +597,8 @@ const copyDuaText = document.getElementById("copyDuaText");
 
 let duaPlaybackRequestId = 0;
 
-// تغییر بخش برنامه، تلاش‌های پخش معلق دعای قبلی را بی‌اعتبار می‌کند.
-document.addEventListener("hamrah:sectionchange", () => {
-  duaPlaybackRequestId++;
-  if (!duaAudio.paused) {
-    duaAudio.pause();
-    duaStatus.textContent = translateDuaUi("با تغییر بخش، قرائت دعا متوقف شد.");
-  }
-});
+// جابه‌جایی میان بخش‌های برنامه نباید پخش دعا را متوقف کند.
+// کنترل توقف و ادامه فقط از خود پخش‌کننده انجام می‌شود.
 
 // متن دعاها به فرازهای خوانا تقسیم می‌شود تا ترجمه بلافاصله زیر همان فراز بیاید.
 function duaPassages(value) {
