@@ -476,7 +476,8 @@ const duaItems = {
       "پس علی فرمود: به خدا سوگند، ما کامیاب و سعادتمند شدیم؛ و شیعیان ما نیز به پروردگار کعبه در دنیا و آخرت رستگار و سعادتمند شدند."
     ].join("\n\n"),
     translationEn: "",
-    afterText: "این روایت در این بخش با متن عربی و ترجمه فارسی فرازبه‌فراز ثبت شده است. برای قرائت، از پخش‌کننده صوت استفاده کن.",
+    afterText: "در کتاب «ریحانه بهشتی» نیز به حدیث کسا اشاره شده است؛ یادآوری دلنشینی از مهر و پیوند اهل‌بیت که می‌تواند فرصتی برای انس آرام مادر با این روایت باشد.",
+    afterTextEn: "The book Rayhaneh-ye Beheshti also refers to Hadith al-Kisa, a gentle reminder of the affection and bond within the Prophet’s family, offering mothers a quiet moment to connect with this narration.",
     source: "https://tehranloh.ir/حدیث-کساء/"
   },
   samat: {
