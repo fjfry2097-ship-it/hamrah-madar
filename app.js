@@ -913,14 +913,8 @@ if (resetDays) resetDays.addEventListener("click", () => {
   renderDays();
 });
 
-// هنگام جابه‌جایی بین بخش‌های برنامه، درخواست پخش معلق بی‌اعتبار شود.
-document.addEventListener("hamrah:sectionchange", () => {
-  playbackRequestId++;
-  if (audio && !audio.paused) {
-    audio.pause();
-    showStatus("قرائت متوقف شد.");
-  }
-});
+// جابه‌جایی میان بخش‌های برنامه نباید پخش قرآن را متوقف کند.
+// کنترل توقف و ادامه فقط از خود پخش‌کننده انجام می‌شود.
 
 // پیوندهای داخلی، تغییر بخش را به هر دو پخش‌کننده اعلام می‌کنند.
 document.addEventListener("click", event => {
