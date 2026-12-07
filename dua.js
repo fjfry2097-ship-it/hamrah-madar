@@ -911,11 +911,13 @@ retryDuaAudio.addEventListener("click", async () => {
 // رویدادهای رسانه فقط وقتی روی رابط اثر می‌گذارند که متعلق به فایل انتخاب‌شده باشند.
 function isCurrentDuaAudio() {
   const item = duaItems[duaSelect.value];
-  if (!item?.audio || !duaAudio.currentSrc) return false;
+  if (!item?.audio) return false;
+  // currentSrc ممکن است تا شروع واقعی دریافت خالی بماند؛
+  // src مقدار منبعی است که همین حالا برای دعای انتخاب‌شده تعیین شده است.
   try {
-    return duaAudio.currentSrc === new URL(item.audio, document.baseURI).href;
+    return duaAudio.src === new URL(item.audio, document.baseURI).href;
   } catch (_) {
-    return duaAudio.currentSrc === item.audio;
+    return duaAudio.getAttribute("src") === item.audio;
   }
 }
 
