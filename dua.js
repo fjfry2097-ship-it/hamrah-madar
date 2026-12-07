@@ -195,8 +195,8 @@ const duaItems = {
       "O Allah, single out the first oppressor for my invocation of rejection, beginning with him, then the second, third, and fourth. Then reject Yazid as the fifth, and Ubayd Allah ibn Ziyad, Ibn Marjanah, Umar ibn Sa'd, Shimr, and the houses of Abu Sufyan, Ziyad, and Marwan until the Day of Resurrection.",
       "O Allah, all praise belongs to You—the praise of those grateful for their affliction. Praise be to God for the magnitude of my grief. O Allah, grant me the intercession of Husayn on the Day of Arrival, and keep my steps firm before You alongside Husayn and his companions, who gave their lives for his sake."
     ],
-    afterText: "فراز پایانیِ کارت آخر، متن سجده زیارت است و در حال سجده خوانده می‌شود. فراز لعن و فراز سلام هر کدام صد مرتبه خوانده می‌شود. در برخی نسخه‌ها عبارت‌های داخل کروشه یا ترتیب چند واژه تفاوت دارد؛ متن این برنامه بر اساس نسخه نقل‌شده در منبع زیر تنظیم شده است.",
-    afterTextEn: "The final card contains the text of the prostration supplication and is recited while prostrating. The invocation of rejection and the salutation are each recited 100 times. Some editions vary in bracketed phrases or word order; this app follows the edition cited in the source below.",
+    afterText: "فراز پایانیِ کارت آخر، متن سجده زیارت است و در حال سجده خوانده می‌شود. فراز لعن و فراز سلام هر کدام صد مرتبه خوانده می‌شود. دعای پس از زیارتِ منقول در روایت صفوان، متن جداگانه‌ای است و در این بخش نیامده است. در برخی نسخه‌ها عبارت‌های داخل کروشه یا ترتیب چند واژه تفاوت دارد؛ متن این برنامه بر اساس نسخه نقل‌شده در منبع زیر تنظیم شده است.",
+    afterTextEn: "The final card contains the prostration supplication, recited while prostrating. The invocation of rejection and the salutation are each recited 100 times. The supplication transmitted after the ziyarat in the Safwan narration is a separate text and is not included in this section. Some editions vary in bracketed phrases or word order; this app follows the edition cited below.",
     source: "https://hadana.ir/متن-کامل-زیارت-عاشورا-با-ترجمه-فارسی/"
   },
   aminullah: {
