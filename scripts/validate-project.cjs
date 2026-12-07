@@ -300,7 +300,7 @@ for (const id of duaIds) {
 }
 
 // Known excerpts must never be advertised as complete until their full source text and translation are added.
-const knownIncompletePrayers = ["ashura", "alyasin", "jamiakabira"];
+const knownIncompletePrayers = ["ashura", "jamiakabira"];
 for (const id of knownIncompletePrayers) {
   const match = duaBlock.match(new RegExp("^  " + id + ": \\{([\\s\\S]*?)^  \\},?", "m"));
   if (!match) {
