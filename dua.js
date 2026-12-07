@@ -431,7 +431,7 @@ const duaItems = {
     ].join("\n\n"),
     translationEn: "",
     afterText: "این بخش، آغاز حدیث کساست و هنوز متن کامل در کتابخانه برنامه وارد نشده است. برای مطالعه متن کامل و ترجمه، از پیوند منبع استفاده کن.",
-    source: "https://amenin.co/mafatih/ziyarat/hadith-kasa"
+    source: "https://persianquran.com/dua/kisa/"
   },
   samat: {
     title: "دعای سمات",
