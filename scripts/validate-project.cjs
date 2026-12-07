@@ -312,10 +312,10 @@ for (const id of knownIncompletePrayers) {
   }
 }
 
-const ashuraEntry = duaBlock.match(/^  ashura: \\{([\\s\\S]*?)^  \\},?/m)?.[1] || "";
+const ashuraEntry = duaBlock.match(/^  ashura: \{([\s\S]*?)^  \},?/m)?.[1] || "";
 function countPrayerArrayItems(body, key) {
   const match = body.match(new RegExp("^    " + key + ": \\[([\\s\\S]*?)^    \\],", "m"));
-  return match ? [...match[1].matchAll(/^\\s{6}"/gm)].length : -1;
+  return match ? [...match[1].matchAll(/^\s{6}"/gm)].length : -1;
 }
 if (countPrayerArrayItems(ashuraEntry, "arabic") !== countPrayerArrayItems(ashuraEntry, "translation") ||
     countPrayerArrayItems(ashuraEntry, "arabic") !== countPrayerArrayItems(ashuraEntry, "translationEn")) {
