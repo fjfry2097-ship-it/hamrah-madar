@@ -332,7 +332,7 @@ const completePrayerEntries = [...duaBlock.matchAll(/^  ([a-zA-Z0-9_]+): \{([\s\
 for (const [, id, body] of completePrayerEntries) {
   if (!/^\s{4}complete:\s*true/m.test(body)) continue;
   const readPrayerField = field => {
-    const arrayMatch = body.match(new RegExp(field + ':\\s*\\[([\\s\\S]*?)\\]\\.join\\("\\\\n\\\\n"\\)'));
+    const arrayMatch = body.match(new RegExp(field + ':\\s*\\[([\\s\\S]*?)\\](?:\\.join\\("\\\\n\\\\n"\\))?'));
     if (arrayMatch) {
       try {
         return [...arrayMatch[1].matchAll(/"(?:\\.|[^"\\])*"/g)]
