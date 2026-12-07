@@ -312,6 +312,16 @@ for (const id of knownIncompletePrayers) {
   }
 }
 
+const ashuraEntry = duaBlock.match(/^  ashura: \\{([\\s\\S]*?)^  \\},?/m)?.[1] || "";
+function countPrayerArrayItems(body, key) {
+  const match = body.match(new RegExp("^    " + key + ": \\[([\\s\\S]*?)^    \\],", "m"));
+  return match ? [...match[1].matchAll(/^\\s{6}"/gm)].length : -1;
+}
+if (countPrayerArrayItems(ashuraEntry, "arabic") !== countPrayerArrayItems(ashuraEntry, "translation") ||
+    countPrayerArrayItems(ashuraEntry, "arabic") !== countPrayerArrayItems(ashuraEntry, "translationEn")) {
+  fail("Ziyarat Ashura Arabic, Persian, and English passage counts must remain aligned");
+}
+
 const completePrayerEntries = [...duaBlock.matchAll(/^  ([a-zA-Z0-9_]+): \{([\s\S]*?)^  \},?/gm)];
 for (const [, id, body] of completePrayerEntries) {
   if (!/^\s{4}complete:\s*true/m.test(body)) continue;
