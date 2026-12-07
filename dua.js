@@ -171,7 +171,8 @@ const duaItems = {
   },
   ashura: {
     title: "زیارت عاشورا",
-    complete: false,
+    complete: true,
+    finalPassageLabel: "سجده زیارت",
     audio: "https://eheyat.com/wp-content/uploads/2023/07/Ali-Fani-Ziyarate-Ashura-320.mp3",
     arabic: [
       "اَلسَّلامُ عَلَیْکَ یا اَباعَبْدِاللهِ، اَلسَّلامُ عَلَیْکَ یَابْنَ رَسُولِ اللهِ، اَلسَّلامُ عَلَیْکَ یا خِیَرَةَ اللهِ وَابْنَ خِیَرَتِهِ، اَلسَّلامُ عَلَیْکَ یَابْنَ اَمیرِ الْمُؤْمِنینَ، وَابْنَ سَیِّدِ الْوَصِیّینَ، اَلسَّلامُ عَلَیْکَ یَابْنَ فاطِمَةَ سَیِّدَةِ نِسآءِ الْعالَمینَ، اَلسَّلامُ عَلَیْکَ یا ثارَ اللهِ وَابْنَ ثارِهِ، وَالْوِتْرَ الْمَوْتُورَ، اَلسَّلامُ عَلَیْکَ وَعَلَى الاَْرْواحِ الَّتى حَلَّتْ بِفِنآئِکَ، عَلَیْکُمْ مِنّى جَمیعاً سَلامُ اللهِ اَبَداً ما بَقیتُ وَبَقِىَ اللَّیْلُ وَالنَّهارُ.",
@@ -203,8 +204,8 @@ const duaItems = {
       "O Allah, single out the first oppressor for my invocation of rejection, beginning with him, then the second, third, and fourth. Then reject Yazid as the fifth, and Ubayd Allah ibn Ziyad, Ibn Marjanah, Umar ibn Sa'd, Shimr, and the houses of Abu Sufyan, Ziyad, and Marwan until the Day of Resurrection.",
       "O Allah, all praise belongs to You—the praise of those grateful for their affliction. Praise be to God for the magnitude of my grief. O Allah, grant me the intercession of Husayn on the Day of Arrival, and keep my steps firm before You alongside Husayn and his companions, who gave their lives for his sake."
     ],
-    afterText: "پس از متن، فراز لعن و فراز سلام هر کدام صد مرتبه خوانده می‌شود. سپس بخش پایانی با عنوان سجده زیارت خوانده می‌شود. در برخی نسخه‌ها عبارت‌های داخل کروشه یا ترتیب چند واژه تفاوت دارد؛ متن این برنامه بر اساس نسخه نقل‌شده در منبع زیر تنظیم شده است.",
-    afterTextEn: "The invocation of rejection and the salutation are each recited 100 times. The final passage is recited in prostration. Some editions vary in bracketed phrases or word order; this app follows the edition cited in the source below.",
+    afterText: "فراز پایانیِ کارت آخر، متن سجده زیارت است و در حال سجده خوانده می‌شود. فراز لعن و فراز سلام هر کدام صد مرتبه خوانده می‌شود. در برخی نسخه‌ها عبارت‌های داخل کروشه یا ترتیب چند واژه تفاوت دارد؛ متن این برنامه بر اساس نسخه نقل‌شده در منبع زیر تنظیم شده است.",
+    afterTextEn: "The final card contains the text of the prostration supplication and is recited while prostrating. The invocation of rejection and the salutation are each recited 100 times. Some editions vary in bracketed phrases or word order; this app follows the edition cited in the source below.",
     source: "https://hadana.ir/متن-کامل-زیارت-عاشورا-با-ترجمه-فارسی/"
   },
   aminullah: {
@@ -608,7 +609,7 @@ function duaPassages(value) {
   return parts.map(part => String(part || "").trim()).filter(Boolean);
 }
 
-function renderDuaPassages(arabicText, translationText, language, afterText = "", translationUnavailable = false) {
+function renderDuaPassages(arabicText, translationText, language, afterText = "", translationUnavailable = false, finalPassageLabel = "") {
   const arabicParts = duaPassages(arabicText);
   const translationParts = duaPassages(translationText);
   duaArabic.lang = "ar";
@@ -650,6 +651,12 @@ function renderDuaPassages(arabicText, translationText, language, afterText = ""
     if (i === 0) selectPassage();
     // همه فرازهای دعا با تأکید بصری یکسان نمایش داده می‌شوند؛ آیات قرآن سبک ویژه خود را حفظ می‌کنند.
     card.classList.add("dua-passage-highlight");
+    if (finalPassageLabel && i === count - 1) {
+      const label = document.createElement("span");
+      label.className = "dua-quran-label";
+      label.textContent = language === "en" ? "Ziyarat prostration" : finalPassageLabel;
+      card.appendChild(label);
+    }
     const arabic = document.createElement("p");
     arabic.className = "dua-passage-arabic";
     arabic.lang = "ar";
@@ -750,7 +757,7 @@ function showDua({ preserveAudio = false } = {}) {
   const afterText = activeLanguage === "en"
     ? (item.afterTextEn || window.translateAppText?.(item.afterText, "en") || "")
     : (item.afterText || "");
-  renderDuaPassages(item.arabic, activeTranslation, activeLanguage, afterText, translationUnavailable);
+  renderDuaPassages(item.arabic, activeTranslation, activeLanguage, afterText, translationUnavailable, item.finalPassageLabel || "");
   duaSource.href = item.source;
   duaStatus.textContent = translateDuaUi(item.audio
     ? "برای شنیدن قرائت، دکمه پخش را بزن."
