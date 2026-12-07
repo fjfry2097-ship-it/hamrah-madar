@@ -765,9 +765,22 @@ function showDua({ preserveAudio = false } = {}) {
     : (item.afterText || "");
   renderDuaPassages(item.arabic, activeTranslation, activeLanguage, afterText, translationUnavailable, item.finalPassageLabel || "", item.finalPassageLabelEn || "");
   duaSource.href = item.source;
-  duaStatus.textContent = translateDuaUi(item.audio
-    ? "برای شنیدن قرائت، دکمه پخش را بزن."
-    : "برای این مورد هنوز فایل صوتیِ بررسی‌شده به برنامه متصل نشده است؛ متن کامل از پیوند منبع در دسترس است.");
+  if (item.audio && preserveAudio && sameAudioSource) {
+    if (!duaAudio.paused) {
+      duaStatus.textContent = translateDuaUi("در حال پخش قرائت دلنشین دعا...");
+    } else if (duaAudio.error) {
+      retryDuaAudio.hidden = false;
+      duaStatus.textContent = translateDuaUi("دریافت این فایل صوتی موفق نبود؛ می‌توانی دوباره تلاش کنی یا متن دعا را از پیوند منبع بخوانی.");
+    } else if (duaAudio.currentTime > 0 && !duaAudio.ended) {
+      duaStatus.textContent = translateDuaUi("هر زمان خواستی، می‌توانی دوباره ادامه بدهی.");
+    } else {
+      duaStatus.textContent = translateDuaUi("برای شنیدن قرائت، دکمه پخش را بزن.");
+    }
+  } else {
+    duaStatus.textContent = translateDuaUi(item.audio
+      ? "برای شنیدن قرائت، دکمه پخش را بزن."
+      : "برای این مورد هنوز فایل صوتیِ بررسی‌شده به برنامه متصل نشده است؛ متن کامل از پیوند منبع در دسترس است.");
+  }
 }
 
 const savedDua = duaSafeGet(duaStorageKey);
