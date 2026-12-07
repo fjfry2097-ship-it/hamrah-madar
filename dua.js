@@ -387,6 +387,10 @@ function duaPassages(value) {
 function renderDuaPassages(arabicText, translationText, language, afterText = "", translationUnavailable = false) {
   const arabicParts = duaPassages(arabicText);
   const translationParts = duaPassages(translationText);
+  duaArabic.lang = "ar";
+  duaArabic.dir = "rtl";
+  duaTranslation.lang = language === "en" ? "en" : "fa";
+  duaTranslation.dir = language === "en" ? "ltr" : "rtl";
   duaArabic.replaceChildren();
   duaTranslation.replaceChildren();
 
@@ -440,6 +444,8 @@ function renderDuaPassages(arabicText, translationText, language, afterText = ""
 
     const translated = document.createElement("p");
     translated.className = "dua-passage-translation";
+    translated.lang = language === "en" ? "en" : "fa";
+    translated.dir = language === "en" ? "ltr" : "rtl";
     translated.textContent = paired ? (translationParts[i] || "") : "";
     if (translated.textContent) card.appendChild(translated);
 
@@ -473,6 +479,8 @@ function renderDuaPassages(arabicText, translationText, language, afterText = ""
     translationParts.forEach(part => {
       const p = document.createElement("p");
       p.className = "dua-passage-translation";
+      p.lang = language === "en" ? "en" : "fa";
+      p.dir = language === "en" ? "ltr" : "rtl";
       p.textContent = part;
       duaTranslation.appendChild(p);
     });
