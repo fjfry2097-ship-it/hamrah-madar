@@ -944,6 +944,12 @@ duaAudio.addEventListener("playing", () => {
   duaStatus.textContent = translateDuaUi("در حال پخش قرائت دلنشین دعا...");
 });
 
+duaAudio.addEventListener("stalled", () => {
+  if (!isCurrentDuaAudio()) return;
+  retryDuaAudio.hidden = false;
+  duaStatus.textContent = translateDuaUi("دریافت فایل صوتی متوقف شده است؛ می‌توانی دوباره تلاش کنی.");
+});
+
 duaAudio.addEventListener("waiting", () => {
   if (isCurrentDuaAudio()) duaStatus.textContent = translateDuaUi("در حال دریافت فایل صوتی...");
 });
