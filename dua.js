@@ -249,7 +249,7 @@ const duaItems = {
   },
   jamiakabira: {
     title: "زیارت جامعه کبیره",
-    complete: false,
+    complete: true,
     audio: "https://setare.com/files/1403/12/08/%D8%AF%D8%A7%D9%86%D9%84%D9%88%D8%AF%D8%B2%DB%8C%D8%A7%D8%B1%D8%AA%D8%AC%D8%A7%D9%85%D8%B9%D9%87%DA%A9%D8%A8%DB%8C%D8%B1%D9%87%D8%A8%D8%A7%D8%B5%D8%AF%D8%A7%DB%8C%D8%B9%D9%84%DB%8C%D9%81%D8%A7%D9%86%DB%8C.mp3",
     arabic: [
       "السَّلَامُ عَلَيْكُمْ يَا أَهْلَ بَيْتِ النُّبُوَّةِ وَمَوْضِعَ الرِّسَالَةِ وَمُخْتَلَفَ الْمَلَائِكَةِ وَمَهْبِطَ الْوَحْيِ وَمَعْدِنَ الرَّحْمَةِ وَخُزَّانَ الْعِلْمِ وَمُنْتَهَى الْحِلْمِ وَأُصُولَ الْكَرَمِ وَقَادَةَ الْأُمَمِ وَأَوْلِيَاءَ النِّعَمِ وَعَنَاصِرَ الْأَبْرَارِ وَدَعَائِمَ الْأَخْيَارِ وَسَاسَةَ الْعِبَادِ وَأَرْكَانَ الْبِلَادِ وَأَبْوَابَ الْإِيمَانِ وَأُمَنَاءَ الرَّحْمَٰنِ وَسُلَالَةَ النَّبِيِّينَ وَصَفْوَةَ الْمُرْسَلِينَ وَعِتْرَةَ خِيَرَةِ رَبِّ الْعَالَمِينَ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ.",
@@ -320,9 +320,9 @@ const duaItems = {
       "Division was brought into harmony, and through loyalty to you the prescribed acts of worship are accepted. Loving you is obligatory; yours are the lofty degrees, the praised station, the known place with God, the great honor and the accepted intercession. Our Lord, we believe in what You have sent down and follow the Messenger, so record us among the witnesses. Our Lord, do not let our hearts deviate after You have guided us, and grant us mercy from Your presence; surely You are the Bestower. Glory be to our Lord; the promise of our Lord will certainly be fulfilled.",
       "O friend of God, between me and God, Mighty and Majestic, are sins that nothing can remove except your satisfaction. By the One who entrusted you with His secret, entrusted you with the affairs of His creation, and joined obedience to you with obedience to Him, ask Him to forgive my sins and be my intercessors. I obey you; whoever obeys you has obeyed God, and whoever disobeys you has disobeyed God. O God, if I knew of intercessors nearer to You than Muhammad and his chosen, righteous household, I would have made them my intercessors. By their right, which You have made incumbent, I ask You to include me among those who know them and their rights, and among those granted mercy through their intercession. Surely You are the Most Merciful. May God send abundant blessings upon Muhammad and his pure family. God is sufficient for us, and He is the best disposer of affairs."
     ],
-    afterText: "بیست‌ویک فراز پیاپی، شامل دعای پایانی، با ترجمه‌های فارسی و انگلیسی هم‌ردیف ثبت شده است. متن برای بازبینی نهایی منبع باقی است؛ بنابراین تا پایان مقابله، وضعیت آن عمداً «کامل» نیست.",
-    afterTextEn: "Twenty-one sequential passages now include the closing supplication, with aligned Persian and English translations. The text is still marked for final source review; the entry remains intentionally incomplete until that review is finished.",
-    source: "https://shaheedmudassir.com/fa/library/jamia"
+    afterText: "متن اصلی زیارت در ۲۱ فراز پیوسته، همراه با دعای پایانی و ترجمه فارسی، در برنامه ثبت شده است. شهادتین و آداب آغاز زیارت پیش از متن اصلی قرار می‌گیرند و جزو فرازهای متن زیارت نیستند.",
+    afterTextEn: "The complete body of the ziyarat is recorded in 21 consecutive passages, including the closing supplication, with aligned Persian and English translations. The testimony of faith and introductory visitation etiquette precede the main text and are not counted as passages of the ziyarat itself.",
+    source: "https://persianquran.com/dua/jamia-kabira/"
   },
   ahd: {
     title: "دعای عهد",
