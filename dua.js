@@ -269,6 +269,7 @@ section.innerHTML = `
   <p id="duaStatus" class="muted" role="status" aria-live="polite">
     هر وقت دلت خواست، می‌توانی به قرائت گوش بسپاری.
   </p>
+  <p id="duaSyncNote" class="muted" role="note"></p>
 
   <div class="dua-font-controls" role="group" aria-label="اندازه نوشته">
     <span id="duaFontLabel">اندازه نوشته</span>
@@ -358,6 +359,7 @@ Array.from(duaSelect.options).forEach(option => {
   option.dataset.hasCompleteText = String(Boolean(item?.complete));
 });
 const duaStatus = document.getElementById("duaStatus");
+const duaSyncNote = document.getElementById("duaSyncNote");
 const retryDuaAudio = document.getElementById("retryDuaAudio");
 const copyDuaText = document.getElementById("copyDuaText");
 
@@ -485,6 +487,7 @@ function showDua({ preserveAudio = false } = {}) {
   duaSafeSet(duaStorageKey, duaSelect.value);
   const activeLanguage = document.documentElement.lang === "en" ? "en" : "fa";
   duaTitle.textContent = translateDuaUi(item.title);
+  duaSyncNote.textContent = translateDuaUi("برای برجسته‌کردن هر فراز، آن را لمس کن؛ هماهنگی خودکار متن با زمان قرائت هنوز فعال نیست.");
   duaExcerptLabel.textContent = translateDuaUi(item.complete ? "متن ثبت‌شده در کتابخانه" : "گزیده آغازین؛ ادامه متن هنوز در کتابخانه ثبت نشده است");
 
   const sameAudioSource = Boolean(item.audio) && duaAudio.getAttribute("src") === item.audio;
