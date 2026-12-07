@@ -884,15 +884,7 @@ duaAudio.addEventListener("ended", () => {
   if (isCurrentDuaAudio()) duaStatus.textContent = translateDuaUi("امیدواریم این لحظه، آرامش‌بخش دلت بوده باشد.");
 });
 
-document.addEventListener("visibilitychange", () => {
-  if (document.hidden) {
-    duaPlaybackRequestId++;
-  }
-  if (document.hidden && !duaAudio.paused) {
-    duaAudio.pause();
-    duaStatus.textContent = translateDuaUi("با خروج از برنامه، قرائت متوقف شد؛ هر زمان خواستی می‌توانی دوباره پخش کنی.");
-  }
-});
+// با رفتن برنامه به پس‌زمینه، پخش را متوقف نکن؛ ادامه قرائت به تنظیمات مرورگر و سیستم‌عامل وابسته است.
 
 // توقف پخش دعا هنگام ترک صفحه، حتی اگر visibilitychange اجرا نشود.
 window.addEventListener("pagehide", () => {
