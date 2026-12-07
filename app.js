@@ -219,6 +219,7 @@ let currentIndex = 0;
 let loading = false;
 let loadRequestId = 0;
 let playbackRequestId = 0;
+let activeQuranAudioUrl = "";
 
 function showStatus(message) {
   if (status) status.textContent = message;
@@ -277,7 +278,9 @@ async function loadSurah() {
   loading = true;
   if (retrySurah) retrySurah.hidden = true;
   audio.pause();
+  activeQuranAudioUrl = "";
   audio.removeAttribute("src");
+  audio.load();
   ayahs = [];
   currentIndex = 0;
   surahText.replaceChildren();
@@ -673,6 +676,7 @@ async function playCurrentAyah() {
   const requestId = ++playbackRequestId;
 
   audio.pause();
+  activeQuranAudioUrl = audioUrl;
   audio.src = audioUrl;
   audio.load();
 
@@ -764,8 +768,17 @@ if (nextButton) {
   });
 }
 
+// رویدادهای رسانه فقط برای فایل صوتیِ درخواست جاری معتبرند.
+function isCurrentQuranAudio() {
+  if (!activeQuranAudioUrl || audio.getAttribute("src") !== activeQuranAudioUrl) return false;
+  if (!audio.currentSrc) return true;
+  try { return audio.currentSrc === new URL(activeQuranAudioUrl, document.baseURI).href; }
+  catch (_) { return audio.currentSrc === activeQuranAudioUrl; }
+}
+
 // رفتن خودکار به آیه بعد
 audio.addEventListener("ended", () => {
+  if (!isCurrentQuranAudio()) return;
   if (currentIndex < ayahs.length - 1) {
     currentIndex++;
     playCurrentAyah();
@@ -775,22 +788,22 @@ audio.addEventListener("ended", () => {
 });
 
 audio.addEventListener("error", () => {
-  // خطای ناشی از پاک‌کردن منبع هنگام تعویض سوره/قاری نادیده گرفته شود.
-  if (!audio.getAttribute("src")) return;
+  if (!isCurrentQuranAudio()) return;
   showStatus("فایل صوتی دریافت نشد؛ قاری دیگری را امتحان کن.");
 });
 
 audio.addEventListener("waiting", () => {
-  if (audio.getAttribute("src")) showStatus("در حال دریافت فایل صوتی آیه...");
+  if (isCurrentQuranAudio()) showStatus("در حال دریافت فایل صوتی آیه...");
 });
 
 audio.addEventListener("playing", () => {
+  if (!isCurrentQuranAudio()) return;
   const ayah = ayahs[currentIndex];
   if (ayah) showStatus(`در حال پخش آیه ${ayah.numberInSurah}...`);
 });
 
 audio.addEventListener("pause", () => {
-  if (audio.getAttribute("src") && !audio.ended && audio.currentTime > 0) {
+  if (isCurrentQuranAudio() && !audio.ended && audio.currentTime > 0) {
     showStatus("قرائت متوقف شد.");
   }
 });
@@ -814,7 +827,9 @@ if (reciterSelect) {
     appSafeSet(reciterStorageKey, reciterSelect.value);
     playbackRequestId++;
     audio.pause();
+    activeQuranAudioUrl = "";
     audio.removeAttribute("src");
+    audio.load();
     showStatus("قاری تغییر کرد؛ برای پخش دوباره دکمه پخش را بزن.");
   });
 }
