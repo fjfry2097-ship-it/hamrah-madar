@@ -375,7 +375,11 @@ document.addEventListener("hamrah:sectionchange", () => {
 
 // متن دعاها به فرازهای خوانا تقسیم می‌شود تا ترجمه بلافاصله زیر همان فراز بیاید.
 function duaPassages(value) {
-  return String(value || "").split(/\n\s*\n|\n/).map(part => part.trim()).filter(Boolean);
+  // داده‌ها ممکن است آرایه فرازها یا رشته چندخطی باشند.
+  const parts = Array.isArray(value)
+    ? value
+    : String(value || "").split(/\n\s*\n|\n/);
+  return parts.map(part => String(part || "").trim()).filter(Boolean);
 }
 
 function renderDuaPassages(arabicText, translationText, language, afterText = "", translationUnavailable = false) {
@@ -532,9 +536,9 @@ copyDuaText.addEventListener("click", async () => {
   if (!item) return;
   const text = `${window.translateAppText?.(item.title, document.documentElement.lang) || item.title}
 ${window.translateAppText?.(item.complete ? "متن کامل دعا" : "گزیده آغازین دعا یا زیارت؛ نه متن کامل", document.documentElement.lang) || (item.complete ? "متن کامل دعا" : "گزیده آغازین دعا یا زیارت؛ نه متن کامل")}
-${item.arabic}
+${duaPassages(item.arabic).join("\n\n")}
 
-${document.documentElement.lang === "en" ? (item.translationEn || "English translation not yet available.") : item.translation}${(document.documentElement.lang === "en" ? item.afterTextEn : item.afterText) ? `\n\n${document.documentElement.lang === "en" ? item.afterTextEn : item.afterText}` : ""}`;
+${duaPassages(document.documentElement.lang === "en" ? (item.translationEn || "English translation not yet available.") : item.translation).join("\n\n")}${(document.documentElement.lang === "en" ? item.afterTextEn : item.afterText) ? `\n\n${document.documentElement.lang === "en" ? item.afterTextEn : item.afterText}` : ""}`;
   try {
     if (navigator.clipboard?.writeText) {
       await navigator.clipboard.writeText(text);
