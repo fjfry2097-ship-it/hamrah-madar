@@ -717,8 +717,8 @@ function renderDuaSyncControls() {
   duaSyncStart.disabled = !item?.audio;
   if (duaSyncRecording) {
     duaSyncStatus.textContent = duaSyncLanguage(
-      "در حال تنظیم: هر فراز را دقیقاً هنگام شروع شنیدنش لمس کن. ثبت‌شده: " + cues.length + " از " + count,
-      "Timing in progress: tap each passage exactly when you hear it begin. Recorded: " + cues.length + " of " + count
+      "در حال تنظیم: فراز اول از ابتدا ثبت شده؛ از فراز دوم، هر کارت را هنگام شروع همان فراز لمس کن. ثبت‌شده: " + cues.length + " از " + count,
+      "Timing in progress: the first passage is timed from the start; from the second passage onward, tap each card as it begins. Recorded: " + cues.length + " of " + count
     );
   } else if (cues.length) {
     duaSyncStatus.textContent = complete
@@ -729,8 +729,8 @@ function renderDuaSyncControls() {
       );
   } else {
     duaSyncStatus.textContent = duaSyncLanguage(
-      "برای همگام‌سازی دقیق، صوت را از ابتدا پخش کن و هر فراز را هم‌زمان با شروع شنیدنش لمس کن؛ زمان‌ها فقط روی همین دستگاه ذخیره می‌شوند.",
-      "For accurate timing, start the audio from the beginning and tap each passage as it begins. Timings are saved only on this device."
+      "برای همگام‌سازی دقیق، صوت را از ابتدا پخش کن؛ فراز اول خودکار از زمان صفر ثبت می‌شود و از فراز دوم به بعد، کارت هر فراز را هنگام شروع شنیدنش لمس کن. زمان‌ها فقط روی همین دستگاه ذخیره می‌شوند.",
+      "For accurate timing, start the audio from the beginning. The first passage is timed at zero; from the second passage onward, tap each card as it begins. Timings are saved only on this device."
     );
   }
 }
@@ -768,6 +768,7 @@ function clearDuaPassageActive() {
 function recordDuaSyncCue(index) {
   if (!duaSyncRecording || !Number.isFinite(duaAudio.currentTime)) return;
   const time = Math.max(0, duaAudio.currentTime);
+  if (index === 0 && duaSyncDraft.some(cue => cue.index === 0)) return;
   if (index > 0 && time <= 0) {
     duaSyncStatus.textContent = duaSyncLanguage("ابتدا پخش صوت را آغاز کن؛ سپس هر فراز را هنگام شروع لمس کن.", "Start the audio first, then tap each passage as it begins.");
     return;
@@ -841,8 +842,8 @@ duaSyncStart.addEventListener("click", async () => {
     await duaAudio.play();
   } catch (_) {
     duaSyncStatus.textContent = duaSyncLanguage(
-      "تنظیم آماده است؛ پخش صوت را با دکمه پخش آغاز کن و هنگام شروع هر فراز، کارت همان فراز را لمس کن.",
-      "Timing is ready. Start playback with the audio control, then tap each passage card as it begins."
+      "تنظیم آماده است؛ فراز اول از زمان صفر ثبت شده است. پخش صوت را آغاز کن و از فراز دوم به بعد، کارت هر فراز را هنگام شروع لمس کن.",
+      "Timing is ready. The first passage is recorded at zero. Start playback, then tap each following passage card as it begins."
     );
   }
 });
@@ -994,7 +995,7 @@ function showDua({ preserveAudio = false } = {}) {
   duaSafeSet(duaStorageKey, duaSelect.value);
   const activeLanguage = document.documentElement.lang === "en" ? "en" : "fa";
   duaTitle.textContent = translateDuaUi(item.title);
-  duaSyncNote.textContent = duaSyncLanguage("برای تنظیم زمان‌بندی، یک‌بار صوت را از ابتدا پخش کن و هر فراز را هنگام شروع شنیدنش لمس کن.", "To set timing, play the audio from the beginning and tap each passage as it begins.");
+  duaSyncNote.textContent = duaSyncLanguage("برای تنظیم زمان‌بندی، صوت را از ابتدا پخش کن؛ فراز اول خودکار از زمان صفر ثبت می‌شود و از فراز دوم به بعد، کارت هر فراز را هنگام شروع شنیدنش لمس کن.", "To set timing, start the audio from the beginning. The first passage is timed at zero; from the second passage onward, tap each card as it begins.");
   duaExcerptLabel.textContent = translateDuaUi(item.complete ? "متن ثبت‌شده در کتابخانه" : "گزیده آغازین؛ ادامه متن هنوز در کتابخانه ثبت نشده است");
 
   const sameAudioSource = Boolean(item.audio) && duaAudio.getAttribute("src") === item.audio;
@@ -1018,10 +1019,10 @@ function showDua({ preserveAudio = false } = {}) {
     retryDuaAudio.hidden = true;
   }
 
-  const translationUnavailable = !String(activeTranslation || "").trim();
   const activeTranslation = activeLanguage === "en"
     ? (item.translationEn || "")
     : item.translation;
+  const translationUnavailable = !String(activeTranslation || "").trim();
   const afterText = activeLanguage === "en"
     ? (item.afterTextEn || window.translateAppText?.(item.afterText, "en") || "")
     : (item.afterText || "");
