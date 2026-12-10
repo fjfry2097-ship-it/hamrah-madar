@@ -567,6 +567,12 @@ section.innerHTML = `
     هر وقت دلت خواست، می‌توانی به قرائت گوش بسپاری.
   </p>
   <p id="duaSyncNote" class="muted" role="note"></p>
+  <div id="duaSyncControls" class="dua-sync-controls" role="group" aria-label="تنظیم همگام‌سازی متن و صوت">
+    <button id="duaSyncStart" type="button">شروع تنظیم از ابتدای صوت</button>
+    <button id="duaSyncSave" type="button" hidden>ذخیره زمان‌بندی</button>
+    <button id="duaSyncReset" type="button" hidden>حذف زمان‌بندی</button>
+  </div>
+  <p id="duaSyncStatus" class="muted" role="status" aria-live="polite"></p>
 
   <div class="dua-font-controls" role="group" aria-label="اندازه نوشته">
     <span id="duaFontLabel">اندازه نوشته</span>
@@ -657,11 +663,178 @@ Array.from(duaSelect.options).forEach(option => {
 });
 const duaStatus = document.getElementById("duaStatus");
 const duaSyncNote = document.getElementById("duaSyncNote");
+const duaSyncStart = document.getElementById("duaSyncStart");
+const duaSyncSave = document.getElementById("duaSyncSave");
+const duaSyncReset = document.getElementById("duaSyncReset");
+const duaSyncStatus = document.getElementById("duaSyncStatus");
 const retryDuaAudio = document.getElementById("retryDuaAudio");
 const copyDuaText = document.getElementById("copyDuaText");
 
 
 let duaPlaybackRequestId = 0;
+
+let duaSyncRecording = false;
+let duaSyncRecordingId = "";
+let duaSyncDraft = [];
+let duaSyncCues = [];
+
+function duaSyncStorageKey(id) {
+  return "hamrah-madar-dua-sync-v1-" + id;
+}
+
+function readDuaSync(item) {
+  if (!item) return [];
+  try {
+    const saved = JSON.parse(duaSafeGet(duaSyncStorageKey(duaSelect.value)) || "null");
+    if (!saved || saved.audio !== item.audio || saved.passageCount !== duaPassages(item.arabic).length || !Array.isArray(saved.cues)) return [];
+    return saved.cues
+      .filter(cue => Number.isInteger(cue.index) && cue.index >= 0 &&
+        cue.index < saved.passageCount && Number.isFinite(cue.time) && cue.time >= 0)
+      .sort((a, b) => a.time - b.time);
+  } catch (_) {
+    return [];
+  }
+}
+
+function duaSyncLanguage(fa, en) {
+  return document.documentElement.lang === "en" ? en : fa;
+}
+
+function renderDuaSyncControls() {
+  const item = duaItems[duaSelect.value];
+  const count = item ? duaPassages(item.arabic).length : 0;
+  const cues = duaSyncRecording ? duaSyncDraft : duaSyncCues;
+  const complete = count > 0 && cues.length === count &&
+    cues.every((cue, index) => cue.index === index);
+  duaSyncStart.textContent = duaSyncLanguage("شروع تنظیم از ابتدای صوت", "Start timing from audio beginning");
+  duaSyncSave.textContent = duaSyncLanguage("ذخیره زمان‌بندی", "Save timing");
+  duaSyncReset.textContent = duaSyncLanguage("حذف زمان‌بندی", "Clear timing");
+  duaSyncStart.hidden = duaSyncRecording;
+  duaSyncSave.hidden = !duaSyncRecording;
+  duaSyncReset.hidden = duaSyncRecording || !duaSyncCues.length;
+  duaSyncStart.disabled = !item?.audio;
+  if (duaSyncRecording) {
+    duaSyncStatus.textContent = duaSyncLanguage(
+      "در حال تنظیم: هر فراز را دقیقاً هنگام شروع شنیدنش لمس کن. ثبت‌شده: " + cues.length + " از " + count,
+      "Timing in progress: tap each passage exactly when you hear it begin. Recorded: " + cues.length + " of " + count
+    );
+  } else if (cues.length) {
+    duaSyncStatus.textContent = complete
+      ? duaSyncLanguage("زمان‌بندی همه فرازها روی همین دستگاه ذخیره شده است.", "Timing for all passages is saved on this device.")
+      : duaSyncLanguage(
+        "زمان‌بندی بخشی از فرازها ذخیره شده (" + cues.length + " از " + count + "). فقط بازه‌های دارای دو فراز پیاپی به‌طور خودکار برجسته می‌شوند.",
+        "Partial timing saved (" + cues.length + " of " + count + "). Automatic highlighting works only across consecutive timed passages."
+      );
+  } else {
+    duaSyncStatus.textContent = duaSyncLanguage(
+      "برای همگام‌سازی دقیق، صوت را از ابتدا پخش کن و هر فراز را هم‌زمان با شروع شنیدنش لمس کن؛ زمان‌ها فقط روی همین دستگاه ذخیره می‌شوند.",
+      "For accurate timing, start the audio from the beginning and tap each passage as it begins. Timings are saved only on this device."
+    );
+  }
+}
+
+function setDuaPassageActive(index) {
+  const cards = duaArabic.querySelectorAll(".dua-passage");
+  cards.forEach((card, cardIndex) => {
+    const active = cardIndex === index;
+    card.classList.toggle("dua-passage-selected", active);
+    card.setAttribute("aria-pressed", String(active));
+  });
+}
+
+function recordDuaSyncCue(index) {
+  if (!duaSyncRecording || !Number.isFinite(duaAudio.currentTime)) return;
+  const time = Math.max(0, duaAudio.currentTime);
+  duaSyncDraft = duaSyncDraft.filter(cue => cue.index !== index && Math.abs(cue.time - time) > 0.2);
+  duaSyncDraft.push({ index, time: Number(time.toFixed(2)) });
+  duaSyncDraft.sort((a, b) => a.time - b.time);
+  renderDuaSyncControls();
+}
+
+function activeTimedPassage(time) {
+  const item = duaItems[duaSelect.value];
+  const count = item ? duaPassages(item.arabic).length : 0;
+  const cues = duaSyncRecording ? duaSyncDraft : duaSyncCues;
+  for (let i = 0; i < cues.length; i++) {
+    const cue = cues[i];
+    const next = cues[i + 1];
+    if (time < cue.time) continue;
+    if (next && next.index === cue.index + 1 && time < next.time) return cue.index;
+    if (!next && !duaSyncRecording && cues.length === count && cue.index === count - 1) return cue.index;
+  }
+  return -1;
+}
+
+function saveDuaSync(silent = false) {
+  const selectedId = duaSyncRecordingId || duaSelect.value;
+  const item = duaItems[selectedId];
+  if (!item) return false;
+  const count = duaPassages(item.arabic).length;
+  const cues = [...duaSyncDraft].sort((a, b) => a.time - b.time);
+  if (!cues.length) {
+    if (!silent) duaSyncStatus.textContent = duaSyncLanguage("هنوز زمانی ثبت نشده است.", "No timings have been recorded yet.");
+    return false;
+  }
+  const payload = {
+    audio: item.audio,
+    passageCount: count,
+    duration: Number.isFinite(duaAudio.duration) ? duaAudio.duration : null,
+    cues
+  };
+  if (!duaSafeSet(duaSyncStorageKey(selectedId), JSON.stringify(payload))) {
+    if (!silent) duaSyncStatus.textContent = duaSyncLanguage("ذخیره‌سازی در این دستگاه در دسترس نیست.", "Local storage is unavailable on this device.");
+    return false;
+  }
+  if (selectedId === duaSelect.value) duaSyncCues = cues;
+  duaSyncRecording = false;
+  duaSyncRecordingId = "";
+  duaSyncDraft = [];
+  renderDuaSyncControls();
+  if (!silent) duaSyncStatus.textContent = duaSyncLanguage(
+    "زمان‌های ثبت‌شده ذخیره شد. تعداد فرازهای ثبت‌شده: " + cues.length + " از " + count,
+    "Recorded timings saved. Passages timed: " + cues.length + " of " + count
+  );
+  return true;
+}
+
+duaSyncStart.addEventListener("click", async () => {
+  const item = duaItems[duaSelect.value];
+  if (!item?.audio) return;
+  duaSyncRecording = true;
+  duaSyncRecordingId = duaSelect.value;
+  duaSyncDraft = [{ index: 0, time: 0 }];
+  duaSyncCues = [];
+  setDuaPassageActive(0);
+  try { duaAudio.currentTime = 0; } catch (_) {}
+  renderDuaSyncControls();
+  try {
+    await duaAudio.play();
+  } catch (_) {
+    duaSyncStatus.textContent = duaSyncLanguage(
+      "تنظیم آماده است؛ پخش صوت را با دکمه پخش آغاز کن و هنگام شروع هر فراز، کارت همان فراز را لمس کن.",
+      "Timing is ready. Start playback with the audio control, then tap each passage card as it begins."
+    );
+  }
+});
+
+duaSyncSave.addEventListener("click", () => {
+  saveDuaSync(false);
+});
+
+duaSyncReset.addEventListener("click", () => {
+  duaSafeSet(duaSyncStorageKey(duaSelect.value), "");
+  duaSyncCues = [];
+  duaSyncDraft = [];
+  duaSyncRecording = false;
+  duaSyncRecordingId = "";
+  renderDuaSyncControls();
+  duaSyncStatus.textContent = duaSyncLanguage("زمان‌بندی این دعا از حافظه همین دستگاه پاک شد.", "Timing for this prayer was cleared from this device.");
+});
+
+duaAudio.addEventListener("timeupdate", () => {
+  const index = activeTimedPassage(duaAudio.currentTime);
+  if (index >= 0) setDuaPassageActive(index);
+});
 
 // با جابه‌جایی میان بخش‌های برنامه، پخش دعا متوقف می‌شود تا صوت ناخواسته در پس‌زمینه ادامه پیدا نکند.
 
@@ -696,19 +869,16 @@ function renderDuaPassages(arabicText, translationText, language, afterText = ""
     card.setAttribute("role", "button");
     card.setAttribute("aria-label", language === "en" ? "Select this passage" : "برجسته کردن این بند");
     card.setAttribute("aria-pressed", "false");
-    const selectPassage = () => {
-      duaArabic.querySelectorAll(".dua-passage-selected").forEach(selected => {
-        selected.classList.remove("dua-passage-selected");
-        selected.setAttribute("aria-pressed", "false");
-      });
-      card.classList.add("dua-passage-selected");
-      card.setAttribute("aria-pressed", "true");
+    card.dataset.passageIndex = String(i);
+    const selectPassage = (recordCue = false) => {
+      setDuaPassageActive(i);
+      if (recordCue) recordDuaSyncCue(i);
     };
-    card.addEventListener("click", selectPassage);
+    card.addEventListener("click", () => selectPassage(true));
     card.addEventListener("keydown", event => {
       if (event.key === "Enter" || event.key === " ") {
         event.preventDefault();
-        selectPassage();
+        selectPassage(true);
       }
     });
     // با بازشدن دعا، فراز نخست از ابتدا مشخص است؛ کاربر می‌تواند
@@ -784,6 +954,7 @@ function renderDuaPassages(arabicText, translationText, language, afterText = ""
 }
 
 function showDua({ preserveAudio = false } = {}) {
+  if (!preserveAudio && duaSyncRecording) saveDuaSync(true);
   // انتخاب دعای تازه تلاش‌های پخش قبلی را بی‌اعتبار می‌کند؛ تغییر زبان نباید پخش را قطع کند.
   if (!preserveAudio) duaPlaybackRequestId++;
   const item = duaItems[duaSelect.value];
@@ -791,7 +962,7 @@ function showDua({ preserveAudio = false } = {}) {
   duaSafeSet(duaStorageKey, duaSelect.value);
   const activeLanguage = document.documentElement.lang === "en" ? "en" : "fa";
   duaTitle.textContent = translateDuaUi(item.title);
-  duaSyncNote.textContent = translateDuaUi("برای برجسته‌کردن هر فراز، آن را لمس کن؛ هماهنگی خودکار متن با زمان قرائت هنوز فعال نیست.");
+  duaSyncNote.textContent = duaSyncLanguage("برای تنظیم زمان‌بندی، یک‌بار صوت را از ابتدا پخش کن و هر فراز را هنگام شروع شنیدنش لمس کن.", "To set timing, play the audio from the beginning and tap each passage as it begins.");
   duaExcerptLabel.textContent = translateDuaUi(item.complete ? "متن ثبت‌شده در کتابخانه" : "گزیده آغازین؛ ادامه متن هنوز در کتابخانه ثبت نشده است");
 
   const sameAudioSource = Boolean(item.audio) && duaAudio.getAttribute("src") === item.audio;
@@ -823,6 +994,8 @@ function showDua({ preserveAudio = false } = {}) {
     ? (item.afterTextEn || window.translateAppText?.(item.afterText, "en") || "")
     : (item.afterText || "");
   renderDuaPassages(item.arabic, activeTranslation, activeLanguage, afterText, translationUnavailable, item.finalPassageLabel || "", item.finalPassageLabelEn || "");
+  duaSyncCues = readDuaSync(item);
+  renderDuaSyncControls();
   duaSource.href = item.source;
   if (item.audio && preserveAudio && sameAudioSource) {
     if (!duaAudio.paused) {
@@ -849,6 +1022,7 @@ duaSelect.addEventListener("change", showDua);
 document.addEventListener("languagechange", () => {
   showDua({ preserveAudio: true });
   updateDuaFontControls();
+  renderDuaSyncControls();
 });
 
 copyDuaText.addEventListener("click", async () => {
