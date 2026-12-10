@@ -329,6 +329,7 @@ if (countPrayerArrayItems(kumaylEntry, "arabic") !== countPrayerArrayItems(kumay
 }
 
 const jamiakabiraEntry = duaBlock.match(/^  jamiakabira: {([\\s\\S]*?)^  },?/m)?.[1] || "";
+console.log("Jami’a regression debug:", { entryLength: jamiakabiraEntry.length, complete: jamiakabiraEntry.includes("complete: true"), arabic: countPrayerArrayItems(jamiakabiraEntry, "arabic"), persian: countPrayerArrayItems(jamiakabiraEntry, "translation"), english: countPrayerArrayItems(jamiakabiraEntry, "translationEn") });
 if (!jamiakabiraEntry.includes("complete: true") ||
     countPrayerArrayItems(jamiakabiraEntry, "arabic") !== 21 ||
     countPrayerArrayItems(jamiakabiraEntry, "translation") !== 21 ||
