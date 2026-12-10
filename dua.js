@@ -746,7 +746,11 @@ function setDuaPassageActive(index) {
 function recordDuaSyncCue(index) {
   if (!duaSyncRecording || !Number.isFinite(duaAudio.currentTime)) return;
   const time = Math.max(0, duaAudio.currentTime);
-  duaSyncDraft = duaSyncDraft.filter(cue => cue.index !== index && Math.abs(cue.time - time) > 0.2);
+  if (index > 0 && time <= 0) {
+    duaSyncStatus.textContent = duaSyncLanguage("ابتدا پخش صوت را آغاز کن؛ سپس هر فراز را هنگام شروع لمس کن.", "Start the audio first, then tap each passage as it begins.");
+    return;
+  }
+  duaSyncDraft = duaSyncDraft.filter(cue => cue.index !== index);
   duaSyncDraft.push({ index, time: Number(time.toFixed(2)) });
   duaSyncDraft.sort((a, b) => a.time - b.time);
   renderDuaSyncControls();
