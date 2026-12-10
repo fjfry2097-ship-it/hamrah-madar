@@ -275,7 +275,7 @@ const duaBlock = duaStart >= 0 && duaEnd >= 0 ? dua.slice(duaStart, duaEnd) : ""
 const duaIds = [...duaBlock.matchAll(/^  ([a-zA-Z0-9_]+): \{/gm)].map(match => match[1]);
 const optionIds = [...dua.matchAll(/<option value="([^"]+)"/g)].map(match => match[1]);
 if (!duaIds.length || !unique(duaIds)) fail("Prayer data keys are missing or duplicated");
-if (duaIds.length !== 14) fail("The approved prayer and ziyarat library must contain fourteen entries");
+if (duaIds.length !== 15) fail("The approved prayer and ziyarat library must contain fifteen entries");
 if (/جوشن|Jawshan|Joshan/i.test(duaBlock)) fail("Jawshan Kabir must not be included in the prayer library");
 if (!unique(optionIds)) fail("Prayer selector contains duplicate options");
 const unmatchedOptions = optionIds.filter(id => !duaIds.includes(id));
@@ -379,7 +379,7 @@ if (!dua.includes('card.classList.add("dua-passage-selected")') ||
 
 if (!dua.includes('afterText: "پس از پایان دعا، حاجت خود را از خداوند درخواست کن."') ||
     !dua.includes('afterTextEn: "After completing the supplication, ask God for what you need."') ||
-    !dua.includes("renderDuaPassages(item.arabic, activeTranslation, activeLanguage, afterText, translationUnavailable)")) {
+    !dua.includes("renderDuaPassages(item.arabic, activeTranslation, activeLanguage, afterText, translationUnavailable")) {
   fail("Tawassul closing instruction must remain separate so all 14 Arabic passages align with their translations");
 }
 
@@ -464,8 +464,8 @@ const duaCategoryIds = [...duaCategory.matchAll(/id:\s*"([a-zA-Z0-9_]+)"/g)].map
 const ziyaratCategoryIds = [...ziyaratCategory.matchAll(/id:\s*"([a-zA-Z0-9_]+)"/g)].map(match => match[1]);
 const missingCatalogData = catalogIds.filter(id => !duaIds.includes(id));
 if (!unique(catalogIds)) fail("Prayer/ziyarat catalog contains duplicate entries");
-if (catalogIds.length !== 14 || duaCategoryIds.length !== 9 || ziyaratCategoryIds.length !== 5) {
-  fail("Prayer/ziyarat catalog must contain 9 duas and 5 ziyarat entries");
+if (catalogIds.length !== 15 || duaCategoryIds.length !== 10 || ziyaratCategoryIds.length !== 5) {
+  fail("Prayer/ziyarat catalog must contain 10 duas and 5 ziyarat entries");
 }
 if (!catalogIds.length || missingCatalogData.length) {
   fail("Prayer/ziyarat catalog entries are missing matching data: " + missingCatalogData.join(", "));
@@ -538,7 +538,7 @@ if (!process.exitCode) {
   console.log("- HTML IDs and app.js selectors");
   console.log("- Core script loading order");
   console.log("- All 114 Quran surahs");
-  console.log("- All 13 prayer/ziyarat catalog entries and source/audio URL formats");
+  console.log("- All 15 prayer/ziyarat catalog entries and source/audio URL formats");
   console.log("- Mother diary autosave, restoration, and cleanup");
   console.log("- Unique translation keys");
   console.log("- Service worker asset files");
