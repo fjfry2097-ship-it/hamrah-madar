@@ -76,8 +76,9 @@ const translationAvailabilityPosition = dua.indexOf("const translationUnavailabl
 if (activeTranslationPosition < 0 || translationAvailabilityPosition < activeTranslationPosition) {
   fail("The selected prayer translation must be initialized before its availability is checked");
 }
-if (!dua.includes('if (index === 0 && duaSyncDraft.some(cue => cue.index === 0)) return;')) {
-  fail("The first prayer passage must remain anchored at audio time zero during calibration");
+if (!dua.includes("duaSyncDraft = [{ index: 0, time: 0 }];") ||
+    !dua.includes("const expectedIndex = previousCue ? previousCue.index + 1 : 0")) {
+  fail("The first prayer passage must remain anchored at audio time zero and later passages must be recorded sequentially");
 }
 if (!dua.includes('id="duaSyncStart"') ||
     !dua.includes('id="duaSyncSave"') ||
