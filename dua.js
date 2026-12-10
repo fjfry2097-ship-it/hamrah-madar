@@ -707,6 +707,7 @@ function renderDuaSyncControls() {
   const complete = count > 0 && cues.length === count &&
     cues.every((cue, index) => cue.index === index);
   duaSyncStart.textContent = duaSyncLanguage("شروع تنظیم از ابتدای صوت", "Start timing from audio beginning");
+  document.getElementById("duaSyncControls").setAttribute("aria-label", duaSyncLanguage("تنظیم همگام‌سازی متن و صوت", "Text and audio synchronization settings"));
   duaSyncSave.textContent = duaSyncLanguage("ذخیره زمان‌بندی", "Save timing");
   duaSyncReset.textContent = duaSyncLanguage("حذف زمان‌بندی", "Clear timing");
   duaSyncStart.hidden = duaSyncRecording;
@@ -996,6 +997,8 @@ function showDua({ preserveAudio = false } = {}) {
   renderDuaPassages(item.arabic, activeTranslation, activeLanguage, afterText, translationUnavailable, item.finalPassageLabel || "", item.finalPassageLabelEn || "");
   duaSyncCues = readDuaSync(item);
   renderDuaSyncControls();
+  const timedIndex = activeTimedPassage(duaAudio.currentTime);
+  if (timedIndex >= 0) setDuaPassageActive(timedIndex);
   duaSource.href = item.source;
   if (item.audio && preserveAudio && sameAudioSource) {
     if (!duaAudio.paused) {
@@ -1136,12 +1139,14 @@ duaAudio.addEventListener("pause", () => {
 });
 
 duaAudio.addEventListener("ended", () => {
+  if (duaSyncRecording) saveDuaSync(true);
   if (isCurrentDuaAudio()) duaStatus.textContent = translateDuaUi("امیدواریم این لحظه، آرامش‌بخش دلت بوده باشد.");
 });
 
 // با رفتن برنامه به پس‌زمینه، قرائت دعا متوقف می‌شود.
 document.addEventListener("visibilitychange", () => {
   if (document.hidden) {
+    if (duaSyncRecording) saveDuaSync(true);
     duaPlaybackRequestId++;
     if (!duaAudio.paused) duaAudio.pause();
   }
@@ -1149,12 +1154,14 @@ document.addEventListener("visibilitychange", () => {
 
 // جابه‌جایی به بخش دیگر برنامه، پخش دعا را متوقف می‌کند.
 document.addEventListener("hamrah:sectionchange", () => {
+  if (duaSyncRecording) saveDuaSync(true);
   duaPlaybackRequestId++;
   if (!duaAudio.paused) duaAudio.pause();
 });
 
 // توقف پخش دعا هنگام ترک صفحه، حتی اگر visibilitychange اجرا نشود.
 window.addEventListener("pagehide", () => {
+  if (duaSyncRecording) saveDuaSync(true);
   duaPlaybackRequestId++;
   if (!duaAudio.paused) duaAudio.pause();
 });
