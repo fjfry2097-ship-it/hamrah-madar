@@ -674,8 +674,10 @@ async function playCurrentAyah() {
     return;
   }
 
+  // کیفیت پیش‌فرض ارائه‌دهنده برای قرائت سدیس ۱۹۲ و برای سه قاری دیگر ۱۲۸ کیلوبیت است.
+  const bitrate = reciter === "ar.sudais" ? 192 : 128;
   const audioUrl =
-    `https://cdn.islamic.network/quran/audio/128/${reciter}/${ayah.number}.mp3`;
+    `https://cdn.islamic.network/quran/audio/${bitrate}/${reciter}/${ayah.number}.mp3`;
   const requestId = ++playbackRequestId;
   if (retrySurah) retrySurah.hidden = true;
 
