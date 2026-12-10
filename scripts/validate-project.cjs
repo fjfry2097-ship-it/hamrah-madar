@@ -71,6 +71,16 @@ if (!library.includes('section.querySelectorAll(".library-generated-back")') ||
     !library.includes('id="clearHeartNote"')) {
   fail("Adding a navigation back button must not remove the clear-note action");
 }
+if (!dua.includes('id="duaSyncStart"') ||
+    !dua.includes('id="duaSyncSave"') ||
+    !dua.includes('id="duaSyncReset"') ||
+    !dua.includes("function activeTimedPassage(time)") ||
+    !dua.includes("function recordDuaSyncCue(index)") ||
+    !dua.includes('duaAudio.addEventListener("timeupdate"') ||
+    !dua.includes("hamrah-madar-dua-sync-v1-") ||
+    !mobileCss.includes(".dua-sync-controls")) {
+  fail("Dua audio-to-text timing controls, local persistence, or automatic passage highlighting are missing");
+}
 if (!dua.includes("function isCurrentDuaAudio()") ||
     !dua.includes("duaAudio.currentSrc === new URL(item.audio, document.baseURI).href") ||
     !dua.includes('error?.name === "AbortError"')) {
