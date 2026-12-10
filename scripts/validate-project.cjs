@@ -329,7 +329,7 @@ if (countPrayerArrayItems(kumaylEntry, "arabic") !== countPrayerArrayItems(kumay
 }
 
 const jamiakabiraEntry = duaBlock.match(/^  jamiakabira: {([\\s\\S]*?)^  },?/m)?.[1] || "";
-if (!/^\\s{4}complete:\\s*true/m.test(jamiakabiraEntry) ||
+if (!/^\s{4}complete:\s*true/m.test(jamiakabiraEntry) ||
     countPrayerArrayItems(jamiakabiraEntry, "arabic") !== 21 ||
     countPrayerArrayItems(jamiakabiraEntry, "translation") !== 21 ||
     countPrayerArrayItems(jamiakabiraEntry, "translationEn") !== 21) {
