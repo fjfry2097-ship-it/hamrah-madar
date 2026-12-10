@@ -916,9 +916,8 @@ function isCurrentDuaAudio() {
   // currentSrc ممکن است تا شروع واقعی دریافت خالی بماند؛
   // src مقدار منبعی است که همین حالا برای دعای انتخاب‌شده تعیین شده است.
   try {
-    const expectedSource = new URL(item.audio, document.baseURI).href;
-    return duaAudio.currentSrc === expectedSource ||
-      (!duaAudio.currentSrc && duaAudio.src === expectedSource);
+    return duaAudio.currentSrc === new URL(item.audio, document.baseURI).href ||
+      (!duaAudio.currentSrc && duaAudio.src === new URL(item.audio, document.baseURI).href);
   } catch (_) {
     return duaAudio.getAttribute("src") === item.audio;
   }
