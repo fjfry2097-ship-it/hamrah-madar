@@ -755,6 +755,16 @@ function setDuaPassageActive(index, autoScroll = false) {
   }
 }
 
+function clearDuaPassageActive() {
+  const cards = duaArabic.querySelectorAll(".dua-passage");
+  cards.forEach(card => {
+    card.classList.remove("dua-passage-selected");
+    card.setAttribute("aria-pressed", "false");
+    card.removeAttribute("aria-current");
+  });
+  activeDuaPassageIndex = -1;
+}
+
 function recordDuaSyncCue(index) {
   if (!duaSyncRecording || !Number.isFinite(duaAudio.currentTime)) return;
   const time = Math.max(0, duaAudio.currentTime);
@@ -807,6 +817,9 @@ function saveDuaSync(silent = false) {
   duaSyncRecordingId = "";
   duaSyncDraft = [];
   renderDuaSyncControls();
+  const currentTimedIndex = activeTimedPassage(duaAudio.currentTime);
+  if (currentTimedIndex >= 0) setDuaPassageActive(currentTimedIndex, true);
+  else if (duaSyncCues.length) clearDuaPassageActive();
   if (!silent) duaSyncStatus.textContent = duaSyncLanguage(
     "زمان‌های ثبت‌شده ذخیره شد. تعداد فرازهای ثبت‌شده: " + cues.length + " از " + count,
     "Recorded timings saved. Passages timed: " + cues.length + " of " + count
@@ -851,6 +864,7 @@ duaSyncReset.addEventListener("click", () => {
 duaAudio.addEventListener("timeupdate", () => {
   const index = activeTimedPassage(duaAudio.currentTime);
   if (index >= 0) setDuaPassageActive(index, true);
+  else if (!duaSyncRecording && duaSyncCues.length) clearDuaPassageActive();
 });
 
 // با جابه‌جایی میان بخش‌های برنامه، پخش دعا متوقف می‌شود تا صوت ناخواسته در پس‌زمینه ادامه پیدا نکند.
