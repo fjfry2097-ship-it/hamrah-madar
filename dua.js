@@ -162,7 +162,7 @@ const duaItems = {
   },
   ashura: {
     title: "زیارت عاشورا",
-    complete: false,
+    complete: true,
     finalPassageLabel: "سجده زیارت",
     audio: "https://eheyat.com/wp-content/uploads/2023/07/Ali-Fani-Ziyarate-Ashura-320.mp3",
     arabic: [
