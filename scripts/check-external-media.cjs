@@ -2,6 +2,7 @@
 
 const fs = require("node:fs");
 const duaSource = fs.readFileSync("dua.js", "utf8");
+const htmlSource = fs.readFileSync("index.html", "utf8");
 const blocks = [...duaSource.matchAll(/^  ([A-Za-z0-9_]+): \{([\s\S]*?)^  \},?$/gm)];
 
 const sources = [];
@@ -14,7 +15,14 @@ for (const [, id, body] of blocks) {
   if (audioUrl) audio.push({ title, url: audioUrl });
 }
 
-if (!sources.length || !audio.length) {
+const reciters = [...htmlSource.matchAll(/<option value="(ar\\.[^"]+)"/g)].map(match => match[1]);
+const quranSamples = reciters.map(reciter => ({
+  title: "نمونه قرائت قرآن — " + reciter,
+  url: "https://cdn.islamic.network/quran/audio/128/" + reciter + "/1.mp3"
+}));
+audio.push(...quranSamples);
+
+if (!sources.length || !audio.length || reciters.length !== 4) {
   throw new Error("Could not extract prayer source/audio URLs from dua.js");
 }
 
@@ -92,7 +100,7 @@ async function pool(items, kind, limit = 4) {
     "|---|---|---:|---:|---|",
     ...results.map(r => `| ${r.kind} | ${r.title.replaceAll("|", "\\|")} | ${r.valid ? "reachable" : r.blocked ? "host blocked automated probe" : "needs review"} | ${r.status ?? "—"} | ${r.type || "unknown"} |`),
     "",
-    `Checked ${sources.length} text-source links and ${audio.length} audio links. ${results.filter(r => r.valid).length} reachable, ${results.filter(r => r.blocked).length} blocked to automated probes, ${results.filter(r => !r.valid && !r.blocked).length} need review.`
+    `Checked ${sources.length} text-source links, ${audio.length - quranSamples.length} dua audio links, and ${quranSamples.length} Quran reciter samples. ${results.filter(r => r.valid).length} reachable, ${results.filter(r => r.blocked).length} blocked to automated probes, ${results.filter(r => !r.valid && !r.blocked).length} need review.`
   ];
   const report = lines.join("\n");
   console.log(report);
