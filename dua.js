@@ -962,7 +962,7 @@ function renderDuaPassages(arabicText, translationText, language, afterText = ""
     note.className = "dua-alignment-note";
     note.textContent = language === "en"
       ? "An English translation is not yet available for this passage. The original Arabic is shown without substituting Persian."
-      : "ترجمه انگلیسی این فراز هنوز آماده نیست؛ متن عربی بدون جایگزینی ترجمه فارسی نمایش داده شده است.";
+      : "ترجمه فارسی این دعا در این نسخه در دسترس نیست؛ متن عربی بدون جایگزینی ترجمه انگلیسی نمایش داده شده است.";
     duaTranslation.appendChild(note);
   }
 
@@ -1018,7 +1018,7 @@ function showDua({ preserveAudio = false } = {}) {
     retryDuaAudio.hidden = true;
   }
 
-  const translationUnavailable = activeLanguage === "en" && !item.translationEn;
+  const translationUnavailable = !String(activeTranslation || "").trim();
   const activeTranslation = activeLanguage === "en"
     ? (item.translationEn || "")
     : item.translation;
