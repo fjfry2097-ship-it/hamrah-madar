@@ -346,7 +346,7 @@ const duaItems = {
     translationEn: "O Allah, be for Your guardian, al-Hujjah ibn al-Hasan—may Your blessings be upon him and his forefathers—in this hour and every hour, a protector, guardian, leader, helper, guide and watchful eye, until You let him dwell willingly in Your earth and grant him enjoyment there for a long time.",
     afterText: "در برخی نقل‌های روایی، آغاز دعا به‌صورت «اللهم كن لوليك فلان بن فلان» آمده و در نقل کافی واژه «وعوناً» نیز پیش از «وعيناً» دیده می‌شود. متن حاضر، صورت مشهور و رایج دعاست.",
     afterTextEn: "Some transmitted versions begin with “O Allah, be for Your guardian, so-and-so son of so-and-so”; the al-Kafi version also includes “and a helper” before “and a watchful eye.” This entry preserves the widely recited wording.",
-    source: "https://eheyat.com/اَللّهُمَّ-کُنْ-لِوَلِیِّکَ-الْحُجَّةِ-بْنِ-الْحَسَن/"
+    source: "https://danoma.ir/blog/دعای-سلامتی-امام-زمان/"
   },
   sahifa7: {
     title: "دعای هفتم صحیفه سجادیه",
@@ -491,7 +491,7 @@ const duaItems = {
     finalPassageLabelEn: "Supplementary supplication after Dua Simat",
     afterText: "متن اصلی دعای سمات با «وَأَنْتَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ» پایان می‌یابد. فراز پایانیِ نمایش‌داده‌شده با برچسب «دعای پس از سمات»، دعای تکمیلیِ نقل‌شده پس از ذکر حاجت است و جزو متن اصلی نیست.",
     afterTextEn: "The main Dua Simat ends with “You have power over all things.” The final passage labeled “Supplementary supplication after Dua Simat” is an additional prayer recited after stating one's needs, not part of the main text.",
-    source: "https://hedayatcentre.org/fa/4389/al-simat-supplication/"
+    source: "https://sartitrha.ir/doa/samat"
   },
   waritha: {
     title: "زیارت وارث",
