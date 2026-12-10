@@ -15,11 +15,11 @@
 | زیارت جامعه کبیره | https://persianquran.com/dua/jamia-kabira/ | https://setare.com/files/1403/12/08/%D8%AF%D8%A7%D9%86%D9%84%D9%88%D8%AF%D8%B2%DB%8C%D8%A7%D8%B1%D8%AA%D8%AC%D8%A7%D9%85%D8%B9%D9%87%DA%A9%D8%A8%DB%8C%D8%B1%D9%87%D8%A8%D8%A7%D8%B5%D8%AF%D8%A7%DB%8C%D8%B9%D9%84%DB%8C%D9%81%D8%A7%D9%86%DB%8C.mp3 |
 | دعای عهد | https://persianquran.com/dua/ahd/ | https://ansarclip.ir/wp-content/uploads/2022/02/Doaye-Ahd.mp3 |
 | دعای فرج (الهی عظم البلاء) | https://persianquran.com/dua/faraj/ | https://30ib.ir/wp-content/uploads/2023/08/faraj-prayer-audio.mp3 |
-| دعای سلامتی امام زمان | https://eheyat.com/اَللّهُمَّ-کُنْ-لِوَلِیِّکَ-الْحُجَّةِ-بْنِ-الْحَسَن/ | https://tahlilak.com/wp-content/uploads/2021/12/%D8%AF%D8%B9%D8%A7%DB%8C-%D8%B3%D9%84%D8%A7%D9%85%D8%AA%DB%8C-%D8%A7%D9%85%D8%A7%D9%85-%D8%B2%D9%85%D8%A7%D9%86-%D9%85%D8%AC%D9%84%D9%87-%D8%A7%DB%8C%D9%86%D8%AA%D8%B1%D9%86%D8%AA%DB%8C-%D8%AA%D8%AD%D9%84%DB%8C%D9%84%DA%A9.mp3 |
+| دعای سلامتی امام زمان | https://danoma.ir/blog/دعای-سلامتی-امام-زمان/ | https://tahlilak.com/wp-content/uploads/2021/12/%D8%AF%D8%B9%D8%A7%DB%8C-%D8%B3%D9%84%D8%A7%D9%85%D8%AA%DB%8C-%D8%A7%D9%85%D8%A7%D9%85-%D8%B2%D9%85%D8%A7%D9%86-%D9%85%D8%AC%D9%84%D9%87-%D8%A7%DB%8C%D9%86%D8%AA%D8%B1%D9%86%D8%AA%DB%8C-%D8%AA%D8%AD%D9%84%DB%8C%D9%84%DA%A9.mp3 |
 | دعای هفتم صحیفه سجادیه | https://persianquran.com/dua/sahifa/7/ | https://meysammotiee.ir/files/other/doa/Doa7Sahifeh-Arabi.mp3 |
 | دعای مشلول | https://najaf.click/fa/mafatih/mf_6f3fdaaa45509c360988 | https://setare.com/files/fa/news/1399/3/12/362379_633.mp3 |
 | حدیث کسا | https://tehranloh.ir/حدیث-کساء/ | https://tehranloh.ir/wp-content/uploads/2024/03/دانلود-حدیث-کساء-استاد-فانی-فایل-صوتی.mp3 |
-| دعای سمات | https://hedayatcentre.org/fa/4389/al-simat-supplication/ | https://moukebart.com/wp-content/uploads/2025/12/2790270.mp3 |
+| دعای سمات | https://sartitrha.ir/doa/samat | https://moukebart.com/wp-content/uploads/2025/12/2790270.mp3 |
 | زیارت وارث | https://shaheedmudassir.com/fa/library/warith | https://mp3.duas.org/mohd_naqvi/waritha.mp3 |
 
 ## وضعیت پیاده‌سازی و اعتبارسنجی
@@ -342,3 +342,10 @@
 - زیارت عاشورا و جامعه کبیره تا زمان تکمیل و مقابله متن و ترجمه، به‌درستی گزیده علامت‌گذاری می‌شوند.
 - حدیث کسا در فهرست ۱۵ مدخل (۱۰ دعا و ۵ زیارت) ثبت و عنوان انگلیسی آن افزوده شد؛ دفتر منابع نیز با URLهای موجود در کد همگام شد.
 - این تغییرات کنترل‌های خودکار را هدف می‌گیرند؛ دسترسی واقعی فایل‌های صوتی و پخش روی گوشی باید پس از اجرای پایش پیوندها و آزمون دستگاه تأیید شود.
+
+
+## اصلاح پیوندهای متنی نیازمند بازبینی — ۱۰ دسامبر ۲۰۲۶
+
+- پیوند متن دعای سلامتی امام زمان از صفحه‌ای که پاسخ ۴۰۴ می‌داد به صفحه دانوما تغییر کرد؛ این صفحه متن عربی و ترجمه فارسی دعای «اللهم کن لولیک» را در کنار هم ارائه می‌کند.
+- پیوند متن دعای سمات به صفحه سرتیترها تغییر کرد؛ صفحه جدید متن عربی کامل را با ارجاع به مفاتیح‌الجنان عرضه می‌کند.
+- فایل‌های صوتی این دو مدخل تغییر نکردند؛ هر دو در پایش قبلی پاسخ ۲۰۰ با نوع audio/mpeg داده بودند.
