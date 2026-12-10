@@ -208,6 +208,7 @@ function readMonthNotes() {
       { id: "sahifa7", title: "دعای هفتم صحیفه سجادیه" },
       { id: "mashlul", title: "دعای مشلول" },
       { id: "samat", title: "دعای سمات" },
+      { id: "hadithKasa", title: "حدیث کسا" },
     ],
     ziyarat: [
       { id: "ashura", title: "زیارت عاشورا" },
