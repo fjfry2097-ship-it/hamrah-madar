@@ -677,6 +677,7 @@ let duaSyncRecording = false;
 let duaSyncRecordingId = "";
 let duaSyncDraft = [];
 let duaSyncCues = [];
+let activeDuaPassageIndex = -1;
 
 function duaSyncStorageKey(id) {
   return "hamrah-madar-dua-sync-v1-" + id;
@@ -734,13 +735,24 @@ function renderDuaSyncControls() {
   }
 }
 
-function setDuaPassageActive(index) {
+function setDuaPassageActive(index, autoScroll = false) {
   const cards = duaArabic.querySelectorAll(".dua-passage");
+  if (!Number.isInteger(index) || index < 0 || index >= cards.length) return;
+  const changed = activeDuaPassageIndex !== index;
   cards.forEach((card, cardIndex) => {
     const active = cardIndex === index;
     card.classList.toggle("dua-passage-selected", active);
     card.setAttribute("aria-pressed", String(active));
+    if (active) card.setAttribute("aria-current", "location");
+    else card.removeAttribute("aria-current");
   });
+  activeDuaPassageIndex = index;
+  if (autoScroll && changed) {
+    cards[index].scrollIntoView({
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+      block: "center"
+    });
+  }
 }
 
 function recordDuaSyncCue(index) {
@@ -838,7 +850,7 @@ duaSyncReset.addEventListener("click", () => {
 
 duaAudio.addEventListener("timeupdate", () => {
   const index = activeTimedPassage(duaAudio.currentTime);
-  if (index >= 0) setDuaPassageActive(index);
+  if (index >= 0) setDuaPassageActive(index, true);
 });
 
 // با جابه‌جایی میان بخش‌های برنامه، پخش دعا متوقف می‌شود تا صوت ناخواسته در پس‌زمینه ادامه پیدا نکند.
@@ -859,6 +871,7 @@ function renderDuaPassages(arabicText, translationText, language, afterText = ""
   duaArabic.dir = "rtl";
   duaTranslation.lang = language === "en" ? "en" : "fa";
   duaTranslation.dir = language === "en" ? "ltr" : "rtl";
+  activeDuaPassageIndex = -1;
   duaArabic.replaceChildren();
   duaTranslation.replaceChildren();
 
@@ -1002,7 +1015,7 @@ function showDua({ preserveAudio = false } = {}) {
   duaSyncCues = readDuaSync(item);
   renderDuaSyncControls();
   const timedIndex = activeTimedPassage(duaAudio.currentTime);
-  if (timedIndex >= 0) setDuaPassageActive(timedIndex);
+  if (timedIndex >= 0) setDuaPassageActive(timedIndex, true);
   duaSource.href = item.source;
   if (item.audio && preserveAudio && sameAudioSource) {
     if (!duaAudio.paused) {
