@@ -400,10 +400,12 @@ if (!dua.includes("const paired = arabicParts.length === translationParts.length
     !dua.includes("card.appendChild(translated)")) {
   fail("Prayer reader must preserve every translation paragraph and place aligned translations under Arabic passages when counts match");
 }
-if (!dua.includes('card.classList.add("dua-passage-selected")') ||
+if (!dua.includes('card.classList.toggle("dua-passage-selected", active)') ||
+    !dua.includes('card.addEventListener("click", () => selectPassage(true))') ||
     !dua.includes('card.addEventListener("keydown"') ||
+    !dua.includes('card.setAttribute("aria-current", "location")') ||
     !dua.includes('aria-pressed')) {
-  fail("Prayer passages must support accessible manual highlighting by touch and keyboard");
+  fail("Prayer passages must support accessible manual and synchronized highlighting by touch and keyboard");
 }
 
 if (!dua.includes('afterText: "پس از پایان دعا، حاجت خود را از خداوند درخواست کن."') ||
@@ -412,8 +414,11 @@ if (!dua.includes('afterText: "پس از پایان دعا، حاجت خود ر�
   fail("Tawassul closing instruction must remain separate so all 14 Arabic passages align with their translations");
 }
 
-if (dua.includes('duaAudio.addEventListener("timeupdate"')) {
-  console.warn("Audio timeupdate handler detected; verify that it uses a reviewed timestamp map before claiming passage synchronization.");
+if (dua.includes('duaAudio.addEventListener("timeupdate"') &&
+    (!dua.includes("function activeTimedPassage(time)") ||
+     !dua.includes("next.index === cue.index + 1") ||
+     !dua.includes('saved.audio !== item.audio'))) {
+  fail("Automatic prayer highlighting must use saved per-audio timestamps and never guess across missing passages");
 }
 
 const duaFontControlChecks = [
