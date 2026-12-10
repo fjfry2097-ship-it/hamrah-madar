@@ -15,7 +15,7 @@ for (const [, id, body] of blocks) {
   if (audioUrl) audio.push({ title, url: audioUrl });
 }
 
-const reciters = [...htmlSource.matchAll(/<option value="(ar\\.[^"]+)"/g)].map(match => match[1]);
+const reciters = [...htmlSource.matchAll(/<option value="(ar\.[^"]+)"/g)].map(match => match[1]);
 const quranSamples = reciters.map(reciter => ({
   title: "نمونه قرائت قرآن — " + reciter,
   url: "https://cdn.islamic.network/quran/audio/128/" + reciter + "/1.mp3"
