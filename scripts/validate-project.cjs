@@ -75,6 +75,7 @@ if (!dua.includes('id="duaSyncStart"') ||
     !dua.includes('id="duaSyncSave"') ||
     !dua.includes('id="duaSyncReset"') ||
     !dua.includes("function activeTimedPassage(time)") ||
+    !dua.includes("function clearDuaPassageActive()") ||
     !dua.includes("function recordDuaSyncCue(index)") ||
     !dua.includes("cards[index].scrollIntoView") ||
     !dua.includes('card.setAttribute("aria-current", "location")') ||
