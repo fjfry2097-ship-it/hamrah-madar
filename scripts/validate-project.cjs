@@ -71,6 +71,14 @@ if (!library.includes('section.querySelectorAll(".library-generated-back")') ||
     !library.includes('id="clearHeartNote"')) {
   fail("Adding a navigation back button must not remove the clear-note action");
 }
+const activeTranslationPosition = dua.indexOf("const activeTranslation = activeLanguage");
+const translationAvailabilityPosition = dua.indexOf("const translationUnavailable =");
+if (activeTranslationPosition < 0 || translationAvailabilityPosition < activeTranslationPosition) {
+  fail("The selected prayer translation must be initialized before its availability is checked");
+}
+if (!dua.includes('if (index === 0 && duaSyncDraft.some(cue => cue.index === 0)) return;')) {
+  fail("The first prayer passage must remain anchored at audio time zero during calibration");
+}
 if (!dua.includes('id="duaSyncStart"') ||
     !dua.includes('id="duaSyncSave"') ||
     !dua.includes('id="duaSyncReset"') ||
