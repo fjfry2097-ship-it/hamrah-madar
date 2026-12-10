@@ -928,8 +928,11 @@ if (resetDays) resetDays.addEventListener("click", () => {
   renderDays();
 });
 
-// جابه‌جایی میان بخش‌های برنامه نباید پخش قرآن را متوقف کند.
-// کنترل توقف و ادامه فقط از خود پخش‌کننده انجام می‌شود.
+// جابه‌جایی میان بخش‌های برنامه، پخش قرآن را متوقف می‌کند.
+document.addEventListener("hamrah:sectionchange", () => {
+  playbackRequestId++;
+  if (audio && !audio.paused) audio.pause();
+});
 
 // پیوندهای داخلی، تغییر بخش را به هر دو پخش‌کننده اعلام می‌کنند.
 document.addEventListener("click", event => {
@@ -954,9 +957,12 @@ renderDays();
 
 // اگر برنامه هنگام نیمه‌شب باز مانده باشد، وضعیت ثبت روز تازه شود.
 document.addEventListener("visibilitychange", () => {
-  // رفتن برنامه به پس‌زمینه نباید قرائت قرآن را متوقف کند.
-  // به‌روزرسانی وضعیت روزها هنگام بازگشت کاربر انجام می‌شود.
-  if (!document.hidden) renderDays();
+  if (document.hidden) {
+    playbackRequestId++;
+    if (audio && !audio.paused) audio.pause();
+    return;
+  }
+  renderDays();
 });
 
 // در خروج صفحه یا رفتن به صفحه‌ای دیگر، پخش قرآن حتی در صورت اجرا نشدن
