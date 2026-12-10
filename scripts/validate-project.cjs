@@ -85,6 +85,7 @@ if (!dua.includes('id="duaSyncStart"') ||
     !dua.includes("function activeTimedPassage(time)") ||
     !dua.includes("function clearDuaPassageActive()") ||
     !dua.includes("function recordDuaSyncCue(index)") ||
+    !dua.includes("if (duaSyncRecording) {\n    duaSyncDraft = [{ index: 0, time: 0 }];") ||
     !dua.includes("cards[index].scrollIntoView") ||
     !dua.includes('card.setAttribute("aria-current", "location")') ||
     !dua.includes('duaAudio.addEventListener("timeupdate"') ||
