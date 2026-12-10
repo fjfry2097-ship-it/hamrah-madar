@@ -276,7 +276,10 @@ async function loadSurah() {
   const requestId = ++loadRequestId;
   playbackRequestId++;
   loading = true;
-  if (retrySurah) retrySurah.hidden = true;
+  if (retrySurah) {
+    retrySurah.hidden = true;
+    retrySurah.textContent = document.documentElement.lang === "en" ? "Retry loading surah" : "تلاش دوباره برای دریافت سوره";
+  }
   audio.pause();
   activeQuranAudioUrl = "";
   audio.removeAttribute("src");
@@ -674,6 +677,7 @@ async function playCurrentAyah() {
   const audioUrl =
     `https://cdn.islamic.network/quran/audio/128/${reciter}/${ayah.number}.mp3`;
   const requestId = ++playbackRequestId;
+  if (retrySurah) retrySurah.hidden = true;
 
   audio.pause();
   activeQuranAudioUrl = audioUrl;
@@ -692,6 +696,10 @@ async function playCurrentAyah() {
     // رد شدن play قدیمی پس از انتخاب آیه/سوره تازه، خطای واقعی پخش نیست.
     if (requestId !== playbackRequestId || error?.name === "AbortError") return;
     console.error("Audio playback error:", error);
+    if (retrySurah) {
+      retrySurah.hidden = false;
+      retrySurah.textContent = document.documentElement.lang === "en" ? "Retry audio for this ayah" : "تلاش دوباره برای پخش این آیه";
+    }
     showStatus(
       "پخش صدا انجام نشد. اینترنت یا دسترسی به فایل صوتی را بررسی کن."
     );
@@ -789,7 +797,11 @@ audio.addEventListener("ended", () => {
 
 audio.addEventListener("error", () => {
   if (!isCurrentQuranAudio()) return;
-  showStatus("فایل صوتی دریافت نشد؛ قاری دیگری را امتحان کن.");
+  if (retrySurah) {
+    retrySurah.hidden = false;
+    retrySurah.textContent = document.documentElement.lang === "en" ? "Retry audio for this ayah" : "تلاش دوباره برای پخش این آیه";
+  }
+  showStatus("فایل صوتی دریافت نشد؛ می‌توانی دوباره تلاش کنی یا قاری دیگری را انتخاب کنی.");
 });
 
 audio.addEventListener("waiting", () => {
@@ -798,6 +810,10 @@ audio.addEventListener("waiting", () => {
 
 audio.addEventListener("playing", () => {
   if (!isCurrentQuranAudio()) return;
+  if (retrySurah) {
+    retrySurah.hidden = true;
+    retrySurah.textContent = document.documentElement.lang === "en" ? "Retry loading surah" : "تلاش دوباره برای دریافت سوره";
+  }
   const ayah = ayahs[currentIndex];
   if (ayah) showStatus(`در حال پخش آیه ${ayah.numberInSurah}...`);
 });
@@ -810,7 +826,10 @@ audio.addEventListener("pause", () => {
 
 // تلاش دوباره پس از خطای دریافت متن سوره
 if (retrySurah) {
-  retrySurah.addEventListener("click", loadSurah);
+  retrySurah.addEventListener("click", () => {
+    if (ayahs.length && activeQuranAudioUrl) playCurrentAyah();
+    else loadSurah();
+  });
 }
 
 // جست‌وجوی سوره بدون نیاز به پیمایش فهرست بلند
