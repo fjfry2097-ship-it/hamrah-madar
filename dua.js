@@ -1102,6 +1102,11 @@ retryDuaAudio.addEventListener("click", async () => {
   const item = duaItems[selectedId];
   if (!item || !item.audio) return;
   const requestId = ++duaPlaybackRequestId;
+  if (duaSyncRecording) {
+    duaSyncDraft = [{ index: 0, time: 0 }];
+    setDuaPassageActive(0);
+    renderDuaSyncControls();
+  }
   retryDuaAudio.hidden = true;
   duaStatus.textContent = translateDuaUi("دوباره در حال دریافت فایل صوتی...");
   duaAudio.pause();
