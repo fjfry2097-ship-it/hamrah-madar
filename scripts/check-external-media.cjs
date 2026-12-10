@@ -16,10 +16,13 @@ for (const [, id, body] of blocks) {
 }
 
 const reciters = [...htmlSource.matchAll(/<option value="(ar\.[^"]+)"/g)].map(match => match[1]);
-const quranSamples = reciters.map(reciter => ({
-  title: "نمونه قرائت قرآن — " + reciter,
-  url: "https://cdn.islamic.network/quran/audio/128/" + reciter + "/1.mp3"
-}));
+const quranSamples = reciters.map(reciter => {
+  const bitrate = reciter === "ar.sudais" ? 192 : 128;
+  return {
+    title: "نمونه قرائت قرآن — " + reciter + " (" + bitrate + " kbps)",
+    url: "https://cdn.islamic.network/quran/audio/" + bitrate + "/" + reciter + "/1.mp3"
+  };
+});
 audio.push(...quranSamples);
 
 if (!sources.length || !audio.length || reciters.length !== 4) {
