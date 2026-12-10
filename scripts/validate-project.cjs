@@ -328,6 +328,14 @@ if (countPrayerArrayItems(kumaylEntry, "arabic") !== countPrayerArrayItems(kumay
   fail("Dua Kumayl Arabic, Persian, and English passage counts must remain aligned");
 }
 
+const jamiakabiraEntry = duaBlock.match(/^  jamiakabira: {([\\s\\S]*?)^  },?/m)?.[1] || "";
+if (!/^\\s{4}complete:\\s*true/m.test(jamiakabiraEntry) ||
+    countPrayerArrayItems(jamiakabiraEntry, "arabic") !== 21 ||
+    countPrayerArrayItems(jamiakabiraEntry, "translation") !== 21 ||
+    countPrayerArrayItems(jamiakabiraEntry, "translationEn") !== 21) {
+  fail("Jami'a Kabira must retain its complete, aligned set of 21 Arabic, Persian, and English passages");
+}
+
 const completePrayerEntries = [...duaBlock.matchAll(/^  ([a-zA-Z0-9_]+): \{([\s\S]*?)^  \},?/gm)];
 for (const [, id, body] of completePrayerEntries) {
   if (!/^\s{4}complete:\s*true/m.test(body)) continue;
