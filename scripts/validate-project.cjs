@@ -86,6 +86,8 @@ if (!dua.includes('id="duaSyncStart"') ||
 }
 if (!app.includes('if (ayahs.length && activeQuranAudioUrl) playCurrentAyah();') ||
     !app.includes('Retry audio for this ayah') ||
+    !app.includes('const bitrate = reciter === "ar.sudais" ? 192 : 128;') ||
+    !app.includes('/quran/audio/${bitrate}/${reciter}/${ayah.number}.mp3') ||
     !app.includes('audio.addEventListener("error"')) {
   fail("Quran audio errors must expose a working retry action for the current ayah");
 }
