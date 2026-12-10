@@ -733,6 +733,10 @@ if (playButton) {
       } catch (error) {
         if (requestId !== playbackRequestId || error?.name === "AbortError") return;
         console.error("Audio resume error:", error);
+        if (retrySurah) {
+          retrySurah.hidden = false;
+          retrySurah.textContent = document.documentElement.lang === "en" ? "Retry audio for this ayah" : "تلاش دوباره برای پخش این آیه";
+        }
         showStatus("پخش صدا انجام نشد. اینترنت یا دسترسی به فایل صوتی را بررسی کن.");
       }
       return;
@@ -831,6 +835,14 @@ if (retrySurah) {
     else loadSurah();
   });
 }
+
+document.addEventListener("languagechange", () => {
+  if (!retrySurah || retrySurah.hidden) return;
+  const isAudioRetry = Boolean(ayahs.length && activeQuranAudioUrl);
+  retrySurah.textContent = document.documentElement.lang === "en"
+    ? (isAudioRetry ? "Retry audio for this ayah" : "Retry loading surah")
+    : (isAudioRetry ? "تلاش دوباره برای پخش این آیه" : "تلاش دوباره برای دریافت سوره");
+});
 
 // جست‌وجوی سوره بدون نیاز به پیمایش فهرست بلند
 if (surahSearch) surahSearch.addEventListener("input", filterSurahOptions);
