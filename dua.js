@@ -162,7 +162,7 @@ const duaItems = {
   },
   ashura: {
     title: "زیارت عاشورا",
-    complete: true,
+    complete: false,
     finalPassageLabel: "سجده زیارت",
     audio: "https://eheyat.com/wp-content/uploads/2023/07/Ali-Fani-Ziyarate-Ashura-320.mp3",
     arabic: [
@@ -240,7 +240,7 @@ const duaItems = {
   },
   jamiakabira: {
     title: "زیارت جامعه کبیره",
-    complete: true,
+    complete: false,
     audio: "https://setare.com/files/1403/12/08/%D8%AF%D8%A7%D9%86%D9%84%D9%88%D8%AF%D8%B2%DB%8C%D8%A7%D8%B1%D8%AA%D8%AC%D8%A7%D9%85%D8%B9%D9%87%DA%A9%D8%A8%DB%8C%D8%B1%D9%87%D8%A8%D8%A7%D8%B5%D8%AF%D8%A7%DB%8C%D8%B9%D9%84%DB%8C%D9%81%D8%A7%D9%86%DB%8C.mp3",
     arabic: [
       "السَّلَامُ عَلَيْكُمْ يَا أَهْلَ بَيْتِ النُّبُوَّةِ وَمَوْضِعَ الرِّسَالَةِ وَمُخْتَلَفَ الْمَلَائِكَةِ وَمَهْبِطَ الْوَحْيِ وَمَعْدِنَ الرَّحْمَةِ وَخُزَّانَ الْعِلْمِ وَمُنْتَهَى الْحِلْمِ وَأُصُولَ الْكَرَمِ وَقَادَةَ الْأُمَمِ وَأَوْلِيَاءَ النِّعَمِ وَعَنَاصِرَ الْأَبْرَارِ وَدَعَائِمَ الْأَخْيَارِ وَسَاسَةَ الْعِبَادِ وَأَرْكَانَ الْبِلَادِ وَأَبْوَابَ الْإِيمَانِ وَأُمَنَاءَ الرَّحْمَٰنِ وَسُلَالَةَ النَّبِيِّينَ وَصَفْوَةَ الْمُرْسَلِينَ وَعِتْرَةَ خِيَرَةِ رَبِّ الْعَالَمِينَ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ.",
@@ -916,7 +916,9 @@ function isCurrentDuaAudio() {
   // currentSrc ممکن است تا شروع واقعی دریافت خالی بماند؛
   // src مقدار منبعی است که همین حالا برای دعای انتخاب‌شده تعیین شده است.
   try {
-    return duaAudio.src === new URL(item.audio, document.baseURI).href;
+    const expectedSource = new URL(item.audio, document.baseURI).href;
+    return duaAudio.currentSrc === expectedSource ||
+      (!duaAudio.currentSrc && duaAudio.src === expectedSource);
   } catch (_) {
     return duaAudio.getAttribute("src") === item.audio;
   }
@@ -965,7 +967,19 @@ duaAudio.addEventListener("ended", () => {
   if (isCurrentDuaAudio()) duaStatus.textContent = translateDuaUi("امیدواریم این لحظه، آرامش‌بخش دلت بوده باشد.");
 });
 
-// با رفتن برنامه به پس‌زمینه، پخش را متوقف نکن؛ ادامه قرائت به تنظیمات مرورگر و سیستم‌عامل وابسته است.
+// با رفتن برنامه به پس‌زمینه، قرائت دعا متوقف می‌شود.
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) {
+    duaPlaybackRequestId++;
+    if (!duaAudio.paused) duaAudio.pause();
+  }
+});
+
+// جابه‌جایی به بخش دیگر برنامه، پخش دعا را متوقف می‌کند.
+document.addEventListener("hamrah:sectionchange", () => {
+  duaPlaybackRequestId++;
+  if (!duaAudio.paused) duaAudio.pause();
+});
 
 // توقف پخش دعا هنگام ترک صفحه، حتی اگر visibilitychange اجرا نشود.
 window.addEventListener("pagehide", () => {
