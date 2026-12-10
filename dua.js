@@ -688,10 +688,14 @@ function readDuaSync(item) {
   try {
     const saved = JSON.parse(duaSafeGet(duaSyncStorageKey(duaSelect.value)) || "null");
     if (!saved || saved.audio !== item.audio || saved.passageCount !== duaPassages(item.arabic).length || !Array.isArray(saved.cues)) return [];
-    return saved.cues
-      .filter(cue => Number.isInteger(cue.index) && cue.index >= 0 &&
-        cue.index < saved.passageCount && Number.isFinite(cue.time) && cue.time >= 0)
-      .sort((a, b) => a.time - b.time);
+    const cues = saved.cues;
+    if (!cues.length || cues.length > saved.passageCount) return [];
+    const valid = cues.every((cue, index) =>
+      cue && Number.isInteger(cue.index) && cue.index === index &&
+      Number.isFinite(cue.time) && cue.time >= 0 &&
+      (index === 0 ? cue.time === 0 : cue.time > cues[index - 1].time)
+    );
+    return valid ? cues : [];
   } catch (_) {
     return [];
   }
@@ -766,16 +770,33 @@ function clearDuaPassageActive() {
 }
 
 function recordDuaSyncCue(index) {
-  if (!duaSyncRecording || !Number.isFinite(duaAudio.currentTime)) return;
-  const time = Math.max(0, duaAudio.currentTime);
-  if (index === 0 && duaSyncDraft.some(cue => cue.index === 0)) return;
-  if (index > 0 && time <= 0) {
-    duaSyncStatus.textContent = duaSyncLanguage("ابتدا پخش صوت را آغاز کن؛ سپس هر فراز را هنگام شروع لمس کن.", "Start the audio first, then tap each passage as it begins.");
+  if (!duaSyncRecording) return;
+  if (!isCurrentDuaAudio() || duaAudio.paused || duaAudio.ended || duaAudio.readyState < 2) {
+    duaSyncStatus.textContent = duaSyncLanguage(
+      "برای ثبت دقیق، ابتدا پخش همین صوت را آغاز کن؛ سپس کارت فراز را هنگام شروع آن لمس کن.",
+      "Start playing this audio first, then tap each passage card as that passage begins."
+    );
     return;
   }
-  duaSyncDraft = duaSyncDraft.filter(cue => cue.index !== index);
+  if (!Number.isFinite(duaAudio.currentTime)) return;
+  const previousCue = duaSyncDraft[duaSyncDraft.length - 1];
+  const expectedIndex = previousCue ? previousCue.index + 1 : 0;
+  if (index !== expectedIndex) {
+    duaSyncStatus.textContent = duaSyncLanguage(
+      "لطفاً فرازها را به‌ترتیب ثبت کن. فراز بعدی برای ثبت شماره " + (expectedIndex + 1) + " است.",
+      "Please time passages in order. The next passage to record is number " + (expectedIndex + 1) + "."
+    );
+    return;
+  }
+  const time = Math.max(0, duaAudio.currentTime);
+  if (!previousCue || time <= previousCue.time) {
+    duaSyncStatus.textContent = duaSyncLanguage(
+      "کمی صبر کن تا قرائت به آغاز فراز بعدی برسد؛ زمان هر فراز باید پس از فراز قبلی باشد.",
+      "Wait until the next passage begins; each passage timing must follow the previous one."
+    );
+    return;
+  }
   duaSyncDraft.push({ index, time: Number(time.toFixed(2)) });
-  duaSyncDraft.sort((a, b) => a.time - b.time);
   renderDuaSyncControls();
 }
 
@@ -798,9 +819,16 @@ function saveDuaSync(silent = false) {
   const item = duaItems[selectedId];
   if (!item) return false;
   const count = duaPassages(item.arabic).length;
-  const cues = [...duaSyncDraft].sort((a, b) => a.time - b.time);
-  if (!cues.length) {
-    if (!silent) duaSyncStatus.textContent = duaSyncLanguage("هنوز زمانی ثبت نشده است.", "No timings have been recorded yet.");
+  const cues = [...duaSyncDraft];
+  const validCues = cues.length > 0 && cues.every((cue, index) =>
+    cue && cue.index === index && Number.isFinite(cue.time) &&
+    cue.time >= 0 && (index === 0 ? cue.time === 0 : cue.time > cues[index - 1].time)
+  );
+  if (!validCues) {
+    if (!silent) duaSyncStatus.textContent = duaSyncLanguage(
+      "زمان‌بندی کامل و به‌ترتیب نیست؛ تنظیم را از ابتدا دوباره انجام بده.",
+      "The timing sequence is incomplete or out of order. Please start timing again."
+    );
     return false;
   }
   const payload = {

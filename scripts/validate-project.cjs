@@ -438,6 +438,12 @@ if (dua.includes('duaAudio.addEventListener("timeupdate"') &&
      !dua.includes('saved.audio !== item.audio'))) {
   fail("Automatic prayer highlighting must use saved per-audio timestamps and never guess across missing passages");
 }
+if (!dua.includes("duaAudio.paused || duaAudio.ended || duaAudio.readyState < 2") ||
+    !dua.includes("const expectedIndex = previousCue ? previousCue.index + 1 : 0") ||
+    !dua.includes("cue.index === index") ||
+    !dua.includes("cue.time > cues[index - 1].time")) {
+  fail("Prayer timing must be recorded only during playback, in passage order, with strictly increasing timestamps");
+}
 
 const duaFontControlChecks = [
   [dua.includes('id="duaFontDecrease"') && dua.includes('id="duaFontIncrease"') && dua.includes('id="duaFontReset"'), "Prayer reader font-size controls"],
