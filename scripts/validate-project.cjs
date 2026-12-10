@@ -81,6 +81,11 @@ if (!dua.includes('id="duaSyncStart"') ||
     !mobileCss.includes(".dua-sync-controls")) {
   fail("Dua audio-to-text timing controls, local persistence, or automatic passage highlighting are missing");
 }
+if (!app.includes('if (ayahs.length && activeQuranAudioUrl) playCurrentAyah();') ||
+    !app.includes('Retry audio for this ayah') ||
+    !app.includes('audio.addEventListener("error"')) {
+  fail("Quran audio errors must expose a working retry action for the current ayah");
+}
 if (!dua.includes("function isCurrentDuaAudio()") ||
     !dua.includes("duaAudio.currentSrc === new URL(item.audio, document.baseURI).href") ||
     !dua.includes('error?.name === "AbortError"')) {
