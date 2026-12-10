@@ -2463,3 +2463,38 @@ body.english-ui #duas .dua-passage-translation { text-align: left; }
   outline: 3px solid #83a95e;
   outline-offset: 3px;
 }
+
+
+/* کنترل‌های زمان‌بندی دستی و برجسته‌سازی خودکار فرازهای دعا */
+#duas .dua-sync-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0 4px;
+}
+#duas .dua-sync-controls button {
+  min-height: 44px;
+  padding: 9px 14px;
+  border: 1px solid #c6dcae;
+  border-radius: 12px;
+  background: #f3f8eb;
+  color: #315b27;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+}
+#duas .dua-sync-controls button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+#duas #duaSyncStatus {
+  margin: 4px 0 12px;
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.8;
+}
+#duas .dua-passage-selected {
+  scroll-margin-top: 16px;
+}
