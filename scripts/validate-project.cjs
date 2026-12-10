@@ -403,6 +403,12 @@ if (!dua.includes("const paired = arabicParts.length === translationParts.length
     !dua.includes("card.appendChild(translated)")) {
   fail("Prayer reader must preserve every translation paragraph and place aligned translations under Arabic passages when counts match");
 }
+
+if (!dua.includes('const translationUnavailable = !String(activeTranslation || "").trim();') ||
+    !dua.includes("An English translation is not yet available for this passage.") ||
+    !dua.includes("ترجمه فارسی این دعا در این نسخه در دسترس نیست")) {
+  fail("Prayer reader must clearly disclose a missing translation in both Persian and English instead of silently showing Arabic only");
+}
 if (!dua.includes('card.classList.toggle("dua-passage-selected", active)') ||
     !dua.includes('card.addEventListener("click", () => selectPassage(true))') ||
     !dua.includes('card.addEventListener("keydown"') ||
