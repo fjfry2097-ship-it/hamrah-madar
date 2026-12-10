@@ -439,6 +439,7 @@ function languageSafeRemove(key) {
     "دعای هفتم صحیفه سجادیه": "Supplication 7 from al-Sahifa al-Sajjadiyya",
     "دعای مشلول": "Dua al-Mashlul",
     "دعای سمات": "Dua al-Samat",
+    "حدیث کسا": "Hadith al-Kisa",
     "سوره‌های پیشنهادی بارداری": "Suggested Surahs for Pregnancy",
     "پیشنهادهای معنوی به تفکیک ماه‌های بارداری": "Spiritual reflections by month of pregnancy",
     "قرآن و سوره‌های دوران بارداری": "Quran and Surahs During Pregnancy",
