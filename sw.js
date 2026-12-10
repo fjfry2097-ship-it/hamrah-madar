@@ -1,11 +1,11 @@
-const CACHE = "hamrah-madar-v273";
+const CACHE = "hamrah-madar-v274";
 
 const ASSETS = [
   "./",
   "./index.html",
   "./style.css",
-  "./app.js?v=273",
-  "./dua.js?v=273",
+  "./app.js?v=274",
+  "./dua.js?v=274",
   "./library.js",
   "./language.js?v=190",
   "./manifest.json",
