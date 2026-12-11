@@ -71,6 +71,11 @@ const pregnancyCalendarChecks = [
   [app.includes("memoryDates.has(value)"), "Diary memory markers on calendar"],
   [css.includes(".pregnancy-calendar-days") && css.includes(".pregnancy-calendar-day.is-today"), "Responsive calendar styling"]
 ];
+pregnancyCalendarChecks.push(
+  [app.includes('replace(/\\d/g'), "Persian calendar day numeral conversion"],
+  [app.includes('addEventListener("languagechange", renderPregnancyCalendar)'), "Calendar refreshes after language changes"],
+  [language.includes('"ماه قبل": "Previous month"') && language.includes('"روزهای بارداری": "Pregnancy days"'), "Bilingual calendar labels"]
+);
 for (const [passed, description] of pregnancyCalendarChecks) {
   if (!passed) fail("Pregnancy calendar check failed: " + description);
 }

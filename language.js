@@ -658,7 +658,25 @@ function languageSafeRemove(key) {
   // دسترسی جست‌وجوی کتابخانه به معادل فارسی و انگلیسی عنوان‌ها
   window.translateAppText = (value, targetLanguage = language) => {
     const dictionary = targetLanguage === "en" ? translations : reverse;
-    return dictionary[value] || value;
+    return dictionary[value] || value;,
+    "ش": "Sat",
+    "ی": "Sun",
+    "د": "Mon",
+    "س": "Tue",
+    "چ": "Wed",
+    "پ": "Thu",
+    "ج": "Fri",
+    "ماه قبل": "Previous month",
+    "ماه بعد": "Next month",
+    "روزهای ماه": "Days of month",
+    "ماه جاری": "Current month",
+    "تقویم روزانه بارداری": "Daily pregnancy calendar",
+    "امروز": "Today",
+    "روزهای بارداری": "Pregnancy days",
+    "روز دارای خاطره": "Day with a memory",
+    "برای دیدن وضعیت هر روز، آن را انتخاب کن.": "Select a day to view its status.",
+    "میان‌بر ماه‌های بارداری": "Pregnancy month shortcuts"
+
   };
 
   function translateTextNode(node) {

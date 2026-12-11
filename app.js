@@ -1121,7 +1121,7 @@ window.addEventListener("focus", renderDays);
       button.type = "button";
       button.className = "pregnancy-calendar-day";
       button.dataset.calendarDate = value;
-      button.textContent = String(day).replace(/\\d/g, digit => isEnglish() ? digit : "۰۱۲۳۴۵۶۷۸۹"[Number(digit)]);
+      button.textContent = String(day).replace(/\d/g, digit => isEnglish() ? digit : "۰۱۲۳۴۵۶۷۸۹"[Number(digit)]);
       if (value === todayValue) button.classList.add("is-today");
       if (value === selectedCalendarDate) button.classList.add("is-selected");
       if (isPregnancyDay) button.classList.add("is-pregnancy-day");
@@ -1154,6 +1154,7 @@ window.addEventListener("focus", renderDays);
     calendarMonth = new Date(calendarMonth.getFullYear(), calendarMonth.getMonth() + 1, 1);
     renderPregnancyCalendar();
   });
+  document.addEventListener("languagechange", renderPregnancyCalendar);
   if (calendarDays) calendarDays.addEventListener("click", event => {
     const button = event.target.closest("[data-calendar-date]");
     if (!button) return;
