@@ -802,16 +802,48 @@ function recordDuaSyncCue(index) {
 
 function activeTimedPassage(time) {
   const item = duaItems[duaSelect.value];
-  const count = item ? duaPassages(item.arabic).length : 0;
+  const passages = item ? duaPassages(item.arabic) : [];
+  const count = passages.length;
   const cues = duaSyncRecording ? duaSyncDraft : duaSyncCues;
-  for (let i = 0; i < cues.length; i++) {
-    const cue = cues[i];
-    const next = cues[i + 1];
-    if (time < cue.time) continue;
-    if (next && next.index === cue.index + 1 && time < next.time) return cue.index;
-    if (!next && !duaSyncRecording && cues.length === count && cue.index === count - 1) return cue.index;
+
+  // زمان‌بندی کاملِ ثبت‌شده بر تخمین خودکار اولویت دارد.
+  const hasCompleteCues = !duaSyncRecording && count > 0 &&
+    cues.length === count && cues.every((cue, index) =>
+      cue && cue.index === index && Number.isFinite(cue.time) &&
+      cue.time >= 0 && (index === 0 ? cue.time === 0 : cue.time > cues[index - 1].time)
+    );
+  if (hasCompleteCues || duaSyncRecording) {
+    for (let i = 0; i < cues.length; i++) {
+      const cue = cues[i];
+      const next = cues[i + 1];
+      if (time < cue.time) continue;
+      if (next && next.index === cue.index + 1 && time < next.time) return cue.index;
+      if (!next && hasCompleteCues && cue.index === count - 1) return cue.index;
+    }
+    return -1;
   }
-  return -1;
+
+  // اگر هنوز زمان‌های دقیق این دعا ثبت نشده باشد، متن بر اساس طول هر فراز
+  // و مدت واقعی فایل صوتی به‌صورت تقریبی همراهی می‌شود؛ زمان‌های دستیِ کامل
+  // همیشه جایگزین این تخمین می‌شوند.
+  const duration = duaAudio.duration;
+  if (!count || !Number.isFinite(duration) || duration <= 0 ||
+      !Number.isFinite(time) || time < 0 || time > duration) return -1;
+
+  const weights = passages.map(passage => {
+    const compact = String(passage).replace(/[\\s\\u064B-\\u065F\\u0670ـ،؛.!؟]/g, "");
+    return Math.max(1, Array.from(compact).length);
+  });
+  const totalWeight = weights.reduce((sum, weight) => sum + weight, 0);
+  if (!totalWeight) return -1;
+
+  const progress = Math.min(time, duration) / duration * totalWeight;
+  let accumulated = 0;
+  for (let i = 0; i < count; i++) {
+    accumulated += weights[i];
+    if (progress < accumulated || i === count - 1) return i;
+  }
+  return count - 1;
 }
 
 function saveDuaSync(silent = false) {
