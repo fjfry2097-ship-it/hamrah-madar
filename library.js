@@ -13,6 +13,17 @@ function librarySafeRemove(key) {
   try { window.localStorage.removeItem(key); return true; } catch (_) { return false; }
 }
 
+// فقط تاریخ میلادی واقعی پذیرفته می‌شود؛ تاریخ نامعتبر نباید به ماه بعد سرریز کند.
+function isValidDiaryDate(value) {
+  if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const [year, month, day] = value.split("-").map(Number);
+  if (year < 1900 || month < 1 || month > 12 || day < 1 || day > 31) return false;
+  const date = new Date(Date.UTC(year, month - 1, day));
+  return date.getUTCFullYear() === year &&
+    date.getUTCMonth() === month - 1 &&
+    date.getUTCDate() === day;
+}
+
 function readMonthNotes() {
   try {
     const raw = librarySafeGet("hamrah-madar-month-notes");
@@ -1001,7 +1012,7 @@ function readMonthNotes() {
       if (Array.isArray(parsed)) memories = parsed.filter(item => {
         if (!item || typeof item.date !== "string" || typeof item.text !== "string") return false;
         const due = librarySafeGet("hamrah-madar-pregnancy-due-date");
-        if (!due || !/^\d{4}-\d{2}-\d{2}$/.test(due) || !/^\d{4}-\d{2}-\d{2}$/.test(item.date)) return false;
+        if (!isValidDiaryDate(due) || !isValidDiaryDate(item.date)) return false;
         const dueParts = due.split("-").map(Number);
         const dateParts = item.date.split("-").map(Number);
         const dueDay = Date.UTC(dueParts[0], dueParts[1]-1, dueParts[2]) / 86400000;
