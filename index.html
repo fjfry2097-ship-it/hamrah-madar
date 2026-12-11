@@ -45,7 +45,7 @@
   <a href="#quran">قرآن</a>
   <a href="#duas">دعاها و زیارت‌ها</a>
   <a href="#cheleh">چله</a>
-  <a href="#months">ماه‌های بارداری</a>
+  <a href="#months">تقویم بارداری</a>
   <a href="#motherDiary">دفترچه مادرانه</a>
 </nav>
 
@@ -160,7 +160,20 @@
       <input id="pregnancyDueDate" type="date">
       <p id="pregnancyProgress" class="muted" role="status" aria-live="polite">برای نمایش هفته و ماه بارداری، تاریخ تقریبی زایمان را وارد کن.</p>
     </div>
-    <h3>ماه‌های بارداری</h3>
+    <div class="pregnancy-calendar-widget" aria-label="تقویم روزانه بارداری">
+      <div class="pregnancy-calendar-toolbar">
+        <button id="pregnancyPrevMonth" type="button" aria-label="ماه قبل">‹</button>
+        <h3 id="pregnancyCalendarTitle" aria-live="polite">ماه جاری</h3>
+        <button id="pregnancyNextMonth" type="button" aria-label="ماه بعد">›</button>
+      </div>
+      <div class="pregnancy-weekdays" aria-hidden="true">
+        <span>ش</span><span>ی</span><span>د</span><span>س</span><span>چ</span><span>پ</span><span>ج</span>
+      </div>
+      <div id="pregnancyCalendarDays" class="pregnancy-calendar-days" role="group" aria-label="روزهای ماه"></div>
+      <p id="pregnancySelectedDate" class="pregnancy-selected-date" role="status" aria-live="polite">برای دیدن وضعیت هر روز، آن را انتخاب کن.</p>
+      <p class="pregnancy-calendar-legend"><span class="legend-today"></span> امروز <span class="legend-pregnancy"></span> روزهای بارداری <span class="legend-memory"></span> روز دارای خاطره</p>
+    </div>
+    <h3>میان‌بر ماه‌های بارداری</h3>
     <div id="pregnancyMonthGrid" class="pregnancy-month-grid">
       <button type="button" data-pregnancy-month="1">ماه اول</button>
       <button type="button" data-pregnancy-month="2">ماه دوم</button>
@@ -223,8 +236,8 @@
 </footer>
 
 <!-- ترتیب بارگذاری فایل‌ها مهم است -->
-<script src="app.js?v=300"></script>
-<script src="dua.js?v=300"></script>
+<script src="app.js?v=301"></script>
+<script src="dua.js?v=301"></script>
 <script src="library.js"></script>
 <script src="language.js?v=190"></script>
 

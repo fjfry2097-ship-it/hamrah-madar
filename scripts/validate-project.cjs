@@ -62,6 +62,19 @@ if (!mobileCss.includes("--green: #79b83f") || !mobileCss.includes("--deep: #315
     !mobileCss.includes("--pale: #e8f3df") || !mobileCss.includes(".hero")) {
   fail("The approved grassy-green palette must remain consistent across the app");
 }
+const pregnancyCalendarChecks = [
+  [html.includes('id="pregnancyCalendarDays"'), "Daily calendar grid"],
+  [html.includes('id="pregnancyPrevMonth"') && html.includes('id="pregnancyNextMonth"'), "Calendar month navigation"],
+  [app.includes("function renderPregnancyCalendar()"), "Calendar rendering"],
+  [app.includes('data-calendar-date'), "Selectable calendar dates"],
+  [app.includes("calendarMonth = new Date(calendarMonth.getFullYear(), calendarMonth.getMonth() - 1, 1)"), "Previous month navigation"],
+  [app.includes("memoryDates.has(value)"), "Diary memory markers on calendar"],
+  [css.includes(".pregnancy-calendar-days") && css.includes(".pregnancy-calendar-day.is-today"), "Responsive calendar styling"]
+];
+for (const [passed, description] of pregnancyCalendarChecks) {
+  if (!passed) fail("Pregnancy calendar check failed: " + description);
+}
+
 if (!library.includes("function isValidDiaryDate(value)") ||
     !library.includes("date.getUTCFullYear() === year") ||
     !library.includes("!isValidDiaryDate(due) || !isValidDiaryDate(item.date)")) {

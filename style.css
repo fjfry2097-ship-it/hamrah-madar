@@ -2498,3 +2498,107 @@ body.english-ui #duas .dua-passage-translation { text-align: left; }
 #duas .dua-passage-selected {
   scroll-margin-top: 16px;
 }
+
+
+/* تقویم واقعی روزانه بارداری */
+.pregnancy-calendar-widget {
+  margin: 18px 0 22px;
+  padding: 15px;
+  border: 1px solid #cfe2d1;
+  border-radius: 20px;
+  background: linear-gradient(150deg, #fffef8, #edf6ed);
+}
+.pregnancy-calendar-toolbar {
+  display: grid;
+  grid-template-columns: 44px 1fr 44px;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.pregnancy-calendar-toolbar h3 {
+  margin: 0;
+  text-align: center;
+  color: var(--deep);
+  font-size: 17px;
+}
+.pregnancy-calendar-toolbar button {
+  min-height: 44px;
+  border: 1px solid #c7dfca;
+  border-radius: 13px;
+  background: #e4f1e5;
+  color: #245c40;
+  font-size: 25px;
+  cursor: pointer;
+}
+.pregnancy-calendar-toolbar button:disabled { opacity: .35; cursor: not-allowed; }
+.pregnancy-weekdays, .pregnancy-calendar-days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 5px;
+  text-align: center;
+}
+.pregnancy-weekdays {
+  margin-bottom: 7px;
+  color: #607966;
+  font-size: 13px;
+  font-weight: 700;
+}
+.pregnancy-calendar-day {
+  position: relative;
+  min-width: 0;
+  min-height: 43px;
+  padding: 5px 1px;
+  border: 1px solid #e0eadf;
+  border-radius: 11px;
+  background: #fffefa;
+  color: #345b40;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+.pregnancy-calendar-day.is-pregnancy-day { background: #e7f3e5; border-color: #c6dfc7; }
+.pregnancy-calendar-day.is-today { outline: 2px solid #4f9863; outline-offset: -2px; font-weight: 800; }
+.pregnancy-calendar-day.is-selected { background: #2f8050; color: white; border-color: #2f8050; }
+.pregnancy-calendar-day.has-memory::after {
+  content: "";
+  position: absolute;
+  bottom: 3px;
+  left: 50%;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #d58a70;
+  transform: translateX(-50%);
+}
+.pregnancy-calendar-day.is-selected.has-memory::after { background: #fff4bd; }
+.calendar-day-empty { min-height: 43px; }
+.pregnancy-selected-date {
+  min-height: 28px;
+  margin: 12px 0 5px;
+  color: #345b40;
+  font-size: 13px;
+  text-align: center;
+}
+.pregnancy-calendar-legend {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0 0;
+  color: #647867;
+  font-size: 11px;
+}
+.pregnancy-calendar-legend span { width: 9px; height: 9px; display: inline-block; border-radius: 50%; }
+.legend-today { border: 2px solid #4f9863; }
+.legend-pregnancy { background: #c6dfc7; }
+.legend-memory { background: #d58a70; }
+.pregnancy-calendar-day:focus-visible, .pregnancy-calendar-toolbar button:focus-visible {
+  outline: 3px solid #8dbb5c;
+  outline-offset: 2px;
+}
+@media (max-width: 360px) {
+  .pregnancy-calendar-widget { padding: 10px; }
+  .pregnancy-calendar-days, .pregnancy-weekdays { gap: 3px; }
+  .pregnancy-calendar-day { min-height: 39px; border-radius: 8px; }
+}

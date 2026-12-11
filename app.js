@@ -1075,6 +1075,97 @@ window.addEventListener("focus", renderDays);
     });
   }
 
+  const calendarDays = $("pregnancyCalendarDays");
+  const calendarTitle = $("pregnancyCalendarTitle");
+  const calendarSelectedDate = $("pregnancySelectedDate");
+  const calendarPrev = $("pregnancyPrevMonth");
+  const calendarNext = $("pregnancyNextMonth");
+  const calendarNow = new Date();
+  let calendarMonth = new Date(calendarNow.getFullYear(), calendarNow.getMonth(), 1);
+  let selectedCalendarDate = today();
+  const formatCalendarDate = value => {
+    const date = new Date(value + "T12:00:00");
+    return date.toLocaleDateString(isEnglish() ? "en-US" : "fa-IR", {
+      year: "numeric", month: "long", day: "numeric"
+    });
+  };
+  function renderPregnancyCalendar() {
+    if (!calendarDays || !calendarTitle) return;
+    const year = calendarMonth.getFullYear();
+    const month = calendarMonth.getMonth();
+    calendarTitle.textContent = calendarMonth.toLocaleDateString(isEnglish() ? "en-US" : "fa-IR", {
+      year: "numeric", month: "long"
+    });
+    calendarDays.replaceChildren();
+    const firstWeekday = (new Date(year, month, 1).getDay() + 1) % 7;
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
+    for (let blank = 0; blank < firstWeekday; blank++) {
+      const spacer = document.createElement("span");
+      spacer.className = "calendar-day-empty";
+      spacer.setAttribute("aria-hidden", "true");
+      calendarDays.appendChild(spacer);
+    }
+    const dueValue = dueDateInput?.value || appSafeGet(dueDateKey) || "";
+    const dueDays = dateDays(dueValue);
+    const lmpDays = Number.isFinite(dueDays) ? dueDays - 280 : NaN;
+    const todayValue = today();
+    const memoryDates = new Set(entries.map(entry => entry.date));
+    for (let day = 1; day <= daysInMonth; day++) {
+      const date = new Date(year, month, day);
+      const value = year + "-" + String(month + 1).padStart(2, "0") + "-" + String(day).padStart(2, "0");
+      const dayNumber = Math.floor(Date.UTC(year, month, day) / 86400000);
+      const isPregnancyDay = Number.isFinite(lmpDays) && dayNumber >= lmpDays && dayNumber <= lmpDays + 280;
+      const gestationalDay = isPregnancyDay ? dayNumber - lmpDays : -1;
+      const week = isPregnancyDay ? Math.floor(gestationalDay / 7) + 1 : 0;
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "pregnancy-calendar-day";
+      button.dataset.calendarDate = value;
+      button.textContent = String(day).replace(/\\d/g, digit => isEnglish() ? digit : "۰۱۲۳۴۵۶۷۸۹"[Number(digit)]);
+      if (value === todayValue) button.classList.add("is-today");
+      if (value === selectedCalendarDate) button.classList.add("is-selected");
+      if (isPregnancyDay) button.classList.add("is-pregnancy-day");
+      if (memoryDates.has(value)) button.classList.add("has-memory");
+      const description = formatCalendarDate(value);
+      const pregnancyLabel = isPregnancyDay
+        ? tr(`، هفته ${week} بارداری`, `, pregnancy week ${week}`) : "";
+      const memoryLabel = memoryDates.has(value)
+        ? tr("، دارای خاطره ثبت‌شده", ", memory saved") : "";
+      button.setAttribute("aria-label", description + pregnancyLabel + memoryLabel);
+      button.title = description + pregnancyLabel + memoryLabel;
+      calendarDays.appendChild(button);
+    }
+    if (calendarSelectedDate) {
+      const selectedInfo = getPregnancyInfo(selectedCalendarDate);
+      calendarSelectedDate.textContent = selectedInfo
+        ? tr(`${formatCalendarDate(selectedCalendarDate)}؛ هفته ${selectedInfo.week} و ${selectedInfo.day} روز بارداری، ماه ${selectedInfo.month}`,
+            `${formatCalendarDate(selectedCalendarDate)}; pregnancy week ${selectedInfo.week}, day ${selectedInfo.day}, month ${selectedInfo.month}`)
+        : tr(`${formatCalendarDate(selectedCalendarDate)} انتخاب شده است.`,
+            `${formatCalendarDate(selectedCalendarDate)} selected.`);
+    }
+    if (calendarPrev) calendarPrev.disabled = year <= 1900 && month === 0;
+    if (calendarNext) calendarNext.disabled = year >= 2100 && month === 11;
+  }
+  if (calendarPrev) calendarPrev.addEventListener("click", () => {
+    calendarMonth = new Date(calendarMonth.getFullYear(), calendarMonth.getMonth() - 1, 1);
+    renderPregnancyCalendar();
+  });
+  if (calendarNext) calendarNext.addEventListener("click", () => {
+    calendarMonth = new Date(calendarMonth.getFullYear(), calendarMonth.getMonth() + 1, 1);
+    renderPregnancyCalendar();
+  });
+  if (calendarDays) calendarDays.addEventListener("click", event => {
+    const button = event.target.closest("[data-calendar-date]");
+    if (!button) return;
+    selectedCalendarDate = button.dataset.calendarDate;
+    if (dateInput) {
+      dateInput.value = selectedCalendarDate;
+      saveDiaryDraft();
+    }
+    renderPregnancyCalendar();
+    if (status) status.textContent = tr("تاریخ انتخاب‌شده برای ثبت خاطره آماده است.", "The selected date is ready for your memory.");
+  });
+
   try {
     const saved = JSON.parse(appSafeGet(diaryKey) || "[]");
     entries = Array.isArray(saved) ? saved.filter(item =>
