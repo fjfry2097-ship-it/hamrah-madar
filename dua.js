@@ -733,7 +733,7 @@ function renderDuaSyncControls() {
       );
   } else {
     duaSyncStatus.textContent = duaSyncLanguage(
-      "برای همگام‌سازی دقیق، صوت را از ابتدا پخش کن؛ فراز اول خودکار از زمان صفر ثبت می‌شود و از فراز دوم به بعد، کارت هر فراز را هنگام شروع شنیدنش لمس کن. زمان‌ها فقط روی همین دستگاه ذخیره می‌شوند.",
+      "متن هنگام پخش به‌صورت تقریبی و متناسب با طول فرازها حرکت می‌کند. برای هماهنگی دقیق‌تر، «شروع تنظیم از ابتدای صوت» را بزن و کارت هر فراز را هنگام آغاز آن لمس کن؛ زمان‌ها فقط روی همین دستگاه ذخیره می‌شوند.",
       "For accurate timing, start the audio from the beginning. The first passage is timed at zero; from the second passage onward, tap each card as it begins. Timings are saved only on this device."
     );
   }
@@ -1055,7 +1055,7 @@ function showDua({ preserveAudio = false } = {}) {
   duaSafeSet(duaStorageKey, duaSelect.value);
   const activeLanguage = document.documentElement.lang === "en" ? "en" : "fa";
   duaTitle.textContent = translateDuaUi(item.title);
-  duaSyncNote.textContent = duaSyncLanguage("برای تنظیم زمان‌بندی، صوت را از ابتدا پخش کن؛ فراز اول خودکار از زمان صفر ثبت می‌شود و از فراز دوم به بعد، کارت هر فراز را هنگام شروع شنیدنش لمس کن.", "To set timing, start the audio from the beginning. The first passage is timed at zero; from the second passage onward, tap each card as it begins.");
+  duaSyncNote.textContent = duaSyncLanguage("متن دعا هنگام پخش به‌صورت تقریبی حرکت می‌کند؛ برای هماهنگی دقیق‌تر می‌توانی زمان شروع هر فراز را ثبت کنی.", "To set timing, start the audio from the beginning. The first passage is timed at zero; from the second passage onward, tap each card as it begins.");
   duaExcerptLabel.textContent = translateDuaUi(item.complete ? "متن ثبت‌شده در کتابخانه" : "گزیده آغازین؛ ادامه متن هنوز در کتابخانه ثبت نشده است");
 
   const sameAudioSource = Boolean(item.audio) && duaAudio.getAttribute("src") === item.audio;
