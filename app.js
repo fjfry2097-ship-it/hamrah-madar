@@ -1057,12 +1057,17 @@ window.addEventListener("focus", renderDays);
   };
   function renderPregnancyProgress() {
     if (!pregnancyProgress) return;
-    const info = getPregnancyInfo(today());
+    const dueValue = dueDateInput?.value || appSafeGet(dueDateKey) || "";
+    const hasValidDueDate = Number.isFinite(dateDays(dueValue));
+    const info = hasValidDueDate ? getPregnancyInfo(today()) : null;
     pregnancyProgress.textContent = info
       ? tr(`اکنون حدود هفته ${info.week} و ${info.day} روز بارداری هستی؛ ماه ${info.month}.`,
           `Estimated: week ${info.week}, day ${info.day} of pregnancy; month ${info.month}.`)
-      : tr("برای نمایش هفته و ماه بارداری، تاریخ تقریبی زایمان را وارد کن.",
-          "Enter your estimated due date to see your approximate pregnancy week and month.");
+      : !hasValidDueDate
+        ? tr("برای نمایش هفته و ماه بارداری، تاریخ تقریبی زایمان را وارد کن.",
+            "Enter your estimated due date to see your approximate pregnancy week and month.")
+        : tr("با تاریخ زایمان ثبت‌شده، امروز بیرون از بازه محاسبه تقریبی ۰ تا ۴۰ هفته است؛ لطفاً تاریخ را بررسی کن.",
+            "With the saved due date, today falls outside the estimated 0–40 week range. Please check the date.");
     if (monthGrid) monthGrid.querySelectorAll("[data-pregnancy-month]").forEach(button => {
       const active = !!info && Number(button.dataset.pregnancyMonth) === info.month;
       button.classList.toggle("current", active);
