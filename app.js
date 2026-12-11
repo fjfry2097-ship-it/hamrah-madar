@@ -1034,9 +1034,12 @@ window.addEventListener("focus", renderDays);
     return `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,"0")}-${String(now.getDate()).padStart(2,"0")}`;
   };
   const dateDays = value => {
-    if (!value || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return NaN;
-    const parts = value.split("-").map(Number);
-    return Math.floor(Date.UTC(parts[0], parts[1]-1, parts[2]) / 86400000);
+    if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return NaN;
+    const [year, month, day] = value.split("-").map(Number);
+    if (year < 1900 || month < 1 || month > 12 || day < 1 || day > 31) return NaN;
+    const date = new Date(Date.UTC(year, month - 1, day));
+    if (date.getUTCFullYear() !== year || date.getUTCMonth() !== month - 1 || date.getUTCDate() !== day) return NaN;
+    return Math.floor(date.getTime() / 86400000);
   };
   const getPregnancyInfo = value => {
     const due = dueDateInput?.value || appSafeGet(dueDateKey) || "";
@@ -1183,8 +1186,12 @@ window.addEventListener("focus", renderDays);
         if (!window.confirm(tr("این خاطره حذف شود؟", "Delete this memory?"))) return;
         const previous = entries;
         entries = entries.filter(item => Number(item.id) !== Number(entry.id));
-        if (saveEntries(tr("خاطره حذف شد.", "Memory deleted.")) && editingId === Number(entry.id)) resetForm();
-        else if (!entriesBox.childElementCount) entries = previous;
+        if (saveEntries(tr("خاطره حذف شد.", "Memory deleted."))) {
+          if (editingId === Number(entry.id)) resetForm();
+        } else {
+          entries = previous;
+          renderEntries();
+        }
       });
       actions.append(edit, remove);
       card.append(heading, body, actions);
