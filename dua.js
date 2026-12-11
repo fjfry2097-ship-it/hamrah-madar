@@ -922,10 +922,19 @@ duaSyncReset.addEventListener("click", () => {
   duaSyncStatus.textContent = duaSyncLanguage("زمان‌بندی این دعا از حافظه همین دستگاه پاک شد.", "Timing for this prayer was cleared from this device.");
 });
 
-duaAudio.addEventListener("timeupdate", () => {
+// یک مسیر واحد برای به‌روزرسانی فراز جاری؛ علاوه بر timeupdate،
+ // رویدادهای آماده‌شدن فراداده، شروع پخش و جابه‌جایی در صوت را هم پوشش می‌دهد.
+function syncDuaPassageToAudio() {
   const index = activeTimedPassage(duaAudio.currentTime);
-  if (index >= 0) setDuaPassageActive(index, true);
-  else if (!duaSyncRecording && duaSyncCues.length) clearDuaPassageActive();
+  if (index >= 0) {
+    setDuaPassageActive(index, !duaAudio.paused);
+  } else if (!duaSyncRecording && duaSyncCues.length) {
+    clearDuaPassageActive();
+  }
+}
+
+["loadedmetadata", "durationchange", "playing", "timeupdate", "seeked"].forEach(eventName => {
+  duaAudio.addEventListener(eventName, syncDuaPassageToAudio);
 });
 
 // با جابه‌جایی میان بخش‌های برنامه، پخش دعا متوقف می‌شود تا صوت ناخواسته در پس‌زمینه ادامه پیدا نکند.
