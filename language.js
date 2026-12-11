@@ -658,7 +658,7 @@ function languageSafeRemove(key) {
   // دسترسی جست‌وجوی کتابخانه به معادل فارسی و انگلیسی عنوان‌ها
   window.translateAppText = (value, targetLanguage = language) => {
     const dictionary = targetLanguage === "en" ? translations : reverse;
-    return dictionary[value] || value;,
+    return dictionary[value] || value;
     "ش": "Sat",
     "ی": "Sun",
     "د": "Mon",
