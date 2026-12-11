@@ -91,6 +91,15 @@ if (!app.includes("Number.isFinite(dateDays(item.date))") ||
     !app.includes("appSafeRemove(dueDateKey)")) {
   fail("Pregnancy calendar and diary must reject invalid saved and submitted dates");
 }
+if (!app.includes("const hasValidDueDate = Number.isFinite(dateDays(dueValue))") ||
+    !app.includes("gestationalDays < 0 || gestationalDays > 280") ||
+    !app.includes("Math.floor(gestationalDays / 7) + 1") ||
+    !app.includes("gestationalDays % 7") ||
+    !app.includes("Math.floor(gestationalDays / (280 / 9)) + 1") ||
+    !app.includes("بیرون از بازه محاسبه تقریبی ۰ تا ۴۰ هفته") ||
+    !app.includes("falls outside the estimated 0–40 week range")) {
+  fail("Pregnancy progress must distinguish a missing due date from dates outside the estimated 0–40 week range and preserve week/day/month boundaries");
+}
 if (!app.includes("date.getUTCFullYear() !== year") ||
     !app.includes("date.getUTCMonth() !== month - 1") ||
     !app.includes("date.getUTCDate() !== day") ||
