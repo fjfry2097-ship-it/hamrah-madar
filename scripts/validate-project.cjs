@@ -62,6 +62,11 @@ if (!mobileCss.includes("--green: #79b83f") || !mobileCss.includes("--deep: #315
     !mobileCss.includes("--pale: #e8f3df") || !mobileCss.includes(".hero")) {
   fail("The approved grassy-green palette must remain consistent across the app");
 }
+if (!library.includes("function isValidDiaryDate(value)") ||
+    !library.includes("date.getUTCFullYear() === year") ||
+    !library.includes("!isValidDiaryDate(due) || !isValidDiaryDate(item.date)")) {
+  fail("Pregnancy diary month matching must reject impossible calendar dates");
+}
 const bottomNavIds = ["libraryHomeBtn", "libraryQuranBtn", "libraryDuaBtn", "libraryMonthsBtn", "libraryDiaryBtn"];
 if (bottomNavIds.some(id => !library.includes('id="' + id + '"'))) {
   fail("The five-item bottom navigation is incomplete");
