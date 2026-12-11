@@ -43,6 +43,21 @@ if (!mobileCss.includes("min-height: 44px") || !mobileCss.includes("font-size: 1
   fail("Mobile touch targets, input sizing, or safe-area spacing are missing");
 }
 if (!/const CACHE = "hamrah-madar-v\d+";/.test(sw)) fail("Service worker cache version is missing or invalid");
+
+const cacheVersion = sw.match(/const CACHE = "hamrah-madar-v(\\d+)";/)?.[1] || "";
+const duaAssetVersion = html.match(/src="dua\\.js\\?v=(\\d+)"/)?.[1] || "";
+if (!cacheVersion || !duaAssetVersion || cacheVersion !== duaAssetVersion ||
+    !read("README.md").includes("نسخه منتشرشده: v" + duaAssetVersion)) {
+  fail("The published dua.js version, service-worker cache version, and README release version must match");
+}
+for (const asset of ["app.js", "dua.js", "language.js"]) {
+  const escapedAsset = asset.replace(".", "\\\\.");
+  const match = html.match(new RegExp('src="' + escapedAsset + '(\\\\?v=\\\\d+)?"'));
+  const reference = match?.[0]?.replace(/^src="/, "").replace(/"$/, "");
+  if (!reference || !sw.includes('"./' + reference + '"')) {
+    fail("Service worker asset reference is missing or stale for " + asset);
+  }
+}
 if (!mobileCss.includes("--green: #79b83f") || !mobileCss.includes("--deep: #315b27") ||
     !mobileCss.includes("--pale: #e8f3df") || !mobileCss.includes(".hero")) {
   fail("The approved grassy-green palette must remain consistent across the app");
