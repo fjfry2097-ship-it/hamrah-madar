@@ -11,7 +11,7 @@
 | دعای ندبه | https://shaheedmudassir.com/fa/library/nudba | https://meysammotiee.ir/files/other/doa/DoaNodbeh_Arabi.mp3 |
 | زیارت عاشورا | https://hadana.ir/متن-کامل-زیارت-عاشورا-با-ترجمه-فارسی/ | https://eheyat.com/wp-content/uploads/2023/07/Ali-Fani-Ziyarate-Ashura-320.mp3 |
 | زیارت امین‌الله | https://persianquran.com/dua/aminullah/ | https://files.olgoirani.com/Files/Content/1398/5/1029/amin-allah.mp3 |
-| زیارت آل‌یاسین | https://persianquran.com/dua/mafatih/433/ | https://tehranloh.ir/wp-content/uploads/2024/03/%D8%B2%DB%8C%D8%A7%D8%B1%D8%AA-%D8%A2%D9%84-%DB%8C%D8%B3-%D8%B9%D9%84%DB%8C-%D9%81%D8%A7%D9%86%DB%8C-.mp3 |
+| زیارت آل‌یاسین | https://persianquran.com/dua/mafatih/433/ | https://setare.com/files/1403/02/20/1515_Fani-Ali-Aale-Yasin-Fa-1.mp3 |
 | زیارت جامعه کبیره | https://persianquran.com/dua/jamia-kabira/ | https://setare.com/files/1403/12/08/%D8%AF%D8%A7%D9%86%D9%84%D9%88%D8%AF%D8%B2%DB%8C%D8%A7%D8%B1%D8%AA%D8%AC%D8%A7%D9%85%D8%B9%D9%87%DA%A9%D8%A8%DB%8C%D8%B1%D9%87%D8%A8%D8%A7%D8%B5%D8%AF%D8%A7%DB%8C%D8%B9%D9%84%DB%8C%D9%81%D8%A7%D9%86%DB%8C.mp3 |
 | دعای عهد | https://persianquran.com/dua/ahd/ | https://ansarclip.ir/wp-content/uploads/2022/02/Doaye-Ahd.mp3 |
 | دعای فرج (الهی عظم البلاء) | https://persianquran.com/dua/faraj/ | https://30ib.ir/wp-content/uploads/2023/08/faraj-prayer-audio.mp3 |
