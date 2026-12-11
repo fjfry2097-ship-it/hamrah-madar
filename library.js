@@ -238,6 +238,11 @@ function readMonthNotes() {
       display: none !important;
     }
 
+    /* نوار پایین کتابخانه تنها ناوبری اصلی است؛ نوار قدیمی HTML پنهان می‌ماند. */
+    .bottom-nav {
+      display: none !important;
+    }
+
     .library-hidden {
       display: none !important;
     }
