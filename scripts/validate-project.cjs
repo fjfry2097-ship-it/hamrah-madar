@@ -86,6 +86,12 @@ if (!library.includes('.bottom-nav {\n      display: none !important;') ||
 if (!library.includes('aria-label="ماه‌های بارداری"') || !library.includes('aria-label="دفترچه مادرانه"')) {
   fail("The new bottom navigation actions must retain accessible labels");
 }
+if (!app.includes("date.getUTCFullYear() !== year") ||
+    !app.includes("date.getUTCMonth() !== month - 1") ||
+    !app.includes("date.getUTCDate() !== day") ||
+    !app.includes("entries = previous;\\n          renderEntries();")) {
+  fail("Mother diary must reject impossible dates and restore deleted entries when storage fails");
+}
 if (!app.includes('if (document.hidden)') || !app.includes('audio.pause();')) fail("Quran audio must pause when the app is backgrounded");
 if (!/document\.addEventListener\("hamrah:sectionchange",[\s\S]*?audio\.pause\(\);[\s\S]*?\}\);/.test(app) ||
     !/document\.addEventListener\("click",[\s\S]*?dispatchEvent\(new CustomEvent\("hamrah:sectionchange"/.test(app)) {
