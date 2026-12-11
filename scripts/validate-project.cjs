@@ -86,6 +86,11 @@ if (!library.includes('.bottom-nav {\n      display: none !important;') ||
 if (!library.includes('aria-label="ماه‌های بارداری"') || !library.includes('aria-label="دفترچه مادرانه"')) {
   fail("The new bottom navigation actions must retain accessible labels");
 }
+if (!app.includes("Number.isFinite(dateDays(item.date))") ||
+    !app.includes("Number.isFinite(dateDays(dateInput.value))") ||
+    !app.includes("appSafeRemove(dueDateKey)")) {
+  fail("Pregnancy calendar and diary must reject invalid saved and submitted dates");
+}
 if (!app.includes("date.getUTCFullYear() !== year") ||
     !app.includes("date.getUTCMonth() !== month - 1") ||
     !app.includes("date.getUTCDate() !== day") ||
