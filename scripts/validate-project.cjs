@@ -66,6 +66,18 @@ const bottomNavIds = ["libraryHomeBtn", "libraryQuranBtn", "libraryDuaBtn", "lib
 if (bottomNavIds.some(id => !library.includes('id="' + id + '"'))) {
   fail("The five-item bottom navigation is incomplete");
 }
+if (!library.includes('.bottom-nav {\n      display: none !important;') ||
+    !library.includes('document.getElementById("libraryHomeBtn")\n    .addEventListener("click", showHome)') ||
+    !library.includes('document.getElementById("libraryQuranBtn")\n    .addEventListener("click", () => openCategory("quran"))') ||
+    !library.includes('document.getElementById("libraryDuaBtn")\n    .addEventListener("click", () => openCategory("duas"))') ||
+    !library.includes('document.getElementById("libraryMonthsBtn")\n    .addEventListener("click", () => openCategory("months"))') ||
+    !library.includes('document.getElementById("libraryDiaryBtn")\n    .addEventListener("click", () => {') ||
+    !library.includes('addBackButton(quran, () => renderList(currentItems))') ||
+    !library.includes('addBackButton(duas, () => renderList(currentItems))') ||
+    !library.includes('surahSelect.dispatchEvent(\n          new Event("change", { bubbles: true })') ||
+    !library.includes('duaSelect.dispatchEvent(\n          new Event("change", { bubbles: true })')) {
+  fail("Library navigation must hide the duplicate legacy bar and preserve all five destinations, reader entry, and return paths");
+}
 if (!library.includes('aria-label="ماه‌های بارداری"') || !library.includes('aria-label="دفترچه مادرانه"')) {
   fail("The new bottom navigation actions must retain accessible labels");
 }
