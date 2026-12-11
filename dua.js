@@ -812,7 +812,7 @@ function activeTimedPassage(time) {
       cue && cue.index === index && Number.isFinite(cue.time) &&
       cue.time >= 0 && (index === 0 ? cue.time === 0 : cue.time > cues[index - 1].time)
     );
-  if (hasCompleteCues || duaSyncRecording) {
+  if (hasCompleteCues || duaSyncRecording || cues.length > 0) {
     for (let i = 0; i < cues.length; i++) {
       const cue = cues[i];
       const next = cues[i + 1];
@@ -823,7 +823,7 @@ function activeTimedPassage(time) {
     return -1;
   }
 
-  // اگر هنوز زمان‌های دقیق این دعا ثبت نشده باشد، متن بر اساس طول هر فراز
+  // اگر برای این دعا هنوز هیچ زمان دقیقی ثبت نشده باشد، متن بر اساس طول هر فراز
   // و مدت واقعی فایل صوتی به‌صورت تقریبی همراهی می‌شود؛ زمان‌های دستیِ کامل
   // همیشه جایگزین این تخمین می‌شوند.
   const duration = duaAudio.duration;
