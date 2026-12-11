@@ -933,7 +933,8 @@ function syncDuaPassageToAudio() {
   }
 }
 
-["loadedmetadata", "durationchange", "playing", "timeupdate", "seeked"].forEach(eventName => {
+duaAudio.addEventListener("timeupdate", syncDuaPassageToAudio);
+["loadedmetadata", "durationchange", "playing", "seeked"].forEach(eventName => {
   duaAudio.addEventListener(eventName, syncDuaPassageToAudio);
 });
 
