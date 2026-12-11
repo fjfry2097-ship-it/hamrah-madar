@@ -831,7 +831,7 @@ function activeTimedPassage(time) {
       !Number.isFinite(time) || time < 0 || time > duration) return -1;
 
   const weights = passages.map(passage => {
-    const compact = String(passage).replace(/[\\s\\u064B-\\u065F\\u0670ـ،؛.!؟]/g, "");
+    const compact = String(passage).replace(/[\s\u064B-\u065F\u0670ـ،؛.!؟]/g, "");
     return Math.max(1, Array.from(compact).length);
   });
   const totalWeight = weights.reduce((sum, weight) => sum + weight, 0);
