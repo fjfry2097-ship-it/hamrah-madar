@@ -1074,7 +1074,7 @@ window.addEventListener("focus", renderDays);
     const saved = JSON.parse(appSafeGet(diaryKey) || "[]");
     entries = Array.isArray(saved) ? saved.filter(item =>
       item && Number.isFinite(Number(item.id)) &&
-      typeof item.date === "string" && typeof item.text === "string"
+      Number.isFinite(dateDays(item.date)) && typeof item.text === "string"
     ) : [];
   } catch (_) { entries = []; }
 
@@ -1202,8 +1202,9 @@ window.addEventListener("focus", renderDays);
   form.addEventListener("submit", event => {
     event.preventDefault();
     const textValue = textInput.value.trim();
-    if (!dateInput.value || !textValue) {
-      if (status) status.textContent = tr("لطفاً تاریخ و متن خاطره را وارد کن.", "Please enter a date and memory.");
+    if (!Number.isFinite(dateDays(dateInput.value)) || !textValue) {
+      if (status) status.textContent = tr("لطفاً یک تاریخ معتبر و متن خاطره را وارد کن.", "Please enter a valid date and memory.");
+      dateInput.focus();
       return;
     }
     if (editingId !== null) {
@@ -1249,7 +1250,15 @@ window.addEventListener("focus", renderDays);
   if (dueDateInput) {
     dueDateInput.value = appSafeGet(dueDateKey) || "";
     dueDateInput.addEventListener("change", () => {
-      appSafeSet(dueDateKey, dueDateInput.value);
+      if (dueDateInput.value && !Number.isFinite(dateDays(dueDateInput.value))) {
+        dueDateInput.value = "";
+        appSafeRemove(dueDateKey);
+        if (status) status.textContent = tr("تاریخ زایمان معتبر نیست؛ لطفاً دوباره بررسی کن.", "That due date is not valid. Please check it.");
+      } else if (dueDateInput.value) {
+        appSafeSet(dueDateKey, dueDateInput.value);
+      } else {
+        appSafeRemove(dueDateKey);
+      }
       renderPregnancyProgress();
       renderEntries();
     });
