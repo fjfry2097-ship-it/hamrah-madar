@@ -1218,6 +1218,7 @@ window.addEventListener("focus", renderDays);
   }
 
   function renderEntries() {
+    renderPregnancyCalendar();
     entriesBox.replaceChildren();
     const allSorted = [...entries].sort((a,b) => b.date.localeCompare(a.date) || Number(b.id)-Number(a.id));
     const filterValue = monthFilter?.value || "all";
