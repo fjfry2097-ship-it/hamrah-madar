@@ -66,6 +66,7 @@ const pregnancyCalendarChecks = [
   [html.includes('id="pregnancyCalendarDays"'), "Daily calendar grid"],
   [html.includes('id="pregnancyPrevMonth"') && html.includes('id="pregnancyNextMonth"'), "Calendar month navigation"],
   [app.includes("function renderPregnancyCalendar()"), "Calendar rendering"],
+  [app.includes("Math.min(40, Math.floor(gestationalDay / 7) + 1)"), "Calendar week is capped at 40 on the due date"],
   [app.includes('data-calendar-date'), "Selectable calendar dates"],
   [app.includes("calendarMonth = new Date(calendarMonth.getFullYear(), calendarMonth.getMonth() - 1, 1)"), "Previous month navigation"],
   [app.includes("memoryDates.has(value)"), "Diary memory markers on calendar"],

@@ -1116,7 +1116,7 @@ window.addEventListener("focus", renderDays);
       const dayNumber = Math.floor(Date.UTC(year, month, day) / 86400000);
       const isPregnancyDay = Number.isFinite(lmpDays) && dayNumber >= lmpDays && dayNumber <= lmpDays + 280;
       const gestationalDay = isPregnancyDay ? dayNumber - lmpDays : -1;
-      const week = isPregnancyDay ? Math.floor(gestationalDay / 7) + 1 : 0;
+      const week = isPregnancyDay ? Math.min(40, Math.floor(gestationalDay / 7) + 1) : 0;
       const button = document.createElement("button");
       button.type = "button";
       button.className = "pregnancy-calendar-day";
