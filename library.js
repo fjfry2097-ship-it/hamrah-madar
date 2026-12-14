@@ -692,7 +692,7 @@ function readMonthNotes() {
     <button type="button" id="libraryHomeBtn" aria-label="رفتن به خانه"><span aria-hidden="true">⌂</span> خانه</button>
     <button type="button" id="libraryQuranBtn" aria-label="رفتن به فهرست قرآن"><span aria-hidden="true">۞</span> قرآن</button>
     <button type="button" id="libraryDuaBtn" aria-label="رفتن به فهرست دعاها"><span aria-hidden="true">❀</span> دعاها</button>
-    <button type="button" id="libraryMonthsBtn" aria-label="ماه‌های بارداری"><span aria-hidden="true">♡</span> ماه‌ها</button>
+    <button type="button" id="libraryMonthsBtn" aria-label="تقویم بارداری"><span aria-hidden="true">♡</span> تقویم</button>
     <button type="button" id="libraryDiaryBtn" aria-label="دفترچه مادرانه"><span aria-hidden="true">✎</span> دفترچه</button>
   `;
 
