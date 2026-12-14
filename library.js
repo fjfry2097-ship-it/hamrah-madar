@@ -911,13 +911,13 @@ function readMonthNotes() {
     months.innerHTML = `
       <div class="library-heading"><h2>ماه‌های بارداری</h2><p>آشنایی آرام با رشد جنین و ثبت خاطره‌های این مسیر</p></div>
       <div class="month-calendar-panel" id="pregnancyCalendar">
-        <h3 id="pregnancyCalendarTitle">تقویم بارداری</h3>
-        <p id="pregnancyCalendarIntro">تاریخ اولین روز آخرین قاعدگی را وارد کن تا سن تقریبی بارداری و تاریخ احتمالی زایمان نمایش داده شود.</p>
-        <label for="pregnancyLmpDate" id="pregnancyLmpLabel">اولین روز آخرین قاعدگی</label>
+        <h3 id="pregnancyCalendarTitle">${document.documentElement.lang === "en" ? "Pregnancy calendar" : "تقویم بارداری"}</h3>
+        <p id="pregnancyCalendarIntro">${document.documentElement.lang === "en" ? "Enter the first day of your last menstrual period to estimate pregnancy age and due date." : "تاریخ اولین روز آخرین قاعدگی را وارد کن تا سن تقریبی بارداری و تاریخ احتمالی زایمان نمایش داده شود."}</p>
+        <label for="pregnancyLmpDate" id="pregnancyLmpLabel">${document.documentElement.lang === "en" ? "First day of last menstrual period" : "اولین روز آخرین قاعدگی"}</label>
         <input id="pregnancyLmpDate" type="date" max="">
-        <div class="month-calendar-result" id="pregnancyCalendarResult" aria-live="polite">پس از ثبت تاریخ، هفته و روز بارداری اینجا نمایش داده می‌شود.</div>
-        <p class="month-calendar-note" id="pregnancyCalendarNote">این محاسبه برآوردی بر پایه تاریخ واردشده است؛ سونوگرافی و نظر پزشک یا ماما برای تعیین سن بارداری و موعد زایمان اولویت دارد.</p>
-        <button type="button" class="text-button" id="clearPregnancyDate">پاک کردن تاریخ ذخیره‌شده</button>
+        <div class="month-calendar-result" id="pregnancyCalendarResult" aria-live="polite">${document.documentElement.lang === "en" ? "Your estimated pregnancy week and day will appear here." : "پس از ثبت تاریخ، هفته و روز بارداری اینجا نمایش داده می‌شود."}</div>
+        <p class="month-calendar-note" id="pregnancyCalendarNote">${document.documentElement.lang === "en" ? "This is an estimate based on the date entered. Ultrasound dating and your clinician’s guidance take priority." : "این محاسبه برآوردی بر پایه تاریخ واردشده است؛ سونوگرافی و نظر پزشک یا ماما برای تعیین سن بارداری و موعد زایمان اولویت دارد."}</p>
+        <button type="button" class="text-button" id="clearPregnancyDate">${document.documentElement.lang === "en" ? "Clear saved date" : "پاک کردن تاریخ ذخیره‌شده"}</button>
       </div>
       <div class="month-guide-heading"><h3>راهنمای رشد جنین</h3><p>برای آشنایی آرام با مسیر رشد؛ ماه‌بندی تقریبی است و سن بارداری دقیق را باید بر اساس پرونده و نظر مراقب سلامت در نظر گرفت.</p></div>
       <div class="month-guide-list" id="monthGuideList"></div>
@@ -940,7 +940,7 @@ function readMonthNotes() {
     const todayIso = [now.getFullYear(), String(now.getMonth() + 1).padStart(2, "0"), String(now.getDate()).padStart(2, "0")].join("-");
     lmpInput.max = todayIso;
     const savedLmp = librarySafeGet(lmpKey);
-    if (savedLmp && /^\\d{4}-\\d{2}-\\d{2}$/.test(savedLmp)) lmpInput.value = savedLmp;
+    if (savedLmp && /^\d{4}-\d{2}-\d{2}$/.test(savedLmp)) lmpInput.value = savedLmp;
 
     const showPregnancyAge = () => {
       const value = lmpInput.value;
