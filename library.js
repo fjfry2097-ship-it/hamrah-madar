@@ -910,6 +910,15 @@ function readMonthNotes() {
     const saved = readMonthNotes();
     months.innerHTML = `
       <div class="library-heading"><h2>ماه‌های بارداری</h2><p>آشنایی آرام با رشد جنین و ثبت خاطره‌های این مسیر</p></div>
+      <div class="month-calendar-panel" id="pregnancyCalendar">
+        <h3 id="pregnancyCalendarTitle">تقویم بارداری</h3>
+        <p id="pregnancyCalendarIntro">تاریخ اولین روز آخرین قاعدگی را وارد کن تا سن تقریبی بارداری و تاریخ احتمالی زایمان نمایش داده شود.</p>
+        <label for="pregnancyLmpDate" id="pregnancyLmpLabel">اولین روز آخرین قاعدگی</label>
+        <input id="pregnancyLmpDate" type="date" max="">
+        <div class="month-calendar-result" id="pregnancyCalendarResult" aria-live="polite">پس از ثبت تاریخ، هفته و روز بارداری اینجا نمایش داده می‌شود.</div>
+        <p class="month-calendar-note" id="pregnancyCalendarNote">این محاسبه برآوردی بر پایه تاریخ واردشده است؛ سونوگرافی و نظر پزشک یا ماما برای تعیین سن بارداری و موعد زایمان اولویت دارد.</p>
+        <button type="button" class="text-button" id="clearPregnancyDate">پاک کردن تاریخ ذخیره‌شده</button>
+      </div>
       <div class="month-guide-heading"><h3>راهنمای رشد جنین</h3><p>برای آشنایی آرام با مسیر رشد؛ ماه‌بندی تقریبی است و سن بارداری دقیق را باید بر اساس پرونده و نظر مراقب سلامت در نظر گرفت.</p></div>
       <div class="month-guide-list" id="monthGuideList"></div>
       <p class="month-source">مبنای علمی: <a href="https://www.nhsinform.scot/ready-steady-baby/pregnancy/your-baby-s-development/how-your-baby-develops-week-to-week/" target="_blank" rel="noopener noreferrer">راهنمای رشد جنین، NHS Inform</a></p>
@@ -918,6 +927,61 @@ function readMonthNotes() {
       <div class="month-disclaimer">این بخش دفتر یادداشت و همراهی عاطفی است، نه راهنمای تشخیص یا درمان. برای پرسش‌های پزشکی و علائم نگران‌کننده با پزشک یا ماما تماس بگیر.</div>
     `;
     addBackButton(months, showHome);
+
+    // تقویم بارداری: محاسبه تقریبی بر پایه اولین روز آخرین قاعدگی.
+    const lmpInput = months.querySelector("#pregnancyLmpDate");
+    const calendarResult = months.querySelector("#pregnancyCalendarResult");
+    const calendarNote = months.querySelector("#pregnancyCalendarNote");
+    const clearPregnancyDate = months.querySelector("#clearPregnancyDate");
+    const calendarEnglish = document.documentElement.lang === "en";
+    const lmpKey = "hamrah-madar-lmp-date";
+    const now = new Date();
+    const todayUtc = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+    const todayIso = [now.getFullYear(), String(now.getMonth() + 1).padStart(2, "0"), String(now.getDate()).padStart(2, "0")].join("-");
+    lmpInput.max = todayIso;
+    const savedLmp = librarySafeGet(lmpKey);
+    if (savedLmp && /^\\d{4}-\\d{2}-\\d{2}$/.test(savedLmp)) lmpInput.value = savedLmp;
+
+    const showPregnancyAge = () => {
+      const value = lmpInput.value;
+      if (!value) {
+        calendarResult.textContent = calendarEnglish
+          ? "Choose a date to see the estimated pregnancy week and day."
+          : "برای نمایش هفته و روز تقریبی بارداری، تاریخ را انتخاب کن.";
+        calendarNote.hidden = false;
+        return;
+      }
+      const parts = value.split("-").map(Number);
+      const startUtc = Date.UTC(parts[0], parts[1] - 1, parts[2]);
+      const parsed = new Date(startUtc);
+      if (parsed.getUTCFullYear() !== parts[0] || parsed.getUTCMonth() !== parts[1] - 1 || parsed.getUTCDate() !== parts[2] || startUtc > todayUtc) {
+        calendarResult.textContent = calendarEnglish ? "Please enter a valid date that is not in the future." : "لطفاً یک تاریخ معتبر در گذشته یا امروز انتخاب کن.";
+        return;
+      }
+      const elapsedDays = Math.floor((todayUtc - startUtc) / 86400000);
+      if (elapsedDays > 300) {
+        calendarResult.textContent = calendarEnglish ? "This date is more than 300 days ago. Please check the date." : "از این تاریخ بیش از ۳۰۰ روز گذشته است؛ لطفاً تاریخ را بررسی کن.";
+        return;
+      }
+      const weeks = Math.floor(elapsedDays / 7);
+      const days = elapsedDays % 7;
+      const due = new Date(startUtc + 280 * 86400000);
+      const dueText = new Intl.DateTimeFormat(calendarEnglish ? "en-GB" : "fa-IR", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" }).format(due);
+      const ageText = calendarEnglish
+        ? `Estimated pregnancy age: ${weeks} weeks and ${days} days`
+        : `سن تقریبی بارداری: ${new Intl.NumberFormat("fa-IR").format(weeks)} هفته و ${new Intl.NumberFormat("fa-IR").format(days)} روز`;
+      const dueLabel = calendarEnglish ? "Estimated due date" : "تاریخ احتمالی زایمان";
+      calendarResult.textContent = `${ageText} · ${dueLabel}: ${dueText}`;
+      calendarNote.hidden = false;
+      librarySafeSet(lmpKey, value);
+    };
+    lmpInput.addEventListener("change", showPregnancyAge);
+    clearPregnancyDate.addEventListener("click", () => {
+      lmpInput.value = "";
+      librarySafeRemove(lmpKey);
+      showPregnancyAge();
+    });
+    showPregnancyAge();
 
     const guideContainer = months.querySelector("#monthGuideList");
     pregnancyMonthGuide.forEach(([title, weeks, description], index) => {
