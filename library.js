@@ -914,7 +914,7 @@ function readMonthNotes() {
         <h3 id="pregnancyCalendarTitle">${document.documentElement.lang === "en" ? "Pregnancy calendar" : "تقویم بارداری"}</h3>
         <p id="pregnancyCalendarIntro">${document.documentElement.lang === "en" ? "Enter the first day of your last menstrual period to estimate pregnancy age and due date." : "تاریخ اولین روز آخرین قاعدگی را وارد کن تا سن تقریبی بارداری و تاریخ احتمالی زایمان نمایش داده شود."}</p>
         <label for="pregnancyLmpDate" id="pregnancyLmpLabel">${document.documentElement.lang === "en" ? "First day of last menstrual period" : "اولین روز آخرین قاعدگی"}</label>
-        <input id="pregnancyLmpDate" type="date" max="">
+        <input id="pregnancyLmpDate" type="text" inputmode="numeric" autocomplete="off" placeholder="۱۴۰۵/۰۱/۰۱">
         <div class="month-calendar-result" id="pregnancyCalendarResult" aria-live="polite">${document.documentElement.lang === "en" ? "Your estimated pregnancy week and day will appear here." : "پس از ثبت تاریخ، هفته و روز بارداری اینجا نمایش داده می‌شود."}</div>
         <p class="month-calendar-note" id="pregnancyCalendarNote">${document.documentElement.lang === "en" ? "This is an estimate based on the date entered. Ultrasound dating and your clinician’s guidance take priority." : "این محاسبه برآوردی بر پایه تاریخ واردشده است؛ سونوگرافی و نظر پزشک یا ماما برای تعیین سن بارداری و موعد زایمان اولویت دارد."}</p>
         <button type="button" class="text-button" id="clearPregnancyDate">${document.documentElement.lang === "en" ? "Clear saved date" : "پاک کردن تاریخ ذخیره‌شده"}</button>
@@ -933,17 +933,75 @@ function readMonthNotes() {
     const calendarResult = months.querySelector("#pregnancyCalendarResult");
     const calendarNote = months.querySelector("#pregnancyCalendarNote");
     const clearPregnancyDate = months.querySelector("#clearPregnancyDate");
-    const calendarEnglish = document.documentElement.lang === "en";
+    let calendarEnglish = document.documentElement.lang === "en";
     const lmpKey = "hamrah-madar-lmp-date";
+    const persianCalendar = new Intl.DateTimeFormat("en-u-ca-persian", {
+      year: "numeric", month: "numeric", day: "numeric", timeZone: "UTC"
+    });
+    const readPersianParts = date => {
+      const parts = Object.fromEntries(persianCalendar.formatToParts(date).map(part => [part.type, part.value]));
+      return [Number(parts.year), Number(parts.month), Number(parts.day)];
+    };
+    const toPersianDate = iso => {
+      const [y, m, d] = iso.split("-").map(Number);
+      const [jy, jm, jd] = readPersianParts(new Date(Date.UTC(y, m - 1, d)));
+      return [jy, String(jm).padStart(2, "0"), String(jd).padStart(2, "0")].join("/");
+    };
+    const toGregorianDate = value => {
+      const normalized = value.replace(/[۰-۹٠-٩]/g, digit => {
+        const fa = "۰۱۲۳۴۵۶۷۸۹", ar = "٠١٢٣٤٥٦٧٨٩";
+        const index = fa.indexOf(digit);
+        return String(index >= 0 ? index : ar.indexOf(digit));
+      }).trim();
+      const match = normalized.match(/^(\d{4})[\/.-](\d{1,2})[\/.-](\d{1,2})$/);
+      if (!match) return null;
+      const [jy, jm, jd] = match.slice(1).map(Number);
+      if (jm < 1 || jm > 12 || jd < 1 || jd > (jm <= 6 ? 31 : jm <= 11 ? 30 : 30)) return null;
+      const target = [jy, jm, jd];
+      const start = Date.UTC(jy + 620, 0, 1);
+      const end = Date.UTC(jy + 624, 0, 1);
+      let low = Math.floor(start / 86400000), high = Math.floor(end / 86400000);
+      while (low <= high) {
+        const mid = Math.floor((low + high) / 2);
+        const date = new Date(mid * 86400000);
+        const actual = readPersianParts(date);
+        const compare = actual[0] - target[0] || actual[1] - target[1] || actual[2] - target[2];
+        if (compare === 0) {
+          const gy = date.getUTCFullYear(), gm = String(date.getUTCMonth() + 1).padStart(2, "0"), gd = String(date.getUTCDate()).padStart(2, "0");
+          return [gy, gm, gd].join("-");
+        }
+        if (compare < 0) low = mid + 1;
+        else high = mid - 1;
+      }
+      return null;
+    };
+    const getInputIso = () => {
+      if (!lmpInput.value) return "";
+      if (calendarEnglish) return /^\d{4}-\d{2}-\d{2}$/.test(lmpInput.value) ? lmpInput.value : null;
+      return toGregorianDate(lmpInput.value);
+    };
+    const setCalendarInputLanguage = () => {
+      const previousIso = getInputIso() || librarySafeGet(lmpKey) || "";
+      calendarEnglish = document.documentElement.lang === "en";
+      lmpInput.type = calendarEnglish ? "date" : "text";
+      lmpInput.inputMode = calendarEnglish ? "none" : "numeric";
+      lmpInput.placeholder = calendarEnglish ? "YYYY-MM-DD" : "۱۴۰۵/۰۱/۰۱";
+      lmpInput.max = calendarEnglish ? todayIso : "";
+      lmpInput.value = previousIso ? (calendarEnglish ? previousIso : toPersianDate(previousIso)) : "";
+      const label = months.querySelector("#pregnancyLmpLabel");
+      label.textContent = calendarEnglish ? "First day of last menstrual period (Gregorian)" : "اولین روز آخرین قاعدگی (شمسی)";
+      showPregnancyAge();
+    };
     const now = new Date();
     const todayUtc = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
     const todayIso = [now.getFullYear(), String(now.getMonth() + 1).padStart(2, "0"), String(now.getDate()).padStart(2, "0")].join("-");
-    lmpInput.max = todayIso;
     const savedLmp = librarySafeGet(lmpKey);
-    if (savedLmp && /^\d{4}-\d{2}-\d{2}$/.test(savedLmp)) lmpInput.value = savedLmp;
-
     const showPregnancyAge = () => {
-      const value = lmpInput.value;
+      const value = getInputIso();
+      if (value === null) {
+        calendarResult.textContent = calendarEnglish ? "Enter a valid Gregorian date (YYYY-MM-DD)." : "تاریخ شمسی را به شکل سال/ماه/روز و به‌درستی وارد کن.";
+        return;
+      }
       if (!value) {
         calendarResult.textContent = calendarEnglish
           ? "Choose a date to see the estimated pregnancy week and day."
@@ -976,12 +1034,16 @@ function readMonthNotes() {
       librarySafeSet(lmpKey, value);
     };
     lmpInput.addEventListener("change", showPregnancyAge);
+    document.addEventListener("languagechange", setCalendarInputLanguage);
     clearPregnancyDate.addEventListener("click", () => {
       lmpInput.value = "";
       librarySafeRemove(lmpKey);
       showPregnancyAge();
     });
-    showPregnancyAge();
+    if (savedLmp && /^\d{4}-\d{2}-\d{2}$/.test(savedLmp)) {
+      lmpInput.value = calendarEnglish ? savedLmp : toPersianDate(savedLmp);
+    }
+    setCalendarInputLanguage();
 
     const guideContainer = months.querySelector("#monthGuideList");
     pregnancyMonthGuide.forEach(([title, weeks, description], index) => {
