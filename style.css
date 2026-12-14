@@ -2602,3 +2602,57 @@ body.english-ui #duas .dua-passage-translation { text-align: left; }
   .pregnancy-calendar-days, .pregnancy-weekdays { gap: 3px; }
   .pregnancy-calendar-day { min-height: 39px; border-radius: 8px; }
 }
+
+
+/* تقویم بارداری */
+.month-calendar-panel {
+  margin: 18px 0;
+  padding: 18px;
+  border: 1px solid #cfe2c9;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #fffef9, #edf6e9);
+  box-shadow: 0 5px 16px rgba(55, 111, 80, .07);
+}
+.month-calendar-panel h3 {
+  margin: 0 0 7px;
+  color: #376f50;
+  font-size: 18px;
+}
+.month-calendar-panel p {
+  margin: 7px 0 12px;
+  color: #607765;
+  font-size: 13px;
+  line-height: 1.9;
+}
+.month-calendar-panel label {
+  display: block;
+  margin: 12px 0 6px;
+  color: #426d4b;
+  font-weight: 600;
+}
+.month-calendar-panel input[type="date"] {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 12px;
+  border: 1px solid #c8ddc1;
+  border-radius: 12px;
+  background: #fff;
+  color: #294532;
+  font: inherit;
+}
+.month-calendar-result {
+  margin-top: 14px;
+  padding: 14px;
+  border-radius: 13px;
+  background: #e2f0df;
+  color: #315b3d;
+  font-weight: 700;
+  line-height: 2;
+}
+.month-calendar-note {
+  font-size: 11px !important;
+}
+.month-calendar-panel :focus-visible {
+  outline: 3px solid #8dbb5c;
+  outline-offset: 3px;
+}
